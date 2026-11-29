@@ -146,6 +146,8 @@
    字は 16px より小さくしない（iPhone が画面を勝手に拡大する）。必須の印は青（青はタグにも使う）、朱は送れなかったときの文だけ。 ---- */
 .kclose { display: block; font-size: 15px; color: var(--sub); letter-spacing: .04em; margin: 0 0 10px; }
 .final .klead2 { margin: 0 0 28px; max-width: 40em; }
+.kf-gift { max-width: 640px; background: var(--card); border: 1px solid var(--rule); border-left: 4px solid var(--red); padding: 14px 18px; margin: 0 0 14px; font-size: 15px; line-height: 1.8; }
+.kf-gift[hidden] { display: none; }
 .kform { max-width: 640px; background: var(--card); border: 1px solid var(--rule); padding: 26px 28px 24px; }
 .kf-row { display: flex; flex-direction: column; gap: 6px; margin-bottom: 18px; }
 .kf-row label { font-size: 15px; font-weight: 700; line-height: 1.6; }

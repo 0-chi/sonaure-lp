@@ -405,6 +405,7 @@
     <span class="kclose">重説は、書き写す仕事から、確かめる仕事へ。</span>
     <h2 class="ph"><span>先に使ってみたい</span><span>不動産会社さまを、</span><span>募集しています。</span></h2>
     <p class="klead2">いまプレリリース中です。「うちの業務の流れに合うか見てみたい」という段階でもかまいません。下のフォームから、お気軽にご相談ください。</p>
+    <p class="kf-gift" id="kf-gift" hidden><b>ご紹介の方へ</b>：ご紹介の特典で、初回のお支払いが半額になります。このフォームからご相談ください。</p>
     <form class="kform" id="kform" action="https://app.sonae-are.com/_sonaure/contact" method="post" novalidate>
       <div class="kf-row">
         <label for="kf-company">会社名<span class="kf-req">必須</span></label>
@@ -442,6 +443,7 @@
       </div>
       <div class="kf-trap" aria-hidden="true"><label>この欄は空のままにしてください<input name="website" type="text" tabindex="-1" autocomplete="off"></label></div>
       <input type="hidden" name="e" id="kf-e" value="">
+      <input type="hidden" name="partner" id="kf-partner" value="">
       <p class="kf-note">送っていただいた内容は、ご相談へのお返事とご案内にだけ使います（<a href="privacy.html">プライバシーポリシー</a>）。</p>
       <button class="btn kf-send" id="kf-send" type="submit">この内容で送る</button>
       <p class="kf-msg" id="kf-msg" role="status" aria-live="polite"></p>
@@ -494,6 +496,14 @@
   var opened = Date.now(), elapsed = document.getElementById('kf-e');
   var showDone = function () { if (form) { form.hidden = true; } if (done) { done.hidden = false; done.focus(); } };
   if (/[?&]sent=1/.test(location.search)) { showDone(); }
+  // パートナーの紹介で来た方（?p=コード）：コードをフォームに入れて運営者へ届け、特典の1行を出す（コードの形は受け口でも確かめる）
+  var who = '', code = document.getElementById('kf-partner'), gift = document.getElementById('kf-gift');
+  if (window.URLSearchParams) {
+    var qs = new URLSearchParams(location.search), ps = qs.getAll('p').concat(qs.getAll('amp;p'));
+    var one = ps.length === 1 ? ps[0].trim().toLowerCase() : '';       // 受け口と同じ：1つだけ・前後の空白と大文字は直す
+    if (/^[a-z0-9]{4,12}$/.test(one)) { who = one; }
+  }
+  if (who && code) { code.value = who; if (gift) { gift.hidden = false; } }
   if (form && window.fetch && window.URLSearchParams) {
     form.addEventListener('submit', function (ev) {
       ev.preventDefault();
