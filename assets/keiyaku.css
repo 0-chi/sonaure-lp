@@ -224,3 +224,41 @@
 .kprcap { margin: 0; padding: 8px 16px 10px; font-size: 12px; line-height: 1.6; color: #b9c2d0; text-align: center; background: #000; }
 /* スマホは縦長の動画。画面が低いときは上下を少しだけ切って横いっぱいに（上下の端には字幕・吹き出しを置いていない） */
 @media (max-width: 700px) { .kprtop video { aspect-ratio: 9 / 16; object-fit: cover; } }
+
+/* ---- 2つのプラン（2026-12-10 運営者：はじめに作ったほうを「丁寧プラン」、重説だけのほうを「簡単作成プラン」と呼んで LP に出す。
+   金額は LP に載せない）。いちばん上に1行（.kalso）と、始め方の前に節（#plans）。左に丁寧プラン・右に簡単作成プラン（スマホは縦に）。
+   件数・ファイル数・ページ数はアプリの決まり（keiyaku_ai/easy.py）と同じ（tests/test_keiyaku_lp.py が見張る） ---- */
+.kalso { display: flex; align-items: center; gap: 12px; margin: 18px 0 0; padding: 10px 14px; max-width: 528px;
+  background: var(--card); border: 1px solid var(--rule); color: var(--ink); text-decoration: none; font-size: 14px; line-height: 1.9; }
+.kalso:hover { border-color: var(--blue); }
+.kalso:focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; }
+.kalso-t { flex: 1 1 auto; min-width: 0; }
+.kalso .kpr { display: inline-block; margin-right: 10px; }
+.kalso::after { flex: none; content: "→"; color: var(--blue); font-weight: 700; }
+.kplans { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px; align-items: stretch; }
+.kplan { background: var(--card); border: 1px solid var(--rule); padding: 26px 28px 28px; display: flex; flex-direction: column; min-width: 0; }
+.kplan-k { margin: 0 0 2px; font-size: 13px; letter-spacing: .08em; color: var(--sub); }
+.kplan h3 { margin: 0; font-size: clamp(21px, 2.3vw, 25px); line-height: 1.5; letter-spacing: .02em; }
+.kplan-app { margin: 2px 0 0; font-size: 12.5px; color: var(--sub); line-height: 1.7; }
+.kplan-fee { margin: 16px 0 0; padding: 14px 0 13px; border-top: 2px solid var(--ink); border-bottom: 1px solid var(--rule); font-size: 15px; line-height: 1.6; }
+.kplan-fee b { font-size: 19px; }
+.kplan-fee small { display: block; margin-top: 3px; font-size: 13px; color: var(--sub); }
+.kplan-list { list-style: none; margin: 0; padding: 0; }
+.kplan-list li { position: relative; padding: 11px 0 11px 28px; border-bottom: 1px solid var(--rule); font-size: 15px; line-height: 1.75; }
+.kplan-list li::before { position: absolute; left: 4px; top: 11px; }
+.kplan-list .y::before { content: "✓"; color: var(--blue); font-weight: 700; }
+.kplan-list .n { color: var(--sub); }
+.kplan-list .n::before { content: "―"; }
+.kplan-list small, .kplan-rule small { display: block; font-size: 13px; color: var(--sub); line-height: 1.7; }
+.kplan-rule { margin: 12px 0 0; font-size: 14.5px; line-height: 1.75; }
+.kplan-rule div { display: grid; grid-template-columns: 6em minmax(0, 1fr); gap: 12px; padding: 5px 0; }
+.kplan-rule dt { color: var(--sub); }
+.kplan-rule dd { margin: 0; }
+.kplan-who { margin: 16px 0 20px; font-size: 14px; color: var(--sub); line-height: 1.8; }
+.kplan-go { margin-top: auto; display: flex; align-items: center; gap: 14px 24px; flex-wrap: wrap; }
+.kplan-note { margin: 18px 0 0; max-width: 62em; }
+@media (max-width: 860px) {
+  .kplans { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+  .kplan { padding: 22px 20px 24px; }
+}
+@media (max-width: 400px) { .kplan-rule div { grid-template-columns: 5.4em minmax(0, 1fr); gap: 10px; } }
