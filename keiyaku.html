@@ -17,7 +17,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700&amp;display=swap">
 <link rel="stylesheet" href="assets/paper.css?v=20261106">
 <link rel="stylesheet" href="assets/detail.css?v=20261108">
-<link rel="stylesheet" href="assets/keiyaku.css?v=20261211">
+<link rel="stylesheet" href="assets/keiyaku.css?v=20261215">
 <link rel="preload" as="image" href="assets/keiyaku/pr.jpg" media="(min-width: 701px)">
 <link rel="preload" as="image" href="assets/keiyaku/pr-v.jpg" media="(max-width: 700px)">
 </head>
@@ -76,15 +76,27 @@
   <div class="wrap">
     <span class="eyebrow">重説が埋まる仕組み</span>
     <h2 class="ph"><span>住所で埋まる。</span><span>資料で埋まる。</span><span>あなたは、確かめて直す。</span></h2>
+    <div class="kfv">
+      <p class="kfv-q">物件の種類を選ぶと、どの欄がどこから埋まるかを動画で見られます。</p>
+      <div class="kfv-tabs" id="kfv-tabs" role="group" aria-label="動画で見る物件の種類" hidden>
+        <button type="button" aria-pressed="true" data-src="assets/keiyaku/fill-mansion.mp4" data-poster="assets/keiyaku/fill-mansion.jpg">マンション</button>
+        <button type="button" aria-pressed="false" data-src="assets/keiyaku/fill-house.mp4" data-poster="assets/keiyaku/fill-house.jpg">戸建・一棟</button>
+        <button type="button" aria-pressed="false" data-src="assets/keiyaku/fill-land.mp4" data-poster="assets/keiyaku/fill-land.jpg">土地</button>
+      </div>
+      <noscript><p class="small kfv-alt">ほかの種類の動画：<a href="assets/keiyaku/fill-house.mp4">戸建・一棟</a>／<a href="assets/keiyaku/fill-land.mp4">土地</a></p></noscript>
+      <figure class="kmov">
+        <video id="kfv-v" controls muted loop playsinline preload="none" src="assets/keiyaku/fill-mansion.mp4" poster="assets/keiyaku/fill-mansion.jpg" width="1280" height="720" aria-label="重説の書式のページが並び、保存している自社の情報から入る欄が黄、住所から入る欄が紫、入れた資料から入る欄が青に色づいていく、しくみの図の動画（約40秒・音なし・くり返し）"></video>
+        <figcaption>
+          <ul class="kfv-leg" aria-label="動画の中の色"><li><i class="kfv-y" aria-hidden="true"></i>保存している自社の情報</li><li><i class="kfv-p" aria-hidden="true"></i>住所から</li><li><i class="kfv-b" aria-hidden="true"></i>入れた資料から</li></ul>
+          <p class="cap">どの欄がどこから埋まるかを、図にした動画です（約40秒・音なし）。実際の画面は、<a href="#movie">「動画で見る」</a>にあります。会社・物件・資料は架空の見本で、埋まる欄は物件や資料によって変わります。あくまで下書きなので、最後は宅地建物取引士が確認します。</p>
+        </figcaption>
+      </figure>
+    </div>
     <ol class="kstart">
       <li><h3>住所を入れると</h3><p>国の公開データで調べて、区域区分・用途地域・建蔽率・容積率・防火地域・ハザードマップなどの欄に入ります。用途地域で決まる高さの制限や、上下水道・ガス・電気のよくある値も、下書きとして入ります。</p></li>
       <li><h3>資料を入れると</h3><p>登記事項証明書・役所調査の資料・重要事項調査報告書などを読み取って、当てはまる欄に入ります。住所から入れた下書きは、資料の値に置き換わります。</p></li>
       <li><h3>あとは、確かめて直す</h3><p>欄の色で、どこを確かめればいいか分かります。「次へ」で順番に回り、違う所はその場で直せます。</p></li>
     </ol>
-    <figure class="kshot kfillshot">
-      <img src="assets/keiyaku/js-address.webp" alt="住所から入れた欄が紫になった重説の書式。上に「住所から入れた欄が、あと44欄あるよ」の知らせと、灰色で押せない「重説を Excel で出す」のボタン。道路斜線・隣地斜線・北側斜線・日影規制・絶対高さ・地区計画の区域の欄が紫" width="1035" height="930" loading="lazy" decoding="async">
-      <figcaption class="cap">住所だけを入れたところ（見本の住所・判定は架空です）。紫の欄は、役所で確かめるまで Excel を出せません。</figcaption>
-    </figure>
   </div>
 </section>
 
@@ -520,6 +532,7 @@
 
 <script>
 // いちばん上の PR動画と、その下の画面の動画（どちらも音なし・くり返し）：見えていないときは止める。動きを減らす設定の人には、自動で流さない。
+// 「重説が埋まる仕組み」の動画（音なし・くり返し）：見えたら流し、見えなくなったら止める。物件の種類のボタンで動画を入れ替える。
 // スマホの下のボタン：いちばん上のボタンを通り過ぎたら出し、ご相談の節が見えたら引っ込める。
 (function () {
   var calm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -532,6 +545,36 @@
       new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { play(); } else { v.pause(); } }); }, { threshold: 0.2 }).observe(v);
     } else { play(); }
   });
+  // 「重説が埋まる仕組み」の動画：開いたとたんには読み込まず、見えたときに流す。見ている人が自分で止めたら、勝手に流し直さない。
+  // 動きを減らす設定の人には、自動で流さない（再生ボタンで見られる）。
+  var fv = document.getElementById('kfv-v'), ftabs = document.getElementById('kfv-tabs');
+  if (fv && ftabs) {
+    var fbtn = ftabs.querySelectorAll('button'), fseen = false, fheld = false;
+    var fplay = function () {
+      if (calm || fheld || !fseen) { return; }
+      var p = fv.play(); if (p && p.catch) { p.catch(function () {}); }
+    };
+    fv.addEventListener('pause', function () { if (fseen && !fv.ended) { fheld = true; } });
+    fv.addEventListener('play', function () { fheld = false; });
+    Array.prototype.forEach.call(fbtn, function (b) {
+      b.addEventListener('click', function () {
+        if (b.getAttribute('aria-pressed') === 'true') { return; }
+        Array.prototype.forEach.call(fbtn, function (o) { o.setAttribute('aria-pressed', o === b ? 'true' : 'false'); });
+        fheld = false;
+        fv.poster = b.getAttribute('data-poster');
+        fv.src = b.getAttribute('data-src');
+        fv.load();
+        fplay();
+      });
+    });
+    ftabs.hidden = false;
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (es) {
+        fseen = es[es.length - 1].isIntersecting;
+        if (fseen) { fplay(); } else { fv.pause(); }
+      }, { threshold: 0.4 }).observe(fv);
+    }
+  }
   var bar = document.getElementById('kbar'), cta = document.getElementById('khero-cta'), contact = document.getElementById('contact');
   if (bar && cta && contact && 'IntersectionObserver' in window) {
     var seen = { cta: true, contact: false };
