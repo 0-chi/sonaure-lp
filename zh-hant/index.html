@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sonaure｜周邊環境和費用說明，當場做成資料｜房地產銷售的調查與資料製作工具</title>
+<meta name="description" content="面向房地產公司及銷售人員的調查報告自動生成工具。只需輸入地址或價格，幾分鐘即可生成可直接交給客戶的資料：周邊環境 Sonaure、購房雜費、出售收支、租房初期費用、收購價格測算。由宅地建物交易士（宅建士）監修。以門店為單位簽約，門店全體員工可共享使用。">
+<link rel="canonical" href="https://sonae-are.com/zh-hant/">
+<meta property="og:title" content="Sonaure｜成為能把周邊環境和費用說明當場做成資料交給客戶的房地產公司">
+<meta property="og:description" content="只需輸入地址或金額，30秒～1分鐘即可生成周邊環境 Sonaure、購房雜費、出售到手金額、租房初期費用的資料。還能分揀重說調查專案，並根據房源資料單（マイソク）自動生成介紹文、替換底部公司欄。以門店為單位簽約，門店員工共享使用。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://sonae-are.com/zh-hant/">
+<meta property="og:locale" content="zh_TW">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700&amp;display=swap">
+<link rel="stylesheet" href="../assets/paper.css?v=20261106">
+<style>
+  /* このページだけの部品。色・文字・ボタン・ツールのカードは assets/paper.css */
+  /* ヒーローの書類の見本：紙を3枚重ねた見せ方（枠線1pxだけ。ぼかした影は付けない） */
+  .stack { position: relative; height: 420px; }
+  .stack img { position: absolute; width: 78%; height: auto; background: #fff; border: 1px solid var(--rule); }
+  .stack .p1 { left: 0; top: 14px; transform: rotate(-4deg); }
+  .stack .p2 { right: 0; top: 0; transform: rotate(3deg); }
+  .stack .p3 { left: 11%; top: 118px; width: 84%; }
+  .stack .stamp { right: 3%; top: 92px; }
+
+  /* こんな経験、ありませんか？：場面ごとのカード。漫畫は「漫畫で見る」で開く */
+  .scenes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; align-items: start; }
+  .scene { background: var(--card); border: 1px solid var(--rule); padding: 26px 24px 18px; }
+  .scene .sn { font-size: 13px; letter-spacing: .14em; color: var(--sub); }
+  .scene h3 { margin: 4px 0 10px; font-size: 20px; }
+  .scene > p { margin: 0 0 14px; font-size: 15px; }
+  .chips span { display: inline-block; font-size: 12.5px; border: 1px solid var(--rule); padding: 2px 9px; margin: 0 6px 6px 0; background: var(--paper); line-height: 1.7; }
+  .scene details { margin-top: 10px; border-top: 1px solid var(--rule); padding-top: 10px; }
+  .scene summary { cursor: pointer; list-style: none; font-size: 14px; font-weight: 700; color: var(--blue); display: flex; justify-content: space-between; align-items: center; }
+  .scene summary::-webkit-details-marker { display: none; }
+  .scene summary .arr::after { content: "＋"; }
+  .scene details[open] summary .arr::after { content: "－"; }
+  .scene .mttl { margin: 10px 0 0; font-size: 13px; color: var(--sub); }
+  .scene details img { display: block; width: 100%; height: auto; margin-top: 8px; border: 1px solid var(--rule); }
+  .scene .zoom { display: inline-block; margin-top: 8px; font-size: 13px; font-weight: 700; text-decoration: none; }
+
+  /* 分かっている：左に文章、右に時間の數字と「Sonaureを使えば」 */
+  .why .wrap { display: grid; grid-template-columns: 1.1fr .9fr; gap: 56px; align-items: start; }
+  .why p { margin: 0 0 14px; }
+  .sum { margin: 34px 0 0; font-size: clamp(20px, 2.6vw, 27px); font-weight: 700; line-height: 1.6; letter-spacing: .02em; }
+  .sum mark { background: linear-gradient(transparent 62%, rgba(196, 80, 46, .28) 62%); color: inherit; }
+  .stat { background: var(--card); border: 1px solid var(--rule); padding: 24px 26px; }
+  .stat .l { font-size: 13px; color: var(--sub); letter-spacing: .06em; }
+  .stat .old { font-size: 26px; color: var(--sub); text-decoration: line-through; text-decoration-color: var(--red); text-decoration-thickness: 3px; }
+  .stat .new { font-size: 40px; font-weight: 700; color: var(--red); line-height: 1.2; }
+  .stat p { margin: 8px 0 0; font-size: 14px; color: var(--sub); }
+  .can { margin-top: 22px; }
+  .can .l { font-size: 13px; color: var(--sub); letter-spacing: .06em; border-bottom: 1px solid var(--ink); padding-bottom: 6px; }
+  .can ul { list-style: none; margin: 0; padding: 0; }
+  .can li { padding: 10px 0 10px 26px; border-bottom: 1px solid var(--rule); position: relative; font-size: 15px; }
+  .can li::before { content: "✓"; position: absolute; left: 2px; color: var(--blue); font-weight: 700; }
+
+  /* 活きる場面：相手ごとに3つの列。箱にせず、罫線で區切る */
+  .use { display: grid; grid-template-columns: repeat(3, 1fr); gap: 36px; }
+  .ucol h3 { margin: 0; font-size: 15px; letter-spacing: .08em; color: var(--sub); border-bottom: 1px solid var(--ink); padding-bottom: 8px; }
+  .u { display: flex; gap: 12px; padding: 16px 0 14px; border-bottom: 1px solid var(--rule); }
+  .u .ic { flex: none; margin-top: 3px; }
+  .utag { display: inline-block; font-size: 11.5px; color: var(--sub); border: 1px solid var(--rule); padding: 0 7px; background: var(--card); margin-bottom: 4px; line-height: 1.7; }
+  .u b { display: block; font-size: 16px; line-height: 1.5; }
+  .u p { margin: 4px 0 0; font-size: 14px; color: var(--sub); line-height: 1.7; }
+  .anywhere { margin-top: 48px; }
+  .anywhere h3 { margin: 0 0 16px; font-size: 20px; line-height: 1.5; }
+  .anywhere h3 small { display: block; font-size: 14px; font-weight: 400; color: var(--sub); margin-top: 2px; }
+  .aw2 { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+  .aw { background: var(--card); border: 1px solid var(--rule); padding: 22px 24px 18px; }
+  .aw svg { display: block; max-width: 300px; font-family: inherit; }
+  .aw b { display: block; margin-top: 8px; font-size: 16px; }
+  .aw p { margin: 4px 0 0; font-size: 14.5px; color: var(--sub); }
+
+  /* 料金 */
+  .price .wrap { display: grid; grid-template-columns: 1fr 1.1fr; gap: 56px; align-items: start; }
+  .price table { width: 100%; border-collapse: collapse; background: var(--card); border: 1px solid var(--rule); font-size: 14.5px; }
+  .price th, .price td { text-align: left; padding: 12px 16px; border-bottom: 1px solid var(--rule); vertical-align: top; }
+  .price th { width: 9em; font-weight: 700; white-space: nowrap; }
+  .price tr:last-child th, .price tr:last-child td { border-bottom: none; }
+  .price caption { text-align: left; font-size: 13px; letter-spacing: .08em; color: var(--sub); padding: 0 0 8px; }
+
+  /* 記事・計算ツール */
+  .info .wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; }
+  .info .lead { margin-bottom: 16px; }
+  .info .next { margin: 14px 0 0; }
+
+  @media (max-width: 860px) {
+    .why .wrap, .price .wrap, .info .wrap { grid-template-columns: 1fr; gap: 34px; }
+    .stack { height: auto; aspect-ratio: 1.2; max-width: 420px; }
+    .scenes, .use, .aw2 { grid-template-columns: 1fr; }
+    .use { gap: 28px; }
+    .price th { width: 7em; padding: 11px 12px; } .price td { padding: 11px 12px; }
+  }
+  /* 契約Sonaureくんのお知らせ（いちばん上に大きく。帯ぜんたいが keiyaku.html へのリンク）。2026-11-19 運営者の指示
+     文は運営者の言葉のまま。プレリリースが終わったら、帯ごと外すか文を変える */
+  .kband { display: block; background: var(--blue); color: #fff; text-decoration: none; }
+  .kband:hover { background: var(--blue-d); }
+  .kband:focus-visible { outline: 3px solid var(--ink); outline-offset: -3px; }
+  .kband-in { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 44px; align-items: center; padding-block: 40px; }
+  .kband-tag { display: inline-block; font-size: 13px; letter-spacing: .1em; border: 1px solid rgba(255, 255, 255, .85); padding: 0 10px; line-height: 1.9; margin-bottom: 14px; }
+  .kband-h { margin: 0 0 22px; font-size: clamp(26px, 3vw, 36px); font-weight: 700; line-height: 1.5; letter-spacing: .02em; text-wrap: balance; }
+  .kband-h > span { display: inline-block; }
+  .kband-more { display: inline-block; background: #fff; color: var(--blue); font-weight: 700; font-size: 15.5px; line-height: 1.6; padding: 12px 30px; border-radius: 4px; }
+  .kband:hover .kband-more { color: var(--blue-d); }
+  .kband-img { display: block; width: 100%; height: auto; background: #fff; border: 1px solid rgba(255, 255, 255, .7); }
+  @media (max-width: 860px) {
+    .kband-in { grid-template-columns: minmax(0, 1fr); gap: 22px; padding-block: 28px 30px; }
+    .kband-h { font-size: clamp(22px, 6.6vw, 30px); margin-bottom: 18px; }
+    .kband-more { display: block; text-align: center; }
+  }
+  /* 中文：優先使用簡體中文字型 */
+  body { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", "Noto Sans CJK SC", "Zen Kaku Gothic New", sans-serif; }
+</style>
+<!-- lang:head -->
+<link rel="alternate" hreflang="ja" href="https://sonae-are.com/">
+<link rel="alternate" hreflang="en" href="https://sonae-are.com/en/">
+<link rel="alternate" hreflang="zh-Hans" href="https://sonae-are.com/zh/">
+<link rel="alternate" hreflang="zh-Hant" href="https://sonae-are.com/zh-hant/">
+<link rel="alternate" hreflang="x-default" href="https://sonae-are.com/">
+<link rel="stylesheet" href="../assets/lang.css?v=20261218">
+<!-- /lang:head -->
+</head>
+<body>
+<!-- lang:bar -->
+<nav class="langbar" aria-label="切換語言"><span class="lb-ico" aria-hidden="true">🌐</span><a href="../index.html" hreflang="ja" lang="ja">日本語</a><a href="../en/index.html" hreflang="en" lang="en">English</a><a href="../zh/index.html" hreflang="zh-Hans" lang="zh-Hans">简体中文</a><a href="../zh-hant/index.html" hreflang="zh-Hant" lang="zh-Hant" aria-current="true">繁體中文</a></nav>
+<!-- /lang:bar -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="i-costs" viewBox="0 0 24 24"><rect x="5" y="2.5" width="14" height="19" rx="2" fill="#EDF2F9" stroke="#1A1A1A" stroke-width="1.75" vector-effect="non-scaling-stroke"/><rect x="8" y="5.5" width="8" height="3.5" rx="0.75" fill="none" stroke="#24569F" stroke-width="1.75" vector-effect="non-scaling-stroke"/><path d="M8.5 13h1 M11.5 13h1 M14.5 13h1 M8.5 16.5h1 M11.5 16.5h1 M14.5 16.5h1" fill="none" stroke="#1A1A1A" stroke-width="1.75" vector-effect="non-scaling-stroke"/></symbol><symbol id="i-sale" viewBox="0 0 24 24"><path d="M4.5 10.5V20.5h9V10.5" fill="#EDF2F9" stroke="#1A1A1A" stroke-width="1.75" vector-effect="non-scaling-stroke"/><path d="M2.5 12 9 6l6.5 6" fill="none" stroke="#1A1A1A" stroke-width="1.75" vector-effect="non-scaling-stroke"/><path d="M8 20.5v-4h2v4" fill="none" stroke="#1A1A1A" stroke-width="1.75" vector-effect="non-scaling-stroke"/><path d="M19.5 20.5V5 M16.5 8l3-3 3 3" fill="none" stroke="#24569F" stroke-width="1.75" vector-effect="non-scaling-stroke"/></symbol><symbol id="i-rental" viewBox="0 0 24 24"><circle cx="8" cy="12" r="5" fill="#EDF2F9" stroke="#1A1A1A" stroke-width="1.75" vector-effect="non-scaling-stroke"/><path d="M13 12h8.5 M18.5 12v3 M21.5 12v2" fill="none" stroke="#1A1A1A" stroke-width="1.75" vector-effect="non-scaling-stroke"/><circle cx="8" cy="12" r="1.5" fill="none" stroke="#24569F" stroke-width="1.75" vector-effect="non-scaling-stroke"/></symbol><symbol id="i-rentbuy" viewBox="0 0 24 24"><path d="M2.5 14h7 M7 11l3 3-3 3" fill="none" stroke="#24569F" stroke-width="1.75" vector-effect="non-scaling-stroke"/><path d="M13.5 11.5V20.5h7V11.5" fill="#EDF2F9" stroke="#1A1A1A" stroke-width="1.75" vector-effect="non-scaling-stroke"/><path d="M12 13l5-5 5 5" fill="none" stroke="#1A1A1A" stroke-width="1.75" vector-effect="non-scaling-stroke"/></symbol><symbol id="i-env" viewBox="0 0 24 24"><path d="M12 21.5s-6.5-6.2-6.5-11.5a6.5 6.5 0 0 1 13 0c0 5.3-6.5 11.5-6.5 11.5z" fill="#EDF2F9" stroke="#1A1A1A" stroke-width="1.75" vector-effect="non-scaling-stroke"/><circle cx="12" cy="10" r="2.25" fill="none" stroke="#24569F" stroke-width="1.75" vector-effect="non-scaling-stroke"/></symbol><symbol id="i-juusetsu" viewBox="0 0 24 24"><rect x="3.5" y="2.5" width="11.5" height="17" rx="1.5" fill="#EDF2F9" stroke="#1A1A1A" stroke-width="1.75" vector-effect="non-scaling-stroke"/><path d="M6.5 7h5.5 M6.5 10.5h3.5" fill="none" stroke="#1A1A1A" stroke-width="1.75" vector-effect="non-scaling-stroke"/><circle cx="15.5" cy="15" r="3.75" fill="#FFFFFF" stroke="#24569F" stroke-width="1.75" vector-effect="non-scaling-stroke"/><path d="M18.25 17.75l3 3" fill="none" stroke="#1A1A1A" stroke-width="1.75" vector-effect="non-scaling-stroke"/></symbol><symbol id="i-kaitori" viewBox="0 0 24 24"><path d="M5 10V21h14V10" fill="#EDF2F9" stroke="#1A1A1A" stroke-width="1.75" vector-effect="non-scaling-stroke"/><path d="M2.5 12 12 3.5l9.5 8.5" fill="none" stroke="#1A1A1A" stroke-width="1.75" vector-effect="non-scaling-stroke"/><path d="M9.5 11.5 12 15l2.5-3.5 M12 15v4 M10 16h4 M10 18h4" fill="none" stroke="#24569F" stroke-width="1.75" vector-effect="non-scaling-stroke"/></symbol><symbol id="i-maisoku" viewBox="0 0 24 24"><rect x="4" y="2.5" width="16" height="19" rx="1.5" fill="#EDF2F9" stroke="#1A1A1A" stroke-width="1.75" vector-effect="non-scaling-stroke"/><path d="M8 12l4-3.5 4 3.5 M9.25 11v4.5h5.5V11" fill="none" stroke="#24569F" stroke-width="1.75" vector-effect="non-scaling-stroke"/><path d="M7.5 18.5h9" fill="none" stroke="#1A1A1A" stroke-width="1.75" vector-effect="non-scaling-stroke"/></symbol><symbol id="i-satei" viewBox="0 0 24 24"><path d="M4 11.5V21h9.5v-9.5" fill="#EDF2F9" stroke="#1A1A1A" stroke-width="1.75" vector-effect="non-scaling-stroke"/><path d="M2.5 13l6.25-6 6.25 6" fill="none" stroke="#1A1A1A" stroke-width="1.75" vector-effect="non-scaling-stroke"/><path d="M15 20l2.5-4 2 1.5 2.5-5" fill="none" stroke="#24569F" stroke-width="1.75" vector-effect="non-scaling-stroke"/></symbol><symbol id="i-mail" viewBox="0 0 24 24"><rect x="2.5" y="5" width="19" height="14" rx="2" fill="#EDF2F9" stroke="#1A1A1A" stroke-width="1.75" vector-effect="non-scaling-stroke"/><path d="M3 6.5l9 7 9-7" fill="none" stroke="#24569F" stroke-width="1.75" vector-effect="non-scaling-stroke"/></symbol><symbol id="i-house" viewBox="0 0 24 24"><path d="M5 10.5V20.5h14V10.5" fill="#EDF2F9" stroke="#1A1A1A" stroke-width="1.75" vector-effect="non-scaling-stroke"/><path d="M2.5 12 12 3.5l9.5 8.5" fill="none" stroke="#1A1A1A" stroke-width="1.75" vector-effect="non-scaling-stroke"/><path d="M10 20.5v-5h4v5" fill="none" stroke="#24569F" stroke-width="1.75" vector-effect="non-scaling-stroke"/></symbol><symbol id="i-doc" viewBox="0 0 24 24"><rect x="4.5" y="2.5" width="15" height="19" rx="1.5" fill="#EDF2F9" stroke="#1A1A1A" stroke-width="1.75" vector-effect="non-scaling-stroke"/><path d="M8 8h8 M8 11.5h8 M8 15h5" fill="none" stroke="#1A1A1A" stroke-width="1.75" vector-effect="non-scaling-stroke"/><path d="M14.5 18.5l1.5 1.5 3-3" fill="none" stroke="#24569F" stroke-width="1.75" vector-effect="non-scaling-stroke"/></symbol><symbol id="i-people" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.25" fill="#EDF2F9" stroke="#1A1A1A" stroke-width="1.75" vector-effect="non-scaling-stroke"/><path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6" fill="none" stroke="#1A1A1A" stroke-width="1.75" vector-effect="non-scaling-stroke"/><path d="M19.5 9a2.5 2.5 0 1 1-5 0a2.5 2.5 0 1 1 5 0 M17 14.5c2.6 0 4.5 1.9 4.5 4.5" fill="none" stroke="#24569F" stroke-width="1.75" vector-effect="non-scaling-stroke"/></symbol><symbol id="i-plan" viewBox="0 0 24 24"><rect x="4" y="3.5" width="16" height="18" rx="1.5" fill="#EDF2F9" stroke="#1A1A1A" stroke-width="1.75" vector-effect="non-scaling-stroke"/><path d="M8 3.5V2 M16 3.5V2 M4 8h16 M8 13h3 M8 17h3" fill="none" stroke="#1A1A1A" stroke-width="1.75" vector-effect="non-scaling-stroke"/><path d="M13.5 15l1.5 1.5 3-3" fill="none" stroke="#24569F" stroke-width="1.75" vector-effect="non-scaling-stroke"/></symbol><symbol id="i-swap" viewBox="0 0 24 24"><path d="M3 8.5h15 M15 5l3 3.5-3 3.5" fill="none" stroke="#1A1A1A" stroke-width="1.75" vector-effect="non-scaling-stroke"/><path d="M21 15.5H6 M9 12l-3 3.5 3 3.5" fill="none" stroke="#24569F" stroke-width="1.75" vector-effect="non-scaling-stroke"/></symbol></svg>
+
+<header>
+  <div class="wrap bar">
+    <a class="logo" href="index.html">Sonaure</a>
+    <nav aria-label="本頁目錄"><a href="#use">使用場景</a><a href="#tools">工具</a><a href="#price">費用</a><a href="#info">文章與計算工具</a></nav>
+    <a class="go" href="https://app.sonae-are.com/?from=business">登入 / 註冊</a>
+  </div>
+</header>
+
+<a class="kband" href="keiyaku.html">
+  <div class="wrap kband-in">
+    <div>
+      <span class="kband-tag">新服務·預釋出中</span>
+      <p class="kband-h"><span>重說製作半自動化！</span><span>從簽約到交割全程支援的</span><span>契約助手“契約 Sonaure 君”</span><span>預釋出！</span></p>
+      <span class="kband-more">檢視詳情 →</span>
+    </div>
+    <img class="kband-img" src="../assets/keiyaku/hero.jpg" alt="契約 Sonaure 君的重說介面（樣本）。從資料中讀取的數值已填入重說格式的各欄中" width="1280" height="720">
+  </div>
+</a>
+
+<div class="hero">
+  <div class="wrap">
+    <div>
+      <h1 class="ph"><span class="pre">精通房源，是理所當然。</span><span>周邊環境和費用說明，</span><span>也能當場做成資料交給客戶。</span><span>成為這樣的房地產公司。</span></h1>
+      <p>只需輸入地址或金額，30秒～1分鐘即可生成周邊環境 Sonaure、購房雜費、出售到手金額、租房初期費用的資料。分揀重說調查專案、根據房源資料單（マイソク）撰寫介紹文、替換底部公司欄，也都能在同一個介面完成。</p>
+      <div class="ctas"><a class="btn" href="https://app.sonae-are.com/?from=business">在應用中試用</a><a class="tlink" href="mailto:sonaure100@gmail.com?subject=%E3%80%90Sonaure%E3%80%91%E7%B4%A2%E5%8F%96%E4%BB%B7%E6%A0%BC%E8%B5%84%E6%96%99&amp;body=%E5%85%AC%E5%8F%B8%E5%90%8D%E7%A7%B0%EF%BC%9A%0D%0A%E8%81%94%E7%B3%BB%E4%BA%BA%E5%A7%93%E5%90%8D%EF%BC%9A%0D%0A%E9%A2%84%E8%AE%A1%E4%BD%BF%E7%94%A8%E4%BA%BA%E6%95%B0%EF%BC%88%E9%80%89%E5%A1%AB%EF%BC%89%EF%BC%9A%0D%0A">索取價格資料</a></div>
+      <div class="trust">由<a href="operator.html">宅地建物交易士（宅建士）</a>開發並監修。</div>
+    </div>
+    <div>
+      <div class="stack">
+        <img class="p1" src="../assets/sample-costs.png" alt="購房雜費概算書樣本" width="1070" height="800">
+        <img class="p2" src="../assets/sample-maisoku.png" alt="房源資料單（マイソク）樣本（REINS 格式的圖紙）" width="1070" height="749">
+        <img class="p3" src="../assets/sample-env.png" alt="用周邊環境 Sonaure 製作的資料樣本。包含設施與步行分鐘數的表格，以及街區性格、車站熱鬧程度、居民構成等區域特徵" width="1070" height="590">
+        <div class="stamp" aria-hidden="true">樣本</div>
+      </div>
+      <p class="cap">生成資料的樣本：周邊環境 Sonaure、購房雜費概算書、房源資料單（マイソク）</p>
+    </div>
+  </div>
+</div>
+
+<section id="scenes">
+  <div class="wrap">
+    <span class="eyebrow">漫畫演示</span>
+    <h2>您是否也有過這樣的經歷？</h2>
+    <p class="lead">無論是接待客戶、估價，還是製作資料。把“客戶問了才去查”，變成“提前準備好”。</p>
+    <div class="scenes">
+      <div class="scene">
+        <div class="sn">01</div>
+        <h3>接待客戶·看房</h3>
+        <p>“附近有超市嗎？”“小學呢？”“醫院呢？”當場回答客戶的問題，並以紙質資料交給客戶。</p>
+        <div class="chips"><span>周邊環境 Sonaure</span><span>購房雜費概算書</span><span>租房→購房模擬</span></div>
+        <details><summary><span>看漫畫</span><span class="arr" aria-hidden="true"></span></summary>
+          <p class="mttl">來帶看了，但對這一帶不太熟悉</p>
+          <a class="big" href="../assets/manga-1.jpg?v=20261022" target="_blank" rel="noopener"><img src="../assets/manga-1.jpg?v=20261022" alt="情景1：來帶看了，但對這一帶不太熟悉→先用谷歌地圖大致查一下週邊情況→客戶接連發問：“這附近有超市嗎？”“附近的小學呢？”“醫院之類的也有嗎？”→“請稍等一下哦～”一邊慌忙用手機查，一邊讓客戶等著" width="1122" height="1402" loading="lazy"></a>
+          <a class="zoom" href="../assets/manga-1.jpg?v=20261022" target="_blank" rel="noopener">檢視大圖 →</a>
+        </details>
+      </div>
+      <div class="scene">
+        <div class="sn">02</div>
+        <h3>估價·收購</h3>
+        <p>即使是不熟悉區域的估價或收購諮詢，也能先備齊周邊環境和數字，再做判斷。</p>
+        <div class="chips"><span>收購價格測算</span><span>房產出售收支概算書</span><span>周邊環境 Sonaure</span></div>
+        <details><summary><span>看漫畫</span><span class="arr" aria-hidden="true"></span></summary>
+          <p class="mttl">收到了估價或收購委託，但不是自己熟悉的區域</p>
+          <a class="big" href="../assets/manga-2.jpg?v=20261022" target="_blank" rel="noopener"><img src="../assets/manga-2.jpg?v=20261022" alt="情景2：透過郵件收到估價委託，但不是自己熟悉的區域→其他同行問要不要收購的房源，也在很遠、不熟悉的區域→兩處都不知道周邊有什麼設施，必須去現場確認→房源本身馬上就查了，周邊環境卻一拖再拖" width="1122" height="1402" loading="lazy"></a>
+          <a class="zoom" href="../assets/manga-2.jpg?v=20261022" target="_blank" rel="noopener">檢視大圖 →</a>
+        </details>
+      </div>
+      <div class="scene">
+        <div class="sn">03</div>
+        <h3>製作資料</h3>
+        <p>一邊被電話和來客打斷，一邊查租房初期費用和周邊環境，回過神來已經過了1小時。只要輸入地址和金額，資料當場就能備齊。</p>
+        <div class="chips"><span>租房初期費用概算書</span><span>重說調查專案清單</span><span>房源資料單介紹文自動生成與底部公司欄替換</span></div>
+        <details><summary><span>看漫畫</span><span class="arr" aria-hidden="true"></span></summary>
+          <p class="mttl">在公司做資料，回過神來已經過了1小時</p>
+          <a class="big" href="../assets/manga-3.jpg?v=20261021" target="_blank" rel="noopener"><img src="../assets/manga-3.jpg?v=20261021" alt="情景3：坐到電腦前準備要介紹的房源→辦公室座機響了，去接電話→打完電話後查初期費用和周邊環境→回過神來已經過了1小時" width="1122" height="1402" loading="lazy"></a>
+          <a class="zoom" href="../assets/manga-3.jpg?v=20261021" target="_blank" rel="noopener">檢視大圖 →</a>
+        </details>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="why">
+  <div class="wrap">
+    <div>
+      <h2 class="ph"><span>周邊環境的資料，</span><span>做了更好，</span><span>大家都明白。</span></h2>
+      <p>但大多數房地產公司都是“沒有時間和餘力”，或者“口頭說明就夠了，所以不做”。</p>
+      <p>房地產銷售的理想狀態，難道不是把房源資料和周邊環境資料以紙質或電子資料的形式交給客戶，同時還能講解資料上沒寫的額外知識和資訊嗎？</p>
+      <p class="sum ph"><span>大家都知道應該做，</span><span>卻一直<mark>被擱置的部分</mark>，</span><span>這項服務就是來補上它的。</span></p>
+    </div>
+    <div>
+      <div class="stat">
+        <div class="l">製作周邊環境資料所需時間</div>
+        <div class="old">30分鐘～1小時</div>
+        <div class="new">30秒～1分鐘</div>
+        <p>有了 Sonaure，當場就能製作，以紙質或電子資料交給客戶。以前沒做過的資料也一樣。</p>
+      </div>
+      <div class="can">
+        <div class="l">使用 Sonaure，可以</div>
+        <ul>
+          <li>把專業人士腦中的知識變成看得見的形式，交給對方</li>
+          <li>為接到出售估價、收購諮詢的房源，多提供一項判斷依據</li>
+          <li>更深入地瞭解原本不熟悉的區域</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="use">
+  <div class="wrap">
+    <span class="eyebrow">以周邊環境 Sonaure 為核心</span>
+    <h2>Sonaure 的用武之地</h2>
+    <p class="lead">不只是交給客戶。也能用於公司內部培訓和收購判斷。</p>
+    <div class="use">
+      <div class="ucol">
+        <h3>面向客戶</h3>
+        <div class="u"><svg class="ic" aria-hidden="true"><use href="#i-mail"/></svg><div><span class="utag">郵件</span><b>回覆諮詢時</b><p>除了房源資料，還能附上彙總周邊環境和魅力的補充資料一起回覆。</p></div></div>
+        <div class="u"><svg class="ic" aria-hidden="true"><use href="#i-house"/></svg><div><span class="utag">看房</span><b>傳達房源魅力的素材</b><p>補充到各設施的步行時間、街區特色等僅靠房源資料難以傳達的魅力。</p></div></div>
+        <div class="u"><svg class="ic" aria-hidden="true"><use href="#i-doc"/></svg><div><span class="utag">當面</span><b>供客戶帶回考慮的資料</b><p>介紹房源後，無論是同行還是終端客戶，都能交給對方一份可以和公司或家人一起商量的資料。</p></div></div>
+        <div class="u"><svg class="ic" aria-hidden="true"><use href="#i-satei"/></svg><div><span class="utag">投資者</span><b>向投資者提案</b><p>不只是價格和收益率，還能說明車站客流量、居民構成、租金行情等地區資訊。</p></div></div>
+      </div>
+      <div class="ucol">
+        <h3>公司內部</h3>
+        <div class="u"><svg class="ic" aria-hidden="true"><use href="#i-env"/></svg><div><span class="utag">調查</span><b>首次接觸的區域的房源</b><p>即使是不熟悉的地方，只需輸入地址，就能掌握周邊環境的特點。</p></div></div>
+        <div class="u"><svg class="ic" aria-hidden="true"><use href="#i-people"/></svg><div><span class="utag">培訓</span><b>縮小銷售人員之間的知識差距</b><p>無論是否是自己熟悉的區域，誰來負責都能做出同樣的說明。</p></div></div>
+        <div class="u"><svg class="ic" aria-hidden="true"><use href="#i-plan"/></svg><div><span class="utag">銷售</span><b>受託房源的銷售策略</b><p>成為思考“賣主委託的房源該賣給什麼樣的人、怎麼賣”的素材。</p></div></div>
+      </div>
+      <div class="ucol">
+        <h3>收購·同行之間</h3>
+        <div class="u"><svg class="ic" aria-hidden="true"><use href="#i-kaitori"/></svg><div><span class="utag">判斷</span><b>收購·進貨的判斷</b><p>檢視周邊設施、租賃需求和地價走勢，作為更深一層判斷的素材。</p></div></div>
+        <div class="u"><svg class="ic" aria-hidden="true"><use href="#i-swap"/></svg><div><span class="utag">預先調查</span><b>協助銷售房源的預先調查</b><p>受託協助銷售的房源，也能在去現場之前先整理好周邊資訊。</p></div></div>
+      </div>
+    </div>
+    <div class="anywhere">
+      <h3 class="ph"><span>不受場所限制，</span><span>隨時隨地都能用。</span><small>對忙碌的人也很方便的工具。</small></h3>
+      <div class="aw2">
+        <div class="aw"><svg viewBox="0 0 300 96" width="100%" height="96" role="img" aria-label="用電腦生成 PDF，透過郵件傳送或列印">
+<g fill="none" stroke="#1F2A3A" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="14" width="68" height="44" rx="2" fill="#FFFFFF"/><path d="M30 68h24 M42 58v10"/>
+<path d="M90 36h22 M108 31l5 5-5 5"/>
+<rect x="124" y="12" width="40" height="52" rx="1.5" fill="#EDF2F9"/><path d="M152 12v10h12"/>
+<path d="M176 24h22 M194 19l5 5-5 5 M176 52h22 M194 47l5 5-5 5"/>
+<rect x="212" y="14" width="34" height="22" rx="2" fill="#FFFFFF"/><path d="M213 16l16 11 16-11"/>
+<rect x="216" y="50" width="26" height="12" rx="1.5" fill="#FFFFFF"/><path d="M221 50v-6h16v6 M221 62v6h16v-6"/></g>
+<text x="144" y="44" text-anchor="middle" font-size="11" font-weight="700" fill="#24569F">PDF</text>
+<text x="258" y="29" font-size="11" fill="#5C6675">傳送</text><text x="258" y="61" font-size="11" fill="#5C6675">列印</text>
+<text x="42" y="88" text-anchor="middle" font-size="11" fill="#5C6675">電腦</text></svg><b>在公司</b><p>用電腦。可以透過郵件傳送 PDF，也可以列印出來交給客戶。</p></div>
+        <div class="aw"><svg viewBox="0 0 300 96" width="100%" height="96" role="img" aria-label="用手機生成 PDF，當場透過郵件傳送">
+<g fill="none" stroke="#1F2A3A" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="26" y="8" width="34" height="62" rx="4" fill="#FFFFFF"/><path d="M39 63h8"/>
+<path d="M43 44s-6-5.5-6-10.5a6 6 0 0 1 12 0c0 5-6 10.5-6 10.5z" fill="#EDF2F9"/>
+<path d="M78 40h22 M96 35l5 5-5 5"/>
+<rect x="112" y="14" width="40" height="52" rx="1.5" fill="#EDF2F9"/><path d="M140 14v10h12"/>
+<path d="M166 40h22 M184 35l5 5-5 5"/>
+<rect x="202" y="28" width="38" height="24" rx="2" fill="#FFFFFF"/><path d="M203 30l18 12 18-12"/></g>
+<text x="132" y="46" text-anchor="middle" font-size="11" font-weight="700" fill="#24569F">PDF</text>
+<text x="221" y="70" text-anchor="middle" font-size="11" fill="#5C6675">當場傳送</text>
+<text x="43" y="88" text-anchor="middle" font-size="11" fill="#5C6675">手機</text></svg><b>在外面</b><p>用手機查詢，把 PDF 新增為郵件附件，當場就能傳送。</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="tools">
+  <div class="wrap">
+    <span class="eyebrow">8個工具</span>
+    <h2 class="ph"><span>不只有</span><span>周邊環境 Sonaure。</span></h2>
+    <p class="lead">日常銷售工作中用到的8個工具一應俱全。各工具的介面和資料樣本，請點選“詳情”檢視。</p>
+    <div class="trow">
+      <div class="tgrp"><b>計算</b><small>只需輸入金額</small></div>
+      <div class="tcards">
+        <a class="tool" href="detail-costs.html"><svg class="ic" aria-hidden="true"><use href="#i-costs"/></svg><span class="tbody"><span class="tname">購房雜費概算書</span><span class="tdesc">根據房源價格，生成涵蓋中介費、登記費、貸款費用、保險及清算金的概算書。每個專案的金額都可以修改。</span><span class="more">詳情 →</span></span></a>
+        <a class="tool" href="detail-sale.html"><svg class="ic" aria-hidden="true"><use href="#i-sale"/></svg><span class="tbody"><span class="tname">房產出售收支概算書</span><span class="tdesc">根據出售價格，扣除中介費、抵押權登出費用和轉讓所得稅後的“到手金額”概算書。</span><span class="more">詳情 →</span></span></a>
+        <a class="tool" href="detail-rental.html"><svg class="ic" aria-hidden="true"><use href="#i-rental"/></svg><span class="tbody"><span class="tname">租房初期費用概算書</span><span class="tdesc">根據租金，把押金、禮金、擔保費、按日計算的租金等簽約時的初期費用匯總在1頁上。</span><span class="more">詳情 →</span></span></a>
+        <a class="tool" href="detail-rentbuy.html"><svg class="ic" aria-hidden="true"><use href="#i-rentbuy"/></svg><span class="tbody"><span class="tname">租房→購房模擬</span><span class="tdesc">按與現在租金相同的支付額，倒推“能買多少錢的房子”。還包括出售後的剩餘金額和實際租金。</span><span class="more">詳情 →</span></span></a>
+      </div>
+    </div>
+    <div class="trow">
+      <div class="tgrp"><b>調查</b><small>只需輸入地址</small></div>
+      <div class="tcards">
+        <a class="tool" href="detail-env.html"><svg class="ic" aria-hidden="true"><use href="#i-env"/></svg><span class="tbody"><span class="tname">周邊環境 Sonaure</span><span class="tdesc">把車站、學校、超市、醫院等連同步行分鐘數彙總在1頁上。居民構成、車站熱鬧程度、地基等“區域特徵”也附帶出處。可以選擇要調查的設施（25項）。</span><span class="more">詳情 →</span></span></a>
+        <a class="tool" href="detail-juusetsu.html"><svg class="ic" aria-hidden="true"><use href="#i-juusetsu"/></svg><span class="tbody"><span class="tname">重說調查專案清單</span><span class="tdesc">區域劃分、用途地域、建蔽率／容積率、防火指定、災害風險。根據地址分揀出“必須調查的專案”，跨越邊界時標註“需確認”。</span><span class="more">詳情 →</span></span></a>
+        <a class="tool" href="detail-kaitori.html"><svg class="ic" aria-hidden="true"><use href="#i-kaitori"/></svg><span class="tbody"><span class="tname">收購價格測算</span><span class="tdesc">根據預計出售價格，按目標利潤率倒推“最多能以多少錢收購”。</span><span class="more">詳情 →</span></span></a>
+      </div>
+    </div>
+    <div class="trow">
+      <div class="tgrp"><b>製作</b><small>介紹文與圖紙</small></div>
+      <div class="tcards">
+        <a class="tool" href="detail-maisoku.html"><svg class="ic" aria-hidden="true"><use href="#i-maisoku"/></svg><span class="tbody"><span class="tname">房源資料單介紹文自動生成與底部公司欄替換</span><span class="tdesc">只需上傳房源資料單（マイソク），即可自動生成包含房源資訊和周邊推薦（車站、購物、學校、醫院等）的介紹文。還能在同一張圖紙上，把公司欄換成自家公司的資訊，即“替換底部公司欄”。</span><span class="more">詳情 →</span></span></a>
+      </div>
+    </div>
+    <p class="small tnote">※ 報告並非基於《宅地建物交易業法》的重要事項說明書。金額為基於一般前提的概算。</p>
+  </div>
+</section>
+
+<section class="price" id="price">
+  <div class="wrap">
+    <div>
+      <span class="eyebrow">費用</span>
+      <h2 class="ph"><span>按門店簽約，</span><span>門店全員都能使用。</span></h2>
+      <p class="lead" style="margin-bottom:22px">按門店（《宅地建物交易業法》上的營業所）簽約。1份合同發放的賬號，可供門店全體人員共享使用（電腦和手機合計最多15臺）。如需在多家門店匯入，請與我們商談。</p>
+      <a class="btn" href="mailto:sonaure100@gmail.com?subject=%E3%80%90Sonaure%E3%80%91%E7%B4%A2%E5%8F%96%E4%BB%B7%E6%A0%BC%E8%B5%84%E6%96%99&amp;body=%E5%85%AC%E5%8F%B8%E5%90%8D%E7%A7%B0%EF%BC%9A%0D%0A%E8%81%94%E7%B3%BB%E4%BA%BA%E5%A7%93%E5%90%8D%EF%BC%9A%0D%0A%E9%A2%84%E8%AE%A1%E4%BD%BF%E7%94%A8%E4%BA%BA%E6%95%B0%EF%BC%88%E9%80%89%E5%A1%AB%EF%BC%89%EF%BC%9A%0D%0A">索取價格資料</a>
+      <p class="small" style="margin-top:14px">申請方式：登入應用後，在“套餐·合同”中辦理。本服務面向企業使用者。</p>
+    </div>
+    <table>
+      <caption>收費方式</caption>
+      <tr><th>使用費</th><td>每月固定費用（無限暢用套餐）。周邊環境 Sonaure 等也不限使用次數</td></tr>
+      <tr><th>支付</th><td>申請當天收取首月費用，之後每月收費一次（不按日計算）</td></tr>
+      <tr><th>多家門店</th><td>2家以上門店匯入，請與我們商談</td></tr>
+      <tr><th>解約</th><td>隨時可以（可使用到已付費期間結束）</td></tr>
+      <tr><th>價格</th><td>在資料中介紹。申請前也可以在申請頁面上確認</td></tr>
+    </table>
+  </div>
+</section>
+
+<section class="info" id="info">
+  <div class="wrap">
+    <div id="articles">
+      <span class="eyebrow">房地產實用資訊</span>
+      <h2>費用·稅金·調查解說</h2>
+      <p class="lead">由宅地建物交易士解說費用、稅金、手續和房源調查。工具給出的數字依據，也可以在文章中確認。</p>
+      <ul class="list">
+        <li><a href="../blog/koukousei-fudosan-toushi.html">高中生也能懂的房地產投資｜把5臺遊戲機借給朋友的故事（日文）</a></li>
+        <li><a href="../blog/chintai-vs-kounyu.html">租房和買房哪個划算？計算了按與租金同額購房時的實際負擔（日文）</a></li>
+        <li><a href="../blog/bukken-kakaku-shohiyo-zukai.html">房價＋雜費＝支付總額｜圖解“房價以外要花的錢”（日文）</a></li>
+        <li><a href="../blog/chintai-shokihiyo-nankagetsu.html">租房初期費用相當於幾個月的租金？實測範圍為3～8個月（日文）</a></li>
+      </ul>
+      <p class="next"><a class="tlink" href="../blog/index.html">檢視文章列表（日文）</a></p>
+    </div>
+    <div>
+      <span class="eyebrow">計算工具</span>
+      <h2>在瀏覽器中，馬上計算</h2>
+      <p class="lead">只需在瀏覽器中開啟即可使用的計算頁面。也可以和客戶一起看著螢幕操作。</p>
+      <ul class="list">
+        <li><a href="../tools/kounyu-shohiyo.html">購房雜費概算書（日文）</a></li>
+        <li><a href="../tools/chintai-shokihiyo.html">租房初期費用模擬（日文）</a></li>
+        <li><a href="../tools/baikyaku-tedori.html">房產出售到手金額模擬（日文）</a></li>
+        <li><a href="../tools/cf-simulation.html">房地產投資現金流模擬（日文）</a></li>
+      </ul>
+      <p class="next"><a class="tlink" href="../tools/index.html">檢視計算工具列表（日文）</a></p>
+    </div>
+  </div>
+</section>
+
+<section class="final">
+  <div class="wrap">
+    <h2 class="ph"><span>成為能聊周邊環境、</span><span>也能遞上資料的銷售。</span></h2>
+    <p class="lead" style="margin-bottom:22px">贏得粉絲，成為被眾多客戶選擇的銷售。先從計算功能開始。</p>
+    <div class="ctas"><a class="btn" href="https://app.sonae-are.com/?from=business">在應用中試用</a><a class="tlink" href="mailto:sonaure100@gmail.com?subject=%E3%80%90Sonaure%E3%80%91%E7%B4%A2%E5%8F%96%E4%BB%B7%E6%A0%BC%E8%B5%84%E6%96%99&amp;body=%E5%85%AC%E5%8F%B8%E5%90%8D%E7%A7%B0%EF%BC%9A%0D%0A%E8%81%94%E7%B3%BB%E4%BA%BA%E5%A7%93%E5%90%8D%EF%BC%9A%0D%0A%E9%A2%84%E8%AE%A1%E4%BD%BF%E7%94%A8%E4%BA%BA%E6%95%B0%EF%BC%88%E9%80%89%E5%A1%AB%EF%BC%89%EF%BC%9A%0D%0A">索取價格資料</a><a class="tlink" href="mailto:sonaure100@gmail.com?subject=%E3%80%90Sonaure%E3%80%91%E5%AF%BC%E5%85%A5%E5%92%A8%E8%AF%A2">匯入諮詢</a></div>
+    <a class="who" href="personal.html">致買房、賣房、租房以及考慮房地產投資的您 →</a>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="cols">
+      <div><b>Sonaure</b><br>有備無患，再添一份驚喜與感動</div>
+      <nav aria-label="站內頁面"><a href="personal.html">個人使用者</a><a href="../blog/index.html">文章列表（日文）</a><a href="../tools/index.html">計算工具（日文）</a><a href="business.html">業務概要</a><a href="operator.html">運營者資訊</a><a href="terms.html">服務條款</a><a href="tokushoho.html">基於《特定商業交易法》的標示</a><a href="privacy.html">隱私政策</a></nav>
+    </div>
+    <div class="dis">※ 本頁面中的時間和金額是本公司基於一般前提的估算和參考，並不保證效果。<br>匯入諮詢·支援：sonaure100@gmail.com</div>
+    <p class="small">本頁面譯自日文原文。Sonaure 應用程式及其生成的檔案目前為日文。</p>
+  </div>
+</footer>
+</body>
+</html>

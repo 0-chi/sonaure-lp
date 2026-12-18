@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sonaure | Neighborhood info and the money talk, turned into documents on the spot | Research &amp; document tool for real estate agents</title>
+<meta name="description" content="An automatic research-report tool for real estate agencies and their sales staff. Just enter an address or a price, and in minutes you get customer-ready documents: Neighborhood Sonaure, purchase closing costs, sale proceeds, rental move-in costs and buy-back price estimates. Supervised by a licensed real estate broker (takken-shi). Contracts are per branch, and everyone at the branch can share one account.">
+<link rel="canonical" href="https://sonae-are.com/en/">
+<meta property="og:title" content="Sonaure | Be the agency that turns neighborhood info and the money talk into documents you hand over on the spot">
+<meta property="og:description" content="Just enter an address or amounts, and documents for Neighborhood Sonaure, purchase closing costs, net proceeds from a sale and rental move-in costs are ready in 30 seconds to 1 minute. It also sorts jūsetsu investigation items and creates property copy and footer-band replacements from a maisoku. Contracts are per branch, shared by everyone at the branch.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://sonae-are.com/en/">
+<meta property="og:locale" content="en_US">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700&amp;display=swap">
+<link rel="stylesheet" href="../assets/paper.css?v=20261106">
+<style>
+  /* このページだけの部品。色・文字・ボタン・ツールのカードは assets/paper.css */
+  /* ヒーローの書類の見本：紙を3枚重ねた見せ方（枠線1pxだけ。ぼかした影は付けない） */
+  .stack { position: relative; height: 420px; }
+  .stack img { position: absolute; width: 78%; height: auto; background: #fff; border: 1px solid var(--rule); }
+  .stack .p1 { left: 0; top: 14px; transform: rotate(-4deg); }
+  .stack .p2 { right: 0; top: 0; transform: rotate(3deg); }
+  .stack .p3 { left: 11%; top: 118px; width: 84%; }
+  .stack .stamp { right: 3%; top: 92px; }
+
+  /* こんな経験、ありませんか？：場面ごとのカード。漫画は「漫画で見る」で開く */
+  .scenes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; align-items: start; }
+  .scene { background: var(--card); border: 1px solid var(--rule); padding: 26px 24px 18px; }
+  .scene .sn { font-size: 13px; letter-spacing: .14em; color: var(--sub); }
+  .scene h3 { margin: 4px 0 10px; font-size: 20px; }
+  .scene > p { margin: 0 0 14px; font-size: 15px; }
+  .chips span { display: inline-block; font-size: 12.5px; border: 1px solid var(--rule); padding: 2px 9px; margin: 0 6px 6px 0; background: var(--paper); line-height: 1.7; }
+  .scene details { margin-top: 10px; border-top: 1px solid var(--rule); padding-top: 10px; }
+  .scene summary { cursor: pointer; list-style: none; font-size: 14px; font-weight: 700; color: var(--blue); display: flex; justify-content: space-between; align-items: center; }
+  .scene summary::-webkit-details-marker { display: none; }
+  .scene summary .arr::after { content: "＋"; }
+  .scene details[open] summary .arr::after { content: "－"; }
+  .scene .mttl { margin: 10px 0 0; font-size: 13px; color: var(--sub); }
+  .scene details img { display: block; width: 100%; height: auto; margin-top: 8px; border: 1px solid var(--rule); }
+  .scene .zoom { display: inline-block; margin-top: 8px; font-size: 13px; font-weight: 700; text-decoration: none; }
+
+  /* 分かっている：左に文章、右に時間の数字と「Sonaureを使えば」 */
+  .why .wrap { display: grid; grid-template-columns: 1.1fr .9fr; gap: 56px; align-items: start; }
+  .why p { margin: 0 0 14px; }
+  .sum { margin: 34px 0 0; font-size: clamp(20px, 2.6vw, 27px); font-weight: 700; line-height: 1.6; letter-spacing: .02em; }
+  .sum mark { background: linear-gradient(transparent 62%, rgba(196, 80, 46, .28) 62%); color: inherit; }
+  .stat { background: var(--card); border: 1px solid var(--rule); padding: 24px 26px; }
+  .stat .l { font-size: 13px; color: var(--sub); letter-spacing: .06em; }
+  .stat .old { font-size: 26px; color: var(--sub); text-decoration: line-through; text-decoration-color: var(--red); text-decoration-thickness: 3px; }
+  .stat .new { font-size: 40px; font-weight: 700; color: var(--red); line-height: 1.2; }
+  .stat p { margin: 8px 0 0; font-size: 14px; color: var(--sub); }
+  .can { margin-top: 22px; }
+  .can .l { font-size: 13px; color: var(--sub); letter-spacing: .06em; border-bottom: 1px solid var(--ink); padding-bottom: 6px; }
+  .can ul { list-style: none; margin: 0; padding: 0; }
+  .can li { padding: 10px 0 10px 26px; border-bottom: 1px solid var(--rule); position: relative; font-size: 15px; }
+  .can li::before { content: "✓"; position: absolute; left: 2px; color: var(--blue); font-weight: 700; }
+
+  /* 活きる場面：相手ごとに3つの列。箱にせず、罫線で区切る */
+  .use { display: grid; grid-template-columns: repeat(3, 1fr); gap: 36px; }
+  .ucol h3 { margin: 0; font-size: 15px; letter-spacing: .08em; color: var(--sub); border-bottom: 1px solid var(--ink); padding-bottom: 8px; }
+  .u { display: flex; gap: 12px; padding: 16px 0 14px; border-bottom: 1px solid var(--rule); }
+  .u .ic { flex: none; margin-top: 3px; }
+  .utag { display: inline-block; font-size: 11.5px; color: var(--sub); border: 1px solid var(--rule); padding: 0 7px; background: var(--card); margin-bottom: 4px; line-height: 1.7; }
+  .u b { display: block; font-size: 16px; line-height: 1.5; }
+  .u p { margin: 4px 0 0; font-size: 14px; color: var(--sub); line-height: 1.7; }
+  .anywhere { margin-top: 48px; }
+  .anywhere h3 { margin: 0 0 16px; font-size: 20px; line-height: 1.5; }
+  .anywhere h3 small { display: block; font-size: 14px; font-weight: 400; color: var(--sub); margin-top: 2px; }
+  .aw2 { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+  .aw { background: var(--card); border: 1px solid var(--rule); padding: 22px 24px 18px; }
+  .aw svg { display: block; max-width: 300px; font-family: inherit; }
+  .aw b { display: block; margin-top: 8px; font-size: 16px; }
+  .aw p { margin: 4px 0 0; font-size: 14.5px; color: var(--sub); }
+
+  /* 料金 */
+  .price .wrap { display: grid; grid-template-columns: 1fr 1.1fr; gap: 56px; align-items: start; }
+  .price table { width: 100%; border-collapse: collapse; background: var(--card); border: 1px solid var(--rule); font-size: 14.5px; }
+  .price th, .price td { text-align: left; padding: 12px 16px; border-bottom: 1px solid var(--rule); vertical-align: top; }
+  .price th { width: 9em; font-weight: 700; white-space: nowrap; }
+  .price tr:last-child th, .price tr:last-child td { border-bottom: none; }
+  .price caption { text-align: left; font-size: 13px; letter-spacing: .08em; color: var(--sub); padding: 0 0 8px; }
+
+  /* 記事・計算ツール */
+  .info .wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; }
+  .info .lead { margin-bottom: 16px; }
+  .info .next { margin: 14px 0 0; }
+
+  @media (max-width: 860px) {
+    .why .wrap, .price .wrap, .info .wrap { grid-template-columns: 1fr; gap: 34px; }
+    .stack { height: auto; aspect-ratio: 1.2; max-width: 420px; }
+    .scenes, .use, .aw2 { grid-template-columns: 1fr; }
+    .use { gap: 28px; }
+    .price th { width: 7em; padding: 11px 12px; } .price td { padding: 11px 12px; }
+  }
+  /* 契約Sonaureくんのお知らせ（いちばん上に大きく。帯ぜんたいが keiyaku.html へのリンク）。2026-11-19 運営者の指示
+     文は運営者の言葉のまま。プレリリースが終わったら、帯ごと外すか文を変える */
+  .kband { display: block; background: var(--blue); color: #fff; text-decoration: none; }
+  .kband:hover { background: var(--blue-d); }
+  .kband:focus-visible { outline: 3px solid var(--ink); outline-offset: -3px; }
+  .kband-in { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 44px; align-items: center; padding-block: 40px; }
+  .kband-tag { display: inline-block; font-size: 13px; letter-spacing: .1em; border: 1px solid rgba(255, 255, 255, .85); padding: 0 10px; line-height: 1.9; margin-bottom: 14px; }
+  .kband-h { margin: 0 0 22px; font-size: clamp(26px, 3vw, 36px); font-weight: 700; line-height: 1.5; letter-spacing: .02em; text-wrap: balance; }
+  .kband-h > span { display: inline-block; }
+  .kband-more { display: inline-block; background: #fff; color: var(--blue); font-weight: 700; font-size: 15.5px; line-height: 1.6; padding: 12px 30px; border-radius: 4px; }
+  .kband:hover .kband-more { color: var(--blue-d); }
+  .kband-img { display: block; width: 100%; height: auto; background: #fff; border: 1px solid rgba(255, 255, 255, .7); }
+  @media (max-width: 860px) {
+    .kband-in { grid-template-columns: minmax(0, 1fr); gap: 22px; padding-block: 28px 30px; }
+    .kband-h { font-size: clamp(22px, 6.6vw, 30px); margin-bottom: 18px; }
+    .kband-more { display: block; text-align: center; }
+  }
+  /* English: let long words wrap instead of overflowing */
+  .stat .new { overflow-wrap: anywhere; }
+</style>
+<!-- lang:head -->
+<link rel="alternate" hreflang="ja" href="https://sonae-are.com/">
+<link rel="alternate" hreflang="en" href="https://sonae-are.com/en/">
+<link rel="alternate" hreflang="zh-Hans" href="https://sonae-are.com/zh/">
+<link rel="alternate" hreflang="zh-Hant" href="https://sonae-are.com/zh-hant/">
+<link rel="alternate" hreflang="x-default" href="https://sonae-are.com/">
+<link rel="stylesheet" href="../assets/lang.css?v=20261218">
+<!-- /lang:head -->
+</head>
+<body>
+<!-- lang:bar -->
+<nav class="langbar" aria-label="Language"><span class="lb-ico" aria-hidden="true">🌐</span><a href="../index.html" hreflang="ja" lang="ja">日本語</a><a href="../en/index.html" hreflang="en" lang="en" aria-current="true">English</a><a href="../zh/index.html" hreflang="zh-Hans" lang="zh-Hans">简体中文</a><a href="../zh-hant/index.html" hreflang="zh-Hant" lang="zh-Hant">繁體中文</a></nav>
+<!-- /lang:bar -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="i-costs" viewBox="0 0 24 24"><rect x="5" y="2.5" width="14" height="19" rx="2" fill="#EDF2F9" stroke="#1A1A1A" stroke-width="1.75" vector-effect="non-scaling-stroke"/><rect x="8" y="5.5" width="8" height="3.5" rx="0.75" fill="none" stroke="#24569F" stroke-width="1.75" vector-effect="non-scaling-stroke"/><path d="M8.5 13h1 M11.5 13h1 M14.5 13h1 M8.5 16.5h1 M11.5 16.5h1 M14.5 16.5h1" fill="none" stroke="#1A1A1A" stroke-width="1.75" vector-effect="non-scaling-stroke"/></symbol><symbol id="i-sale" viewBox="0 0 24 24"><path d="M4.5 10.5V20.5h9V10.5" fill="#EDF2F9" stroke="#1A1A1A" stroke-width="1.75" vector-effect="non-scaling-stroke"/><path d="M2.5 12 9 6l6.5 6" fill="none" stroke="#1A1A1A" stroke-width="1.75" vector-effect="non-scaling-stroke"/><path d="M8 20.5v-4h2v4" fill="none" stroke="#1A1A1A" stroke-width="1.75" vector-effect="non-scaling-stroke"/><path d="M19.5 20.5V5 M16.5 8l3-3 3 3" fill="none" stroke="#24569F" stroke-width="1.75" vector-effect="non-scaling-stroke"/></symbol><symbol id="i-rental" viewBox="0 0 24 24"><circle cx="8" cy="12" r="5" fill="#EDF2F9" stroke="#1A1A1A" stroke-width="1.75" vector-effect="non-scaling-stroke"/><path d="M13 12h8.5 M18.5 12v3 M21.5 12v2" fill="none" stroke="#1A1A1A" stroke-width="1.75" vector-effect="non-scaling-stroke"/><circle cx="8" cy="12" r="1.5" fill="none" stroke="#24569F" stroke-width="1.75" vector-effect="non-scaling-stroke"/></symbol><symbol id="i-rentbuy" viewBox="0 0 24 24"><path d="M2.5 14h7 M7 11l3 3-3 3" fill="none" stroke="#24569F" stroke-width="1.75" vector-effect="non-scaling-stroke"/><path d="M13.5 11.5V20.5h7V11.5" fill="#EDF2F9" stroke="#1A1A1A" stroke-width="1.75" vector-effect="non-scaling-stroke"/><path d="M12 13l5-5 5 5" fill="none" stroke="#1A1A1A" stroke-width="1.75" vector-effect="non-scaling-stroke"/></symbol><symbol id="i-env" viewBox="0 0 24 24"><path d="M12 21.5s-6.5-6.2-6.5-11.5a6.5 6.5 0 0 1 13 0c0 5.3-6.5 11.5-6.5 11.5z" fill="#EDF2F9" stroke="#1A1A1A" stroke-width="1.75" vector-effect="non-scaling-stroke"/><circle cx="12" cy="10" r="2.25" fill="none" stroke="#24569F" stroke-width="1.75" vector-effect="non-scaling-stroke"/></symbol><symbol id="i-juusetsu" viewBox="0 0 24 24"><rect x="3.5" y="2.5" width="11.5" height="17" rx="1.5" fill="#EDF2F9" stroke="#1A1A1A" stroke-width="1.75" vector-effect="non-scaling-stroke"/><path d="M6.5 7h5.5 M6.5 10.5h3.5" fill="none" stroke="#1A1A1A" stroke-width="1.75" vector-effect="non-scaling-stroke"/><circle cx="15.5" cy="15" r="3.75" fill="#FFFFFF" stroke="#24569F" stroke-width="1.75" vector-effect="non-scaling-stroke"/><path d="M18.25 17.75l3 3" fill="none" stroke="#1A1A1A" stroke-width="1.75" vector-effect="non-scaling-stroke"/></symbol><symbol id="i-kaitori" viewBox="0 0 24 24"><path d="M5 10V21h14V10" fill="#EDF2F9" stroke="#1A1A1A" stroke-width="1.75" vector-effect="non-scaling-stroke"/><path d="M2.5 12 12 3.5l9.5 8.5" fill="none" stroke="#1A1A1A" stroke-width="1.75" vector-effect="non-scaling-stroke"/><path d="M9.5 11.5 12 15l2.5-3.5 M12 15v4 M10 16h4 M10 18h4" fill="none" stroke="#24569F" stroke-width="1.75" vector-effect="non-scaling-stroke"/></symbol><symbol id="i-maisoku" viewBox="0 0 24 24"><rect x="4" y="2.5" width="16" height="19" rx="1.5" fill="#EDF2F9" stroke="#1A1A1A" stroke-width="1.75" vector-effect="non-scaling-stroke"/><path d="M8 12l4-3.5 4 3.5 M9.25 11v4.5h5.5V11" fill="none" stroke="#24569F" stroke-width="1.75" vector-effect="non-scaling-stroke"/><path d="M7.5 18.5h9" fill="none" stroke="#1A1A1A" stroke-width="1.75" vector-effect="non-scaling-stroke"/></symbol><symbol id="i-satei" viewBox="0 0 24 24"><path d="M4 11.5V21h9.5v-9.5" fill="#EDF2F9" stroke="#1A1A1A" stroke-width="1.75" vector-effect="non-scaling-stroke"/><path d="M2.5 13l6.25-6 6.25 6" fill="none" stroke="#1A1A1A" stroke-width="1.75" vector-effect="non-scaling-stroke"/><path d="M15 20l2.5-4 2 1.5 2.5-5" fill="none" stroke="#24569F" stroke-width="1.75" vector-effect="non-scaling-stroke"/></symbol><symbol id="i-mail" viewBox="0 0 24 24"><rect x="2.5" y="5" width="19" height="14" rx="2" fill="#EDF2F9" stroke="#1A1A1A" stroke-width="1.75" vector-effect="non-scaling-stroke"/><path d="M3 6.5l9 7 9-7" fill="none" stroke="#24569F" stroke-width="1.75" vector-effect="non-scaling-stroke"/></symbol><symbol id="i-house" viewBox="0 0 24 24"><path d="M5 10.5V20.5h14V10.5" fill="#EDF2F9" stroke="#1A1A1A" stroke-width="1.75" vector-effect="non-scaling-stroke"/><path d="M2.5 12 12 3.5l9.5 8.5" fill="none" stroke="#1A1A1A" stroke-width="1.75" vector-effect="non-scaling-stroke"/><path d="M10 20.5v-5h4v5" fill="none" stroke="#24569F" stroke-width="1.75" vector-effect="non-scaling-stroke"/></symbol><symbol id="i-doc" viewBox="0 0 24 24"><rect x="4.5" y="2.5" width="15" height="19" rx="1.5" fill="#EDF2F9" stroke="#1A1A1A" stroke-width="1.75" vector-effect="non-scaling-stroke"/><path d="M8 8h8 M8 11.5h8 M8 15h5" fill="none" stroke="#1A1A1A" stroke-width="1.75" vector-effect="non-scaling-stroke"/><path d="M14.5 18.5l1.5 1.5 3-3" fill="none" stroke="#24569F" stroke-width="1.75" vector-effect="non-scaling-stroke"/></symbol><symbol id="i-people" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.25" fill="#EDF2F9" stroke="#1A1A1A" stroke-width="1.75" vector-effect="non-scaling-stroke"/><path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6" fill="none" stroke="#1A1A1A" stroke-width="1.75" vector-effect="non-scaling-stroke"/><path d="M19.5 9a2.5 2.5 0 1 1-5 0a2.5 2.5 0 1 1 5 0 M17 14.5c2.6 0 4.5 1.9 4.5 4.5" fill="none" stroke="#24569F" stroke-width="1.75" vector-effect="non-scaling-stroke"/></symbol><symbol id="i-plan" viewBox="0 0 24 24"><rect x="4" y="3.5" width="16" height="18" rx="1.5" fill="#EDF2F9" stroke="#1A1A1A" stroke-width="1.75" vector-effect="non-scaling-stroke"/><path d="M8 3.5V2 M16 3.5V2 M4 8h16 M8 13h3 M8 17h3" fill="none" stroke="#1A1A1A" stroke-width="1.75" vector-effect="non-scaling-stroke"/><path d="M13.5 15l1.5 1.5 3-3" fill="none" stroke="#24569F" stroke-width="1.75" vector-effect="non-scaling-stroke"/></symbol><symbol id="i-swap" viewBox="0 0 24 24"><path d="M3 8.5h15 M15 5l3 3.5-3 3.5" fill="none" stroke="#1A1A1A" stroke-width="1.75" vector-effect="non-scaling-stroke"/><path d="M21 15.5H6 M9 12l-3 3.5 3 3.5" fill="none" stroke="#24569F" stroke-width="1.75" vector-effect="non-scaling-stroke"/></symbol></svg>
+
+<header>
+  <div class="wrap bar">
+    <a class="logo" href="index.html">Sonaure</a>
+    <nav aria-label="On this page"><a href="#use">Use cases</a><a href="#tools">Tools</a><a href="#price">Pricing</a><a href="#info">Articles &amp; calculators</a></nav>
+    <a class="go" href="https://app.sonae-are.com/?from=business">Log in / Sign up</a>
+  </div>
+</header>
+
+<a class="kband" href="keiyaku.html">
+  <div class="wrap kband-in">
+    <div>
+      <span class="kband-tag">New service · Now in pre-release</span>
+      <p class="kband-h">Semi-automate your jūsetsu drafting! Keiyaku Sonaure-kun, the contract assistant that supports you from contract to closing, is now in pre-release!</p>
+      <span class="kband-more">Learn more →</span>
+    </div>
+    <img class="kband-img" src="../assets/keiyaku/hero.jpg" alt="Keiyaku Sonaure-kun's jūsetsu screen (sample). Values read from the source documents are filled into the fields of the jūsetsu form" width="1280" height="720">
+  </div>
+</a>
+
+<div class="hero">
+  <div class="wrap">
+    <div>
+      <h1 class="ph"><span class="pre">Being a property pro is a given.</span>Neighborhood info and the money talk, too. Be the agency that puts them on paper and hands them over, on the spot.</h1>
+      <p>Just enter an address or amounts, and documents for Neighborhood Sonaure, purchase closing costs, net proceeds from a sale and rental move-in costs are ready in 30 seconds to 1 minute. Sorting jūsetsu investigation items, writing property copy from a maisoku and footer-band replacement all happen on the same screen, too.</p>
+      <div class="ctas"><a class="btn" href="https://app.sonae-are.com/?from=business">Try the app</a><a class="tlink" href="mailto:sonaure100@gmail.com?subject=%E3%80%90Sonaure%E3%80%91Request%20for%20pricing%20materials&amp;body=Company%20name%3A%0D%0AYour%20name%3A%0D%0ANumber%20of%20planned%20users%20%28optional%29%3A%0D%0A">Request pricing materials</a></div>
+      <div class="trust">Developed and supervised by a <a href="operator.html">licensed real estate broker (takken-shi)</a>.</div>
+    </div>
+    <div>
+      <div class="stack">
+        <img class="p1" src="../assets/sample-costs.png" alt="Sample closing-cost estimate for a property purchase" width="1070" height="800">
+        <img class="p2" src="../assets/sample-maisoku.png" alt="Sample maisoku (a property flyer in the REINS format)" width="1070" height="749">
+        <img class="p3" src="../assets/sample-env.png" alt="Sample document made with Neighborhood Sonaure: a table of facilities with walking times, plus area features such as the town's character, how busy the station is and who lives there" width="1070" height="590">
+        <div class="stamp" aria-hidden="true" style="font-size:12.5px;letter-spacing:0">Sample</div>
+      </div>
+      <p class="cap">Samples of the finished documents: Neighborhood Sonaure, a closing-cost estimate for a property purchase, and a maisoku</p>
+    </div>
+  </div>
+</div>
+
+<section id="scenes">
+  <div class="wrap">
+    <span class="eyebrow">See it in manga</span>
+    <h2>Sound familiar?</h2>
+    <p class="lead">With customers, with appraisals, with paperwork. We turn “looking it up after the customer asks” into “having it ready before they ask.”</p>
+    <div class="scenes">
+      <div class="scene">
+        <div class="sn">01</div>
+        <h3>Customer meetings &amp; viewings</h3>
+        <p>“Is there a supermarket nearby?” “What about elementary schools?” “Hospitals?” Answer customers' questions on the spot, and hand them the answers on paper.</p>
+        <div class="chips"><span>Neighborhood Sonaure</span><span>Closing-cost estimate for a property purchase</span><span>Rent-vs-Buy simulation</span></div>
+        <details><summary><span>Read the manga</span><span class="arr" aria-hidden="true"></span></summary>
+          <p class="mttl">At a property viewing in an area I don't know well</p>
+          <a class="big" href="../assets/manga-1.jpg?v=20261022" target="_blank" rel="noopener"><img src="../assets/manga-1.jpg?v=20261022" alt="Pattern 1: You arrive at a property viewing in an area you don't know well → you do a quick Google Maps search to get a feel for it → the customer fires off questions: “Is there a supermarket nearby?” “Where's the nearest elementary school?” “Are there hospitals around, too?” → “Just a moment, please!” You search on your phone in a hurry while the customer waits" width="1122" height="1402" loading="lazy"></a>
+          <a class="zoom" href="../assets/manga-1.jpg?v=20261022" target="_blank" rel="noopener">View larger →</a>
+        </details>
+      </div>
+      <div class="scene">
+        <div class="sn">02</div>
+        <h3>Appraisals &amp; buy-backs</h3>
+        <p>Even for appraisal or buy-back inquiries in areas you don't know well, line up the surroundings and the numbers before you decide.</p>
+        <div class="chips"><span>Buy-back price estimate</span><span>Sale-proceeds estimate for a property sale</span><span>Neighborhood Sonaure</span></div>
+        <details><summary><span>Read the manga</span><span class="arr" aria-hidden="true"></span></summary>
+          <p class="mttl">An appraisal or buy-back request came in, but it's not my area</p>
+          <a class="big" href="../assets/manga-2.jpg?v=20261022" target="_blank" rel="noopener"><img src="../assets/manga-2.jpg?v=20261022" alt="Pattern 2: An appraisal request arrives by email, but it's not an area you know well → a property another agency offered you for buy-back is also in a distant, unfamiliar area → for both, you don't know what facilities are nearby and would have to check on site → you research the property itself right away, but put off the neighborhood" width="1122" height="1402" loading="lazy"></a>
+          <a class="zoom" href="../assets/manga-2.jpg?v=20261022" target="_blank" rel="noopener">View larger →</a>
+        </details>
+      </div>
+      <div class="scene">
+        <div class="sn">03</div>
+        <h3>Preparing documents</h3>
+        <p>Looking up move-in costs and the neighborhood while phone calls and visitors keep interrupting you, and suddenly an hour is gone. Enter the address and amounts, and the documents are ready on the spot.</p>
+        <div class="chips"><span>Rental move-in cost estimate</span><span>Jūsetsu investigation checklist</span><span>Maisoku copy generator &amp; footer-band replacement</span></div>
+        <details><summary><span>Read the manga</span><span class="arr" aria-hidden="true"></span></summary>
+          <p class="mttl">Making documents at the office, and suddenly an hour has passed</p>
+          <a class="big" href="../assets/manga-3.jpg?v=20261021" target="_blank" rel="noopener"><img src="../assets/manga-3.jpg?v=20261021" alt="Pattern 3: You sit down at the computer to prepare a property to introduce → the office phone rings and you answer it → after the call, you look up the move-in costs and the neighborhood → before you know it, an hour has gone by" width="1122" height="1402" loading="lazy"></a>
+          <a class="zoom" href="../assets/manga-3.jpg?v=20261021" target="_blank" rel="noopener">View larger →</a>
+        </details>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="why">
+  <div class="wrap">
+    <div>
+      <h2>We all know a neighborhood document is worth making, too.</h2>
+      <p>Yet most real estate agencies say “we don't have the time or the capacity” or “we explain it verbally, so we don't make one.”</p>
+      <p>Isn't the ideal for a real estate agent to hand customers both the property documents and a neighborhood document, on paper or as data, and then still be able to explain the extra knowledge and information that isn't written in them?</p>
+      <p class="sum">Everyone knew it was worth doing. Sonaure fills in <mark>the part that kept getting left undone</mark>.</p>
+    </div>
+    <div>
+      <div class="stat">
+        <div class="l">Time to make a neighborhood document</div>
+        <div class="old">30 min – 1 hour</div>
+        <div class="new">30 sec – 1 min</div>
+        <p>With Sonaure, you make it on the spot and give it to customers on paper or as data. Even the documents you never used to make.</p>
+      </div>
+      <div class="can">
+        <div class="l">With Sonaure, you can</div>
+        <ul>
+          <li>Turn what's in a pro's head into something you can hand over</li>
+          <li>Gain one more basis for judging properties you're asked to appraise or buy</li>
+          <li>Get to know unfamiliar areas more deeply</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="use">
+  <div class="wrap">
+    <span class="eyebrow">Built around Neighborhood Sonaure</span>
+    <h2>Where Sonaure helps</h2>
+    <p class="lead">It's not only for handing to customers. You can also use it for in-house training and purchasing decisions.</p>
+    <div class="use">
+      <div class="ucol">
+        <h3>For customers</h3>
+        <div class="u"><svg class="ic" aria-hidden="true"><use href="#i-mail"/></svg><div><span class="utag">By email</span><b>Replying to inquiries</b><p>Reply with not only the property documents but also a supplementary document summarizing the neighborhood and its appeal.</p></div></div>
+        <div class="u"><svg class="ic" aria-hidden="true"><use href="#i-house"/></svg><div><span class="utag">At viewings</span><b>Material that conveys a property's appeal</b><p>Add appeal that property documents alone can't convey, such as walking times to facilities and the character of the town.</p></div></div>
+        <div class="u"><svg class="ic" aria-hidden="true"><use href="#i-doc"/></svg><div><span class="utag">In person</span><b>Documents to take home and consider</b><p>After introducing a property, give both agency partners and end customers documents they can discuss with their company or family.</p></div></div>
+        <div class="u"><svg class="ic" aria-hidden="true"><use href="#i-satei"/></svg><div><span class="utag">For investors</span><b>Proposals to investors</b><p>Explain not only price and yield but also local information such as station ridership, who lives in the area and typical rents.</p></div></div>
+      </div>
+      <div class="ucol">
+        <h3>In-house</h3>
+        <div class="u"><svg class="ic" aria-hidden="true"><use href="#i-env"/></svg><div><span class="utag">Research</span><b>Properties in unfamiliar areas</b><p>Even where you don't know the area, just enter an address to grasp the neighborhood's features.</p></div></div>
+        <div class="u"><svg class="ic" aria-hidden="true"><use href="#i-people"/></svg><div><span class="utag">Training</span><b>Closing knowledge gaps between agents</b><p>Whether or not it's their area, anyone handling the property can explain it the same way.</p></div></div>
+        <div class="u"><svg class="ic" aria-hidden="true"><use href="#i-plan"/></svg><div><span class="utag">Sales</span><b>Sales strategies for listed properties</b><p>Material for deciding who to market a seller's property to, and how.</p></div></div>
+      </div>
+      <div class="ucol">
+        <h3>Purchasing &amp; agent-to-agent</h3>
+        <div class="u"><svg class="ic" aria-hidden="true"><use href="#i-kaitori"/></svg><div><span class="utag">Decisions</span><b>Buy-back and purchasing decisions</b><p>Look at nearby facilities, rental demand and land-price trends as material for a deeper decision.</p></div></div>
+        <div class="u"><svg class="ic" aria-hidden="true"><use href="#i-swap"/></svg><div><span class="utag">Groundwork</span><b>Groundwork for co-brokered properties</b><p>Even for properties other agencies ask you to help sell, you can organize the neighborhood information before you visit.</p></div></div>
+      </div>
+    </div>
+    <div class="anywhere">
+      <h3>Use it anywhere, wherever you are.<small>A handy tool for busy people, too.</small></h3>
+      <div class="aw2">
+        <div class="aw"><svg viewBox="0 0 300 96" width="100%" height="96" role="img" aria-label="Make a PDF on a computer, then send it by email or print it">
+<g fill="none" stroke="#1F2A3A" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="14" width="68" height="44" rx="2" fill="#FFFFFF"/><path d="M30 68h24 M42 58v10"/>
+<path d="M90 36h22 M108 31l5 5-5 5"/>
+<rect x="124" y="12" width="40" height="52" rx="1.5" fill="#EDF2F9"/><path d="M152 12v10h12"/>
+<path d="M176 24h22 M194 19l5 5-5 5 M176 52h22 M194 47l5 5-5 5"/>
+<rect x="212" y="14" width="34" height="22" rx="2" fill="#FFFFFF"/><path d="M213 16l16 11 16-11"/>
+<rect x="216" y="50" width="26" height="12" rx="1.5" fill="#FFFFFF"/><path d="M221 50v-6h16v6 M221 62v6h16v-6"/></g>
+<text x="144" y="44" text-anchor="middle" font-size="11" font-weight="700" fill="#24569F">PDF</text>
+<text x="258" y="29" font-size="11" fill="#5C6675">Send</text><text x="258" y="61" font-size="11" fill="#5C6675">Print</text>
+<text x="42" y="88" text-anchor="middle" font-size="11" fill="#5C6675">Computer</text></svg><b>At the office</b><p>Use a computer. You can send the PDF by email, or print it and hand it over.</p></div>
+        <div class="aw"><svg viewBox="0 0 300 96" width="100%" height="96" role="img" aria-label="Make a PDF on a smartphone and send it by email on the spot">
+<g fill="none" stroke="#1F2A3A" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="26" y="8" width="34" height="62" rx="4" fill="#FFFFFF"/><path d="M39 63h8"/>
+<path d="M43 44s-6-5.5-6-10.5a6 6 0 0 1 12 0c0 5-6 10.5-6 10.5z" fill="#EDF2F9"/>
+<path d="M78 40h22 M96 35l5 5-5 5"/>
+<rect x="112" y="14" width="40" height="52" rx="1.5" fill="#EDF2F9"/><path d="M140 14v10h12"/>
+<path d="M166 40h22 M184 35l5 5-5 5"/>
+<rect x="202" y="28" width="38" height="24" rx="2" fill="#FFFFFF"/><path d="M203 30l18 12 18-12"/></g>
+<text x="132" y="46" text-anchor="middle" font-size="11" font-weight="700" fill="#24569F">PDF</text>
+<text x="221" y="70" text-anchor="middle" font-size="11" fill="#5C6675">Send on the spot</text>
+<text x="43" y="88" text-anchor="middle" font-size="11" fill="#5C6675">Smartphone</text></svg><b>Out and about</b><p>Look it up on your smartphone, attach the PDF to an email, and send it right there.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="tools">
+  <div class="wrap">
+    <span class="eyebrow">8 tools</span>
+    <h2>There's more than Neighborhood Sonaure.</h2>
+    <p class="lead">Eight tools for everyday sales work, all in one place. See each tool's screens and sample documents under “Details.”</p>
+    <div class="trow">
+      <div class="tgrp"><b>Calculate</b><small>Just enter amounts</small></div>
+      <div class="tcards">
+        <a class="tool" href="detail-costs.html"><svg class="ic" aria-hidden="true"><use href="#i-costs"/></svg><span class="tbody"><span class="tname">Closing-cost estimate for a property purchase</span><span class="tdesc">From the property price, an estimate covering brokerage fees, registration, loan costs, insurance and settlement amounts. You can change the amount of each item.</span><span class="more">Details →</span></span></a>
+        <a class="tool" href="detail-sale.html"><svg class="ic" aria-hidden="true"><use href="#i-sale"/></svg><span class="tbody"><span class="tname">Sale-proceeds estimate for a property sale</span><span class="tdesc">From the sale price, an estimate of the net proceeds after deducting brokerage fees, mortgage cancellation and capital gains tax.</span><span class="more">Details →</span></span></a>
+        <a class="tool" href="detail-rental.html"><svg class="ic" aria-hidden="true"><use href="#i-rental"/></svg><span class="tbody"><span class="tname">Rental move-in cost estimate</span><span class="tdesc">From the rent, all the move-in costs due at signing on one sheet: security deposit, key money, guarantee fee and prorated rent.</span><span class="more">Details →</span></span></a>
+        <a class="tool" href="detail-rentbuy.html"><svg class="ic" aria-hidden="true"><use href="#i-rentbuy"/></svg><span class="tbody"><span class="tname">Rent-vs-Buy simulation</span><span class="tdesc">Works backward to show “how expensive a property you could buy” for the same payment as your current rent. Includes what's left after selling and the effective rent.</span><span class="more">Details →</span></span></a>
+      </div>
+    </div>
+    <div class="trow">
+      <div class="tgrp"><b>Research</b><small>Just enter an address</small></div>
+      <div class="tcards">
+        <a class="tool" href="detail-env.html"><svg class="ic" aria-hidden="true"><use href="#i-env"/></svg><span class="tbody"><span class="tname">Neighborhood Sonaure</span><span class="tdesc">Stations, schools, supermarkets, hospitals and more, with walking times, on one sheet. Plus “area features” such as who lives there, how busy the station is and ground conditions, with sources. You can choose which facilities to look up (25 items).</span><span class="more">Details →</span></span></a>
+        <a class="tool" href="detail-juusetsu.html"><svg class="ic" aria-hidden="true"><use href="#i-juusetsu"/></svg><span class="tbody"><span class="tname">Jūsetsu investigation checklist</span><span class="tdesc">Area classification, zoning, building coverage / floor-area ratio, fire-prevention designation and disaster risk. Sorts out the “items you need to investigate” from the address, and marks them “needs confirmation” where a boundary is crossed.</span><span class="more">Details →</span></span></a>
+        <a class="tool" href="detail-kaitori.html"><svg class="ic" aria-hidden="true"><use href="#i-kaitori"/></svg><span class="tbody"><span class="tname">Buy-back price estimate</span><span class="tdesc">Works backward from the expected sale price to show “how much you can pay,” for each target profit margin.</span><span class="more">Details →</span></span></a>
+      </div>
+    </div>
+    <div class="trow">
+      <div class="tgrp"><b>Create</b><small>Copy and flyers</small></div>
+      <div class="tcards">
+        <a class="tool" href="detail-maisoku.html"><svg class="ic" aria-hidden="true"><use href="#i-maisoku"/></svg><span class="tbody"><span class="tname">Maisoku copy generator &amp; footer-band replacement</span><span class="tdesc">Just upload a maisoku (property flyer) to automatically create property copy with the property details and nearby highlights (stations, shopping, schools, hospitals and more). On the same flyer, you can also do a “footer-band replacement” that swaps the company section for your own.</span><span class="more">Details →</span></span></a>
+      </div>
+    </div>
+    <p class="small tnote">* Reports are not Important Matters Explanation documents under the Real Estate Brokerage Act. Amounts are estimates based on general assumptions.</p>
+  </div>
+</section>
+
+<section class="price" id="price">
+  <div class="wrap">
+    <div>
+      <span class="eyebrow">Pricing</span>
+      <h2>One contract per branch, for everyone at that branch.</h2>
+      <p class="lead" style="margin-bottom:22px">Contracts are per branch (an “office” under the Real Estate Brokerage Act). The account issued under one contract can be shared by everyone at the branch (up to 15 devices in total, computers and smartphones combined). If you'd like to introduce it at several branches, please contact us.</p>
+      <a class="btn" href="mailto:sonaure100@gmail.com?subject=%E3%80%90Sonaure%E3%80%91Request%20for%20pricing%20materials&amp;body=Company%20name%3A%0D%0AYour%20name%3A%0D%0ANumber%20of%20planned%20users%20%28optional%29%3A%0D%0A">Request pricing materials</a>
+      <p class="small" style="margin-top:14px">To apply, log in to the app and go to “Plans &amp; Contract.” This service is for businesses.</p>
+    </div>
+    <table>
+      <caption>How pricing works</caption>
+      <tr><th>Usage fee</th><td>A fixed monthly fee (unlimited plan). Use Neighborhood Sonaure and the other tools with no limit on the number of uses</td></tr>
+      <tr><th>Payment</th><td>The first month is billed on the day you apply, then monthly after that (no proration)</td></tr>
+      <tr><th>Multiple branches</th><td>For two or more branches, please contact us</td></tr>
+      <tr><th>Cancellation</th><td>Anytime (you can keep using it until the end of the period you've paid for)</td></tr>
+      <tr><th>Price</th><td>Provided in our materials. You can also check it on the application screen before you apply</td></tr>
+    </table>
+  </div>
+</section>
+
+<section class="info" id="info">
+  <div class="wrap">
+    <div id="articles">
+      <span class="eyebrow">Useful real estate information</span>
+      <h2>Guides to costs, taxes and research</h2>
+      <p class="lead">A licensed real estate broker explains costs, taxes, procedures and property research. You can also check the basis for the tools' numbers in the articles.</p>
+      <ul class="list">
+        <li><a href="../blog/koukousei-fudosan-toushi.html">Real estate investing explained for high schoolers | The story of renting out five game consoles to friends (Japanese)</a></li>
+        <li><a href="../blog/chintai-vs-kounyu.html">Renting or buying: which pays off? We calculated the real cost of buying for the same amount as your rent (Japanese)</a></li>
+        <li><a href="../blog/bukken-kakaku-shohiyo-zukai.html">Property price + closing costs = total payment | An illustrated guide to “money you pay besides the property price” (Japanese)</a></li>
+        <li><a href="../blog/chintai-shokihiyo-nankagetsu.html">How many months' rent are rental move-in costs? Measured, they range from 3 to 8 months (Japanese)</a></li>
+      </ul>
+      <p class="next"><a class="tlink" href="../blog/index.html">See all articles (Japanese)</a></p>
+    </div>
+    <div>
+      <span class="eyebrow">Calculators</span>
+      <h2>Calculate right in your browser</h2>
+      <p class="lead">Calculation pages you can use just by opening them in a browser. Even while looking at the screen together with a customer.</p>
+      <ul class="list">
+        <li><a href="../tools/kounyu-shohiyo.html">Closing-cost estimate for a property purchase (Japanese)</a></li>
+        <li><a href="../tools/chintai-shokihiyo.html">Rental move-in cost simulation (Japanese)</a></li>
+        <li><a href="../tools/baikyaku-tedori.html">Net proceeds simulation for a real estate sale (Japanese)</a></li>
+        <li><a href="../tools/cf-simulation.html">Real estate investment cash-flow simulation (Japanese)</a></li>
+      </ul>
+      <p class="next"><a class="tlink" href="../tools/index.html">See all calculators (Japanese)</a></p>
+    </div>
+  </div>
+</section>
+
+<section class="final">
+  <div class="wrap">
+    <h2>Be the agent who can talk neighborhoods and hand over the documents.</h2>
+    <p class="lead" style="margin-bottom:22px">Win fans and become the agent many people choose. Start with the calculators.</p>
+    <div class="ctas"><a class="btn" href="https://app.sonae-are.com/?from=business">Try the app</a><a class="tlink" href="mailto:sonaure100@gmail.com?subject=%E3%80%90Sonaure%E3%80%91Request%20for%20pricing%20materials&amp;body=Company%20name%3A%0D%0AYour%20name%3A%0D%0ANumber%20of%20planned%20users%20%28optional%29%3A%0D%0A">Request pricing materials</a><a class="tlink" href="mailto:sonaure100@gmail.com?subject=%E3%80%90Sonaure%E3%80%91Inquiry%20about%20getting%20started">Ask about getting started</a></div>
+    <a class="who" href="personal.html">For people buying, selling or renting a home, or considering real estate investment →</a>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="cols">
+      <div><b>Sonaure</b><br>Be prepared, worry less, and add an extra touch of delight</div>
+      <nav aria-label="Site pages"><a href="personal.html">For Individuals</a> <a href="../blog/index.html">Articles (Japanese)</a> <a href="../tools/index.html">Calculators (Japanese)</a> <a href="business.html">Business Overview</a> <a href="operator.html">About the Operator</a> <a href="terms.html">Terms of Service</a> <a href="tokushoho.html">Legal Notice (Act on Specified Commercial Transactions)</a> <a href="privacy.html">Privacy Policy</a></nav>
+    </div>
+    <div class="dis">* Times and amounts on this page are our own estimates and guidelines based on general assumptions, and do not guarantee any results.<br>Inquiries &amp; support: sonaure100@gmail.com</div>
+    <p class="small">This page is a translation of the Japanese original. The Sonaure app and the documents it creates are currently in Japanese.</p>
+  </div>
+</footer>
+</body>
+</html>

@@ -54,4 +54,57 @@
   <url><loc>https://sonae-are.com/detail-kaitori.html</loc><priority>0.7</priority></url>
   <url><loc>https://sonae-are.com/detail-maisoku.html</loc><priority>0.7</priority></url>
   <url><loc>https://sonae-are.com/operator.html</loc><priority>0.5</priority></url>
+  <!-- lang:sitemap -->
+  <url><loc>https://sonae-are.com/en/business.html</loc><priority>0.6</priority></url>
+  <url><loc>https://sonae-are.com/en/detail-costs.html</loc><priority>0.6</priority></url>
+  <url><loc>https://sonae-are.com/en/detail-env.html</loc><priority>0.6</priority></url>
+  <url><loc>https://sonae-are.com/en/detail-juusetsu.html</loc><priority>0.6</priority></url>
+  <url><loc>https://sonae-are.com/en/detail-kaitori.html</loc><priority>0.6</priority></url>
+  <url><loc>https://sonae-are.com/en/detail-maisoku.html</loc><priority>0.6</priority></url>
+  <url><loc>https://sonae-are.com/en/detail-rental.html</loc><priority>0.6</priority></url>
+  <url><loc>https://sonae-are.com/en/detail-rentbuy.html</loc><priority>0.6</priority></url>
+  <url><loc>https://sonae-are.com/en/detail-sale.html</loc><priority>0.6</priority></url>
+  <url><loc>https://sonae-are.com/en/</loc><priority>0.6</priority></url>
+  <url><loc>https://sonae-are.com/en/keiyaku.html</loc><priority>0.6</priority></url>
+  <url><loc>https://sonae-are.com/en/operator.html</loc><priority>0.6</priority></url>
+  <url><loc>https://sonae-are.com/en/personal.html</loc><priority>0.6</priority></url>
+  <url><loc>https://sonae-are.com/en/privacy.html</loc><priority>0.6</priority></url>
+  <url><loc>https://sonae-are.com/en/services.html</loc><priority>0.6</priority></url>
+  <url><loc>https://sonae-are.com/en/terms.html</loc><priority>0.6</priority></url>
+  <url><loc>https://sonae-are.com/en/tokushoho.html</loc><priority>0.6</priority></url>
+  <url><loc>https://sonae-are.com/zh/business.html</loc><priority>0.6</priority></url>
+  <url><loc>https://sonae-are.com/zh/detail-costs.html</loc><priority>0.6</priority></url>
+  <url><loc>https://sonae-are.com/zh/detail-env.html</loc><priority>0.6</priority></url>
+  <url><loc>https://sonae-are.com/zh/detail-juusetsu.html</loc><priority>0.6</priority></url>
+  <url><loc>https://sonae-are.com/zh/detail-kaitori.html</loc><priority>0.6</priority></url>
+  <url><loc>https://sonae-are.com/zh/detail-maisoku.html</loc><priority>0.6</priority></url>
+  <url><loc>https://sonae-are.com/zh/detail-rental.html</loc><priority>0.6</priority></url>
+  <url><loc>https://sonae-are.com/zh/detail-rentbuy.html</loc><priority>0.6</priority></url>
+  <url><loc>https://sonae-are.com/zh/detail-sale.html</loc><priority>0.6</priority></url>
+  <url><loc>https://sonae-are.com/zh/</loc><priority>0.6</priority></url>
+  <url><loc>https://sonae-are.com/zh/keiyaku.html</loc><priority>0.6</priority></url>
+  <url><loc>https://sonae-are.com/zh/operator.html</loc><priority>0.6</priority></url>
+  <url><loc>https://sonae-are.com/zh/personal.html</loc><priority>0.6</priority></url>
+  <url><loc>https://sonae-are.com/zh/privacy.html</loc><priority>0.6</priority></url>
+  <url><loc>https://sonae-are.com/zh/services.html</loc><priority>0.6</priority></url>
+  <url><loc>https://sonae-are.com/zh/terms.html</loc><priority>0.6</priority></url>
+  <url><loc>https://sonae-are.com/zh/tokushoho.html</loc><priority>0.6</priority></url>
+  <url><loc>https://sonae-are.com/zh-hant/business.html</loc><priority>0.6</priority></url>
+  <url><loc>https://sonae-are.com/zh-hant/detail-costs.html</loc><priority>0.6</priority></url>
+  <url><loc>https://sonae-are.com/zh-hant/detail-env.html</loc><priority>0.6</priority></url>
+  <url><loc>https://sonae-are.com/zh-hant/detail-juusetsu.html</loc><priority>0.6</priority></url>
+  <url><loc>https://sonae-are.com/zh-hant/detail-kaitori.html</loc><priority>0.6</priority></url>
+  <url><loc>https://sonae-are.com/zh-hant/detail-maisoku.html</loc><priority>0.6</priority></url>
+  <url><loc>https://sonae-are.com/zh-hant/detail-rental.html</loc><priority>0.6</priority></url>
+  <url><loc>https://sonae-are.com/zh-hant/detail-rentbuy.html</loc><priority>0.6</priority></url>
+  <url><loc>https://sonae-are.com/zh-hant/detail-sale.html</loc><priority>0.6</priority></url>
+  <url><loc>https://sonae-are.com/zh-hant/</loc><priority>0.6</priority></url>
+  <url><loc>https://sonae-are.com/zh-hant/keiyaku.html</loc><priority>0.6</priority></url>
+  <url><loc>https://sonae-are.com/zh-hant/operator.html</loc><priority>0.6</priority></url>
+  <url><loc>https://sonae-are.com/zh-hant/personal.html</loc><priority>0.6</priority></url>
+  <url><loc>https://sonae-are.com/zh-hant/privacy.html</loc><priority>0.6</priority></url>
+  <url><loc>https://sonae-are.com/zh-hant/services.html</loc><priority>0.6</priority></url>
+  <url><loc>https://sonae-are.com/zh-hant/terms.html</loc><priority>0.6</priority></url>
+  <url><loc>https://sonae-are.com/zh-hant/tokushoho.html</loc><priority>0.6</priority></url>
+  <!-- /lang:sitemap -->
 </urlset>

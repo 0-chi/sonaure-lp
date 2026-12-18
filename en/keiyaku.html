@@ -1,0 +1,657 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Keiyaku Sonaure-kun | AI assistant for drafting the jūsetsu and organizing contract-to-closing work | Sonaure</title>
+<meta name="description" content="Enter the address and your documents, and the fields of the Important Matters Explanation (jūsetsu) fill in, so you can focus on checking and correcting. Anything it cannot read is not filled by guesswork but flagged with a color. An AI assistant for sales brokerage that also helps with a schedule counted back from the contract date and with receipts and settlement statements.">
+<link rel="canonical" href="https://sonae-are.com/en/keiyaku.html">
+<meta property="og:title" content="Keiyaku Sonaure-kun | AI assistant for drafting the jūsetsu and organizing contract-to-closing work | Sonaure">
+<meta property="og:description" content="Enter the address and your documents, and the fields of the Important Matters Explanation (jūsetsu) fill in, so you can focus on checking and correcting. Anything it cannot read is not filled by guesswork but flagged with a color. An AI assistant for sales brokerage that also helps with a schedule counted back from the contract date and with receipts and settlement statements.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_US">
+<meta property="og:url" content="https://sonae-are.com/en/keiyaku.html">
+<meta property="og:image" content="https://sonae-are.com/assets/keiyaku/hero.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700&amp;display=swap">
+<link rel="stylesheet" href="../assets/paper.css?v=20261106">
+<link rel="stylesheet" href="../assets/detail.css?v=20261108">
+<link rel="stylesheet" href="../assets/keiyaku.css?v=20261215">
+<link rel="preload" as="image" href="../assets/keiyaku/pr.jpg" media="(min-width: 701px)">
+<link rel="preload" as="image" href="../assets/keiyaku/pr-v.jpg" media="(max-width: 700px)">
+<!-- lang:head -->
+<link rel="alternate" hreflang="ja" href="https://sonae-are.com/keiyaku.html">
+<link rel="alternate" hreflang="en" href="https://sonae-are.com/en/keiyaku.html">
+<link rel="alternate" hreflang="zh-Hans" href="https://sonae-are.com/zh/keiyaku.html">
+<link rel="alternate" hreflang="zh-Hant" href="https://sonae-are.com/zh-hant/keiyaku.html">
+<link rel="alternate" hreflang="x-default" href="https://sonae-are.com/keiyaku.html">
+<link rel="stylesheet" href="../assets/lang.css?v=20261218">
+<!-- /lang:head -->
+</head>
+<body>
+<!-- lang:bar -->
+<nav class="langbar" aria-label="Language"><span class="lb-ico" aria-hidden="true">🌐</span><a href="../keiyaku.html" hreflang="ja" lang="ja">日本語</a><a href="../en/keiyaku.html" hreflang="en" lang="en" aria-current="true">English</a><a href="../zh/keiyaku.html" hreflang="zh-Hans" lang="zh-Hans">简体中文</a><a href="../zh-hant/keiyaku.html" hreflang="zh-Hant" lang="zh-Hant">繁體中文</a></nav>
+<!-- /lang:bar -->
+<header>
+  <div class="wrap bar">
+    <a class="logo" href="index.html">Sonaure</a>
+    <nav aria-label="On this page"><a href="#jyusetsu">Drafting the jūsetsu</a><a href="#safe">Error safeguards</a><a href="#shinchoku">Contract to closing</a><a href="#plans">Two plans</a><a href="#faq">FAQ</a></nav>
+    <a class="go" href="#contact">Ask about early access</a>
+  </div>
+</header>
+
+<section class="kprtop" aria-label="Keiyaku Sonaure-kun concept video">
+  <video id="kpr-v" autoplay muted loop playsinline preload="metadata" poster="../assets/keiyaku/pr.jpg" width="1280" height="720" aria-label="Concept video of an AI assistant specialized in real estate contracts. You enter details on a smartphone on site, the jūsetsu draft fills in, it reminds you of tasks counted back from the contract date, and you can ask it for advice when unsure (about 46 seconds, no sound, loops)"><source src="../assets/keiyaku/pr.mp4" type="video/mp4" media="(min-width: 701px)"><source src="../assets/keiyaku/pr-v.mp4" type="video/mp4"></video>
+  <script>
+  // スマホ（幅 700px まで）は縦長の表紙と動画。<source> の media に対応していないブラウザで横長が選ばれたら、縦長に入れ替える
+  (function () {
+    var v = document.getElementById('kpr-v');
+    if (!v || !window.matchMedia || window.matchMedia('(min-width: 701px)').matches) { return; }
+    v.poster = '../assets/keiyaku/pr-v.jpg';
+    v.addEventListener('loadedmetadata', function () {
+      if (v.videoWidth <= v.videoHeight) { return; }
+      var run = !v.paused;
+      v.src = '../assets/keiyaku/pr-v.mp4'; v.load();
+      if (run) { var p = v.play(); if (p && p.catch) { p.catch(function () {}); } }
+    }, { once: true });
+  })();
+  </script>
+  <p class="kprcap">Concept video (about 46 seconds, no sound). The people and settings are staged, but the screens are real (properties, people and companies are fictitious samples).</p>
+</section>
+
+<div class="khero">
+  <div class="wrap">
+    <div class="khead">
+      <p class="kpre">For sales brokerage agents and licensed real estate brokers (takken-shi) <span class="kpr">Pre-release</span></p>
+      <h1><span class="kname">Keiyaku Sonaure-kun, the contract assistant</span><span class="kcatch"><span>An address and your documents</span> <span>fill in the jūsetsu.</span> <span>You focus on</span> <span>checking and correcting.</span></span></h1>
+    </div>
+    <figure class="kmov kheromov">
+      <video id="khero-v" autoplay muted loop playsinline preload="metadata" poster="../assets/keiyaku/hero.jpg" width="1280" height="720" aria-label="Screens showing values appearing in purple in the jūsetsu fields after entering an address, fields filling in after adding documents, and then checking and exporting to Excel (about 25 seconds, no sound, loops)"><source src="../assets/keiyaku/hero.mp4" type="video/mp4"></video>
+      <figcaption class="cap">Actual screens (about 25 seconds, no sound). Properties, people and companies are fictitious samples. Waiting time for lookups and reading, and repeated checking steps, have been cut.</figcaption>
+    </figure>
+    <div class="kbody">
+      <p class="klead">Enter a property's address and draft values from Japan's public government data go into fields such as city planning, building restrictions, hazards and water/sewer. Add the documents you have gathered and the fields it can read get filled in. You check by color and fix whatever is wrong. It is an AI assistant that also helps with a schedule counted back from the contract date and with preparing receipts and settlement statements.</p>
+      <div class="ctas"><a class="btn" id="khero-cta" href="#contact">Ask about early access</a><a class="tlink" href="#movie">See it in detail on video</a></div>
+      <a class="kalso" href="#plans"><span class="kalso-t"><span class="kpr">Quick-Draft Plan</span>If you only want to create the jūsetsu, there is also a plan focused on jūsetsu drafting</span></a>
+      <ul class="kchecks">
+        <li>The final check and the explanation are done by a licensed real estate broker (takken-shi)</li>
+        <li>The jūsetsu uses the Zentaku or Zennichi format. Every document comes out as an editable Excel file</li>
+        <li>Your documents are not used to train AI. We do not accept My Number (individual number) information</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<section id="fill">
+  <div class="wrap">
+    <span class="eyebrow">How the jūsetsu fills in</span>
+    <h2 class="ph"><span>The address fills some fields.</span> <span>Your documents fill more.</span> <span>You check and correct.</span></h2>
+    <div class="kfv">
+      <p class="kfv-q">Choose a property type to see on video which fields are filled from which source.</p>
+      <div class="kfv-tabs" id="kfv-tabs" role="group" aria-label="Property type to show in the video" hidden>
+        <button type="button" aria-pressed="true" data-src="../assets/keiyaku/fill-mansion.mp4" data-poster="../assets/keiyaku/fill-mansion.jpg">Condominium</button>
+        <button type="button" aria-pressed="false" data-src="../assets/keiyaku/fill-house.mp4" data-poster="../assets/keiyaku/fill-house.jpg">House / whole building</button>
+        <button type="button" aria-pressed="false" data-src="../assets/keiyaku/fill-land.mp4" data-poster="../assets/keiyaku/fill-land.jpg">Land</button>
+      </div>
+      <noscript><p class="small kfv-alt">Videos for other types: <a href="../assets/keiyaku/fill-house.mp4">House / whole building</a> / <a href="../assets/keiyaku/fill-land.mp4">Land</a></p></noscript>
+      <figure class="kmov">
+        <video id="kfv-v" controls muted loop playsinline preload="none" src="../assets/keiyaku/fill-mansion.mp4" poster="../assets/keiyaku/fill-mansion.jpg" width="1280" height="720" aria-label="Diagram video: the pages of the jūsetsu form line up, and fields are colored yellow for your saved company information, purple for values from the address, and blue for values from the documents you added (about 40 seconds, no sound, loops)"></video>
+        <figcaption>
+          <ul class="kfv-leg" aria-label="Colors in the video"><li><i class="kfv-y" aria-hidden="true"></i>Saved company info</li><li><i class="kfv-p" aria-hidden="true"></i>From the address</li><li><i class="kfv-b" aria-hidden="true"></i>From your documents</li></ul>
+          <p class="cap">A diagram video of which fields are filled from which source (about 40 seconds, no sound). The actual screens are under <a href="#movie">“Watch the videos”</a>. Companies, properties and documents are fictitious samples, and which fields fill in depends on the property and documents. It is only a draft, so a licensed real estate broker does the final check.</p>
+        </figcaption>
+      </figure>
+    </div>
+    <ol class="kstart">
+      <li><h3>Enter the address</h3><p>It looks things up in public government data and fills fields such as area classification, zoning district, building coverage ratio, floor area ratio, fire prevention district and hazard maps. Height limits set by the zoning district and typical values for water, sewer, gas and electricity also go in as drafts.</p></li>
+      <li><h3>Add your documents</h3><p>It reads documents such as the certificate of registered matters (property registry), materials from city-office research and the condominium management report (jūyō jikō chōsa hōkokusho), and fills in the matching fields. Drafts entered from the address are replaced by the values in the documents.</p></li>
+      <li><h3>Then check and correct</h3><p>Field colors show you where to check. “Next” takes you through them in order, and you can fix anything wrong on the spot.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section id="change">
+  <div class="wrap">
+    <span class="eyebrow">What changes</span>
+    <h2 class="ph"><span>Fields covered by your documents</span> <span>fill in as soon as you add them.</span> <span>You enter only</span> <span>what the documents lack.</span></h2>
+    <p class="lead">With a full set of documents, about 70–80% of the jūsetsu fields are filled from them, and you only compare and check. From contract to closing, “copying, counting back and retyping” becomes “checking”.</p>
+    <div class="kpairs">
+      <div class="kpairs-h"><span>Now</span><b>With Keiyaku Sonaure-kun</b></div>
+      <div class="kpair">
+        <p class="kb"><span class="kl">Now</span>You look up zoning and hazards on city-office websites, keep the registry printout beside you, and type each field of the jūsetsu one by one.</p>
+        <p class="ka"><span class="kl">With it</span>Enter the address and documents, and values go into the matching fields. You compare and check, and enter only what is wrong and the fields the documents do not cover.</p>
+      </div>
+      <div class="kpair">
+        <p class="kb"><span class="kl">Now</span>Every time a contract date is set, you work out yourself what to do how many days before.</p>
+        <p class="ka"><span class="kl">With it</span>Tell it the contract date and your tasks line up with deadlines. Each morning, opening a deal shows today's tasks.</p>
+      </div>
+      <div class="kpair">
+        <p class="kb"><span class="kl">Now</span>For every receipt, settlement statement and invoice, you retype names and amounts into Excel.</p>
+        <p class="ka"><span class="kl">With it</span>You get an editable Excel file with the deal's information already filled in. It can also create guidance notes for your clients.</p>
+      </div>
+      <div class="kpair">
+        <p class="kb"><span class="kl">Now</span>When you are unsure, there is no senior colleague you can ask right away.</p>
+        <p class="ka"><span class="kl">With it</span>Ask in a chat and get an answer in the form: conclusion, basis, what to do, and who to confirm with.</p>
+      </div>
+    </div>
+    <p class="small kfoot">* 70–80% is a rough guide for when you have city-office research materials, the certificate of registered matters, the condominium management report and similar documents. It varies by property type and documents.</p>
+  </div>
+</section>
+
+<section id="jyusetsu">
+  <div class="wrap">
+    <span class="eyebrow">Drafting the jūsetsu</span>
+    <h2 class="ph"><span>The jūsetsu</span> <span>in 4 steps.</span></h2>
+    <p class="lead">Enter the address. Add documents. Check by color. Export to Excel. All screens shown are real.</p>
+
+    <div class="kstep">
+      <div class="kstep-t">
+        <span class="kno">Step 1</span>
+        <h3>Enter the address</h3>
+        <p>When you create a deal and enter the property's address, it checks the zones in public government data and fills the jūsetsu fields in purple. Fields near a zone boundary are flagged strongly with a red dotted line. Only the address down to the lot number is sent for the lookup, and no AI is used for it.</p>
+        <ul class="kchips" aria-label="Examples of fields filled from the address">
+          <li>Area classification</li><li>Zoning district</li><li>Building coverage / floor area ratio</li><li>Fire prevention district</li><li>Height limits</li><li>Landslide warning zone</li><li>Flood hazard map</li><li>Water, sewer, gas, electricity</li>
+        </ul>
+      </div>
+      <figure class="kshot">
+        <img src="../assets/keiyaku/js-address.webp" alt="The jūsetsu form with the fields filled from the address shown in purple" width="1035" height="930" loading="lazy" decoding="async">
+      </figure>
+    </div>
+
+    <div class="kstep">
+      <div class="kstep-t">
+        <span class="kno">Step 2</span>
+        <h3>Add your documents all at once</h3>
+        <p>Add the documents you collected from the city office or the management company as they are. PDFs can be read. (*Photos can also be read, but blurry or unclear photos lead to many misread or missing characters, so scanning to PDF is more reliable.) You line them up first and then press “Read”, so you can remove a wrong document before it is read.</p>
+        <ul class="kchips" aria-label="Examples of documents it can read">
+          <li>Certificate of registered matters</li><li>City planning / zoning materials</li><li>Road ledger</li><li>Water, sewer and gas materials</li><li>Hazard maps</li><li>Building plan summary</li><li>Management bylaws</li><li>Condominium management report</li>
+        </ul>
+      </div>
+      <figure class="kshot">
+        <img src="../assets/keiyaku/js-files.webp" alt="The document area showing six documents (certificate of registered matters, city planning information, road ledger, water/sewer and gas, hazard map, condominium management report) and a “Read (6)” button" width="1020" height="704" loading="lazy" decoding="async">
+      </figure>
+    </div>
+
+    <div class="kstep">
+      <div class="kstep-t">
+        <span class="kno">Step 3</span>
+        <h3>Check by color</h3>
+        <p>Values that were read go into the matching fields of the jūsetsu form. Colors tell you which fields to look at.</p>
+        <ul class="klegend" aria-label="What the field colors mean">
+          <li><i class="ksw s-a" aria-hidden="true"></i>Filled automatically</li>
+          <li><i class="ksw s-p" aria-hidden="true"></i>Awaiting confirmation</li>
+          <li><i class="ksw s-q" aria-hidden="true"></i>Please check</li>
+          <li><i class="ksw s-v" aria-hidden="true"></i>From the address (verify at city office)</li>
+          <li><i class="ksw s-m" aria-hidden="true"></i>Entered by hand</li>
+        </ul>
+        <p>“Next” takes you through the fields to check in order, so you never lose track of how far you got. Purple fields filled from the address clear once you verify them at the city office and press “Verified at city office”. While any purple remains, you cannot export to Excel.</p>
+      </div>
+      <figure class="kshot">
+        <img src="../assets/keiyaku/js-cells.webp" alt="The jūsetsu form screen. The name and residential address fields are blue (filled automatically), and fields such as location, structure and building number have an orange dotted outline (awaiting confirmation)" width="940" height="790" loading="lazy" decoding="async">
+        <figcaption class="cap">Blue means filled automatically; an orange dotted line means awaiting confirmation.</figcaption>
+      </figure>
+    </div>
+
+    <div class="kstep ksub">
+      <div class="kstep-t">
+        <h3>It never fills unreadable parts by guessing</h3>
+        <p>A field too faded to read is left blank and flagged in yellow, with the reason: “The print is faded and I can't read it. Please check the original and enter it.” You can choose and enter the value right there.</p>
+      </div>
+      <figure class="kshot">
+        <img src="../assets/keiyaku/js-warn.webp" alt="A notice: “City planning / zoning materials: the print in the shadow regulation field is faded and can't be read. Candidate: Yes. Please check the original and enter it.” with Yes/No buttons and “Check the original later” and “Next field” buttons" width="1026" height="392" loading="lazy" decoding="async">
+      </figure>
+    </div>
+
+    <div class="kstep ksub">
+      <div class="kstep-t">
+        <h3>Compare with the document, then confirm</h3>
+        <p>Values such as those from the registry are not confirmed until you open the document beside them, compare, and press “Correct”. You can fix only the items that differ.</p>
+      </div>
+      <figure class="kshot kshot-s">
+        <img src="../assets/keiyaku/js-confirm.webp" alt="A “Please check: certificate of registered matters (all matters)” panel with “Correct” and “Fix” buttons, showing current owner / now: 山田 太郎 (Taro Yamada)" width="508" height="444" loading="lazy" decoding="async">
+      </figure>
+    </div>
+
+    <div class="kstep">
+      <div class="kstep-t">
+        <span class="kno">Step 4</span>
+        <h3>Export to Excel</h3>
+        <p>What you see on the form becomes an Excel file (.xlsx) as is. You can still edit it by hand at the end. The form is the one you use (Zentaku or Zennichi format), imported during initial setup.</p>
+        <p>The Excel file includes a list of every item's value, status and basis (the “Basis by item” sheet). The printed pages are marked “Draft (created by AI, before review by a takken-shi)”.</p>
+      </div>
+      <figure class="kshot kpaper">
+        <div class="stamp" aria-hidden="true">SAMPLE</div>
+        <img src="../assets/keiyaku/xl-jyusetsu.webp" alt="The top of page 1 of an exported Excel Important Matters Explanation document (for sale or exchange of a unit in a sectional-ownership building), with the buyer's and seller's names and the real estate agency fields filled in" width="942" height="666" loading="lazy" decoding="async">
+        <figcaption class="cap">Part of page 1 of the exported Excel file (condominium unit). The values are fictitious samples.</figcaption>
+      </figure>
+    </div>
+
+    <p class="kafter">Fields not covered by the documents are entered by tapping them on the form. Checkboxes (□) need just a tap; text, numbers and dates are typed on the spot. The agency and takken-shi fields come from your company settings, and the price and deposit come from the deal information. Special provisions can be picked from your company's own clause library (the AI does not recommend special provisions; the agent decides).</p>
+  </div>
+</section>
+
+<section id="safe">
+  <div class="wrap">
+    <span class="eyebrow">Worried about mistakes?</span>
+    <h2 class="ph"><span>Built so you never</span> <span>leave it all to AI.</span></h2>
+    <p class="lead">The jūsetsu is a document that allows no mistakes. That is why the AI does not decide; the workflow has a person check and decide.</p>
+    <div class="ksafe">
+      <ul class="rules ok">
+        <li><b>Unreadable parts are never filled by guessing.</b> They are left blank and flagged by color.</li>
+        <li><b>Values from the address are marked in purple.</b> Values from public government data and zoning, and typical values entered where no data exists, are purple. You cannot export to Excel until you verify them at the city office.</li>
+        <li><b>Nothing is final until you check it.</b> Values from documents that must be checked before use, such as the registry, do not become the deal's values until you press “Correct”.<small>Values from city-office research materials (city planning, roads, etc.) go straight into the fields and can be fixed on the spot.</small></li>
+        <li><b>Values entered by a person are never overwritten.</b> Documents added later or AI values will not replace them.</li>
+        <li><b>The basis is recorded.</b> The Excel file includes a list of every item's value, status and basis, so you can cross-check against the documents at the end.</li>
+        <li><b>It refuses what it should not do.</b> It will not help with requests such as double contracts, falsifying documents or hiding facts that must be disclosed, and it explains why and what the lawful approach is.</li>
+        <li><b>The final check and the explanation are done by a licensed real estate broker.</b> Keiyaku Sonaure-kun is a tool that reduces the “copying, searching and cross-checking” that comes before that.</li>
+      </ul>
+      <div class="box kdata">
+        <h3>How documents and client information are handled</h3>
+        <ul>
+          <li>Documents, chats and deal contents are not used to train AI. They are not used for advertising either.</li>
+          <li>Reading and writing use the AI “Claude” by Anthropic (USA). What is sent is stored on that company's servers (USA) and, as a rule, deleted within 30 days.</li>
+          <li>Deals and documents are stored on servers in Japan.</li>
+          <li>Communication is encrypted, and deals are stored separately per account. Other users cannot see them.</li>
+          <li>Deleting a deal also deletes its documents and chats. When you cancel your account (“Plan & Contract” in the app), your data is deleted immediately (except records that must be kept by law).</li>
+          <li>We do not accept documents showing a My Number (individual number).</li>
+        </ul>
+        <a class="tlink" href="privacy.html">Read the Privacy Policy</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="shinchoku">
+  <div class="wrap">
+    <span class="eyebrow">From contract to closing</span>
+    <h2 class="ph"><span>You always know</span> <span>what to do next.</span></h2>
+    <p class="lead">A second room, the “Deal Progress &amp; Documents Assistant”, helps you organize everything from contract to closing. Create a deal and add the maisoku (property flyer), and it reads the property name, address and so on. The amounts and parties decided here also go straight into the jūsetsu form. (This is a Full-Support Plan feature; it is not included in the Quick-Draft Plan.)</p>
+    <div class="ksp">
+      <div class="kspc">
+        <h3>A schedule counted back from the contract date</h3>
+        <p>Just say “The contract date is December 5.” What to do by how many days before lines up with deadlines. Each morning, opening a deal shows today's tasks.</p>
+        <img src="../assets/keiyaku/sp-schedule.webp" alt="Smartphone screen. Under “Contract 12/5 (Sat), 16 days left”, the tasks before the contract are listed with checkboxes in the order “Now” and “By 14 days before”" width="780" height="1082" loading="lazy" decoding="async">
+      </div>
+      <div class="kspc">
+        <h3>Only 3 things to do right now</h3>
+        <p>Tick a task with ✓ when done, and the next one moves up. The items change depending on buyer side, seller side or both sides, and owner-occupied or investment property.</p>
+        <img src="../assets/keiyaku/sp-todo.webp" alt="Smartphone screen. Under tasks to handle (before the contract), three items are listed: checking the purchase offer terms, the disclosure statement and fixtures list, and city-office research, followed by “Coming up next (7)”" width="780" height="1134" loading="lazy" decoding="async">
+      </div>
+      <div class="kspc">
+        <h3>Documents with the information already in</h3>
+        <p>It creates receipts, settlement statements, invoices and guidance notes for clients from the deal's information, and also shows when each is due.</p>
+        <img src="../assets/keiyaku/sp-docs.webp" alt="Smartphone screen. A list of documents to create. The sales contract guidance, deposit receipt and brokerage fee invoice show “by 3 days before the contract”, and the settlement statement and closing guidance show “by 7 days before closing and handover”" width="780" height="1152" loading="lazy" decoding="async">
+      </div>
+      <div class="kspc">
+        <h3>Unsure? Ask in the chat</h3>
+        <p>It answers in the form: conclusion, basis, what to do, and who to confirm with. It can also open the documents you added and tell you what is written on which page.</p>
+        <img src="../assets/keiyaku/sp-chat.webp" alt="Smartphone screen. To the question “The buyer asked for a longer deadline on the financing contingency. As the seller's side, what should I watch out for?”, an answer comes back with [Conclusion] and [Basis] sections" width="780" height="1136" loading="lazy" decoding="async">
+      </div>
+    </div>
+    <p class="cap">The screens show the app opened on a smartphone (sample deal). On a computer, you can use the chat and the list side by side.</p>
+
+    <div class="doc kout">
+      <figure class="pg">
+        <div class="stamp" aria-hidden="true">SAMPLE</div>
+        <img src="../assets/keiyaku/xl-receipt.webp" alt="An exported Excel receipt for a deposit, addressed to Ms. Hanako Sato, for 3,000,000 yen, with the description and the seller's name and address" width="1000" height="569" loading="lazy" decoding="async">
+        <figcaption>Top part of an exported Excel receipt. The values are fictitious samples.</figcaption>
+      </figure>
+      <div class="inbox">
+        <h3>The documents come out as editable Excel files</h3>
+        <p>They come out with names, amounts and dates filled in, so you can make final edits by hand.</p>
+        <ul class="rules ok">
+          <li>Deposit receipt; receipt for the balance and settlement amounts</li>
+          <li>Settlement statement (property tax, management fees, etc., rent, security deposit)</li>
+          <li>Brokerage fee invoice and receipt</li>
+          <li>Guidance for the sales contract, the loan agreement signing and the closing<small>Lists of what to bring and the costs on the day. It also writes text you can paste into LINE or email.</small></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="scope">
+  <div class="wrap">
+    <span class="eyebrow">Will it work for us?</span>
+    <h2 class="ph"><span>Supported transactions,</span> <span>formats and documents.</span></h2>
+    <dl class="cats">
+      <div><dt>Transactions</dt><dd>Sales brokerage (buyer side, seller side, or both sides). Both owner-occupied and investment properties.</dd></div>
+      <div><dt>Formats</dt><dd>The jūsetsu uses the Zentaku or Zennichi format (the standard forms of Japan's two major real estate associations). When you export the jūsetsu to Excel, the sales contract is included in the same file. Your own Zentaku/Zennichi form is imported during initial setup. Receipts, settlement statements, invoices and guidance notes come out in Excel using our prepared formats.</dd></div>
+      <div><dt>Readable documents</dt><dd>PDF (*Photos can also be read, but blurry or unclear photos lead to many misread or missing characters, so scanning to PDF is more reliable). Certificate of registered matters, city-office research materials, management bylaws, condominium management report, maisoku, purchase offer letter, disclosure statement and fixtures list, and more.</dd></div>
+      <div><dt>Where to use it</dt><dd>In a browser on your computer or smartphone. No installation needed.</dd></div>
+    </dl>
+    <div class="knot">
+      <h3>Not yet supported</h3>
+      <ul>
+        <li>Creating a jūsetsu for rentals</li>
+        <li>Filling in your company's own forms (Excel/Word) (in preparation)</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="movie">
+  <div class="wrap">
+    <span class="eyebrow">Watch the videos</span>
+    <h2 class="ph"><span>See the screens</span> <span>in action.</span></h2>
+    <p class="lead">All are recordings of the real screens. There is no sound.</p>
+    <figure class="kmov kmovmain">
+      <video controls playsinline preload="none" poster="../assets/keiyaku/honpen-uri.jpg" width="1280" height="720" aria-label="Introduction video following one transaction from the day the purchase offer came in to the contract day and closing arrangements (seller side, about 90 seconds, no sound)"><source src="../assets/keiyaku/honpen-uri.mp4" type="video/mp4"></video>
+      <figcaption class="cap">Start with this one: one transaction from purchase offer to closing (seller side, about 90 seconds)</figcaption>
+    </figure>
+    <div class="kmovs">
+      <figure class="kmov">
+        <video controls playsinline preload="none" poster="../assets/keiyaku/jyusetsu.jpg" width="1280" height="720" aria-label="Video of the Jūsetsu &amp; Contract Drafting Assistant (about 60 seconds, no sound)"><source src="../assets/keiyaku/jyusetsu.mp4" type="video/mp4"></video>
+        <figcaption><h3>Jūsetsu &amp; Contract Drafting Assistant</h3><p>From adding documents to exporting to Excel.</p></figcaption>
+      </figure>
+      <figure class="kmov">
+        <video controls playsinline preload="none" poster="../assets/keiyaku/shinchoku.jpg" width="1280" height="720" aria-label="Video of the Deal Progress &amp; Documents Assistant (about 65 seconds, no sound)"><source src="../assets/keiyaku/shinchoku.mp4" type="video/mp4"></video>
+        <figcaption><h3>Deal Progress &amp; Documents Assistant</h3><p>From adding the maisoku to the schedule, tasks, documents and chat.</p></figcaption>
+      </figure>
+      <figure class="kmov">
+        <video controls playsinline preload="none" poster="../assets/keiyaku/more-jyusetsu.jpg" width="1280" height="720" aria-label="More things the Jūsetsu &amp; Contract Drafting Assistant can do (about 60 seconds, no sound)"><source src="../assets/keiyaku/more-jyusetsu.mp4" type="video/mp4"></video>
+        <figcaption><h3>Jūsetsu: more helpful touches</h3><p>7 features, including research from the address, step-by-step checking with “Next”, the clause library and the smartphone view.</p></figcaption>
+      </figure>
+      <figure class="kmov">
+        <video controls playsinline preload="none" poster="../assets/keiyaku/more-shinchoku.jpg" width="1280" height="720" aria-label="More things the Deal Progress &amp; Documents Assistant can do (about 60 seconds, no sound)"><source src="../assets/keiyaku/more-shinchoku.mp4" type="video/mp4"></video>
+        <figcaption><h3>Progress: more thoughtful touches</h3><p>7 features, including answering from inside your documents, client guidance notes, the morning schedule and what it refuses.</p></figcaption>
+      </figure>
+    </div>
+    <p class="cap">Properties, people and companies in the videos are fictitious samples. Waiting time for reading and replies has been shortened.</p>
+  </div>
+</section>
+
+<section id="plans">
+  <div class="wrap">
+    <span class="eyebrow">Two plans</span>
+    <h2 class="ph"><span>Full-Support Plan</span> <span>and Quick-Draft Plan.</span></h2>
+    <p class="lead">Keiyaku Sonaure-kun comes in two plans: the “Full-Support Plan” (丁寧プラン), which helps you all the way from contract to closing, and the “Quick-Draft Plan” (簡単作成プラン), which focuses only on drafting the jūsetsu. The jūsetsu form screen and the workflow of checking by color are the same in both.</p>
+    <div class="kplans">
+      <article class="kplan">
+        <p class="kplan-k">From contract to closing, every step</p>
+        <h3>Full-Support Plan</h3>
+        <p class="kplan-app">Name in the app: 契約Sonaureくん</p>
+        <p class="kplan-fee"><b>A monthly fee based on the number of deals you handle per month</b><small>From 1 deal per month. We will tell you the price when you consult us.</small></p>
+        <ul class="kplan-list">
+          <li class="y">Jūsetsu drafting<small>Fill fields from the address and documents, check them, and export to Excel</small></li>
+          <li class="y">A schedule counted back from the contract date, and your tasks<small>Each morning, opening a deal shows today's tasks</small></li>
+          <li class="y">Receipts, settlement statements, invoices and client guidance notes<small>Editable Excel files with the deal's information already in</small></li>
+          <li class="y">Chat advice when you are unsure<small>Answers in the form: conclusion, basis, what to do, who to confirm with</small></li>
+        </ul>
+        <p class="kplan-who">For those who want help with every step from contract to closing.</p>
+        <div class="kplan-go"><a class="btn" href="#contact" data-kmsg="I would like to ask about the Full-Support Plan.">Ask about early access</a><a class="tlink" href="#start">How to get started</a></div>
+      </article>
+      <article class="kplan">
+        <p class="kplan-k">Jūsetsu drafting only</p>
+        <h3>Quick-Draft Plan</h3>
+        <p class="kplan-app">Name in the app: 契約Sonaureくん(簡単作成プラン)</p>
+        <p class="kplan-fee"><b>Two monthly plans: 5 or 10 deals per month</b><small>You can see the price on the application screen.</small></p>
+        <ul class="kplan-list">
+          <li class="y">Jūsetsu drafting<small>Fill fields from the address and documents, check them, and export to Excel</small></li>
+          <li class="n">Schedule, document creation and chat advice are not included</li>
+        </ul>
+        <dl class="kplan-rule">
+          <div><dt>Deals</dt><dd>Up to 5 or 10 new deals per month<small>Choose one when you apply. Months are counted from your application date. Deleting a deal does not give the count back. Up to 20 deals can be saved.</small></dd></div>
+          <div><dt>Extra deals</dt><dd>Beyond your monthly limit, you can add deals one at a time (paid)</dd></div>
+          <div><dt>Documents</dt><dd>Up to 5 files per deal<small>Up to 50 pages per file.</small></dd></div>
+          <div><dt>Extra files</dt><dd>You can add 2 files at a time (paid)</dd></div>
+        </dl>
+        <p class="kplan-who">For those who handle the arrangements themselves and only want help drafting the jūsetsu.</p>
+        <div class="kplan-go"><a class="btn" href="https://app.sonae-are.com/_sonaure/keiyaku/apply?n=easy5&amp;src=lp" rel="nofollow">Apply for the 5-deal plan</a><a class="btn" href="https://app.sonae-are.com/_sonaure/keiyaku/apply?n=easy10&amp;src=lp" rel="nofollow">Apply for the 10-deal plan</a><a class="tlink" href="#contact" data-kmsg="I would like to ask about the Quick-Draft Plan.">Ask us first</a></div>
+      </article>
+    </div>
+    <p class="small kplan-note">* Payment is monthly from your application date (no prorating). Both plans are services for licensed real estate agencies (businesses).</p>
+    <p class="small kplan-note kplan-note2">* Pressing “Apply for the 5-deal plan” or “Apply for the 10-deal plan” takes you to the application screen (a page of the payment company Stripe), where you can see the price. Before applying, please read the <a href="terms.html">Terms of Service</a> and the <a href="tokushoho.html">Legal Notice (Act on Specified Commercial Transactions)</a>.</p>
+    <p class="small kplan-note kplan-note2" id="kplan-gift" hidden>* The referral benefit (half price on your first payment) applies to the Full-Support Plan only. It does not apply to the Quick-Draft Plan.</p>
+  </div>
+</section>
+
+<section id="start">
+  <div class="wrap">
+    <span class="eyebrow">Getting started</span>
+    <h2 class="ph"><span>Up and running</span> <span>in 3 steps.</span></h2>
+    <ol class="kstart">
+      <li><h3>Contact us through the form</h3><p>We will explain how to use it and the pricing. The price is a monthly plan based on the number of deals you handle per month (from 1 deal per month).</p></li>
+      <li><h3>Do the initial setup</h3><p>Enter your company information (trade name, license number, takken-shi). We receive the jūsetsu form you use (Zentaku or Zennichi format) when you sign the contract and import it during initial setup. Your company information is filled automatically into the agency fields of the jūsetsu and into other documents.</p></li>
+      <li><h3>Create a deal and add the maisoku</h3><p>Create a deal and add the maisoku, and it reads the property name, address, price, listing agent and more. After that, you just proceed while adding documents.</p></li>
+    </ol>
+    <p class="small kfoot">* The steps above are for the Full-Support Plan. For the Quick-Draft Plan, apply via “Apply for the 5-deal plan” or “Apply for the 10-deal plan” under <a href="#plans">“Two plans”</a>, then log in to the app with the same email address you applied with, and you can start using it right away.</p>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="wrap">
+    <span class="eyebrow">FAQ</span>
+    <h2 class="ph"><span>Frequently asked questions</span></h2>
+    <div class="kfaq">
+      <details>
+        <summary>Is the jūsetsu created fully automatically?</summary>
+        <div class="a"><p>No. Entering the address puts drafts into fields such as city planning, building restrictions, hazards and water/sewer, and with a full set of documents about 70–80% of the fields are filled from the documents (rough guide). Unreadable parts and parts to check are flagged by color. Fields not covered by the documents are entered on the spot by tapping them on the form.</p><p>The final check and the explanation of important matters are done by a licensed real estate broker (takken-shi).</p></div>
+      </details>
+      <details>
+        <summary>How much is filled in from the address alone?</summary>
+        <div class="a"><p>The zones available in public government data (area classification, zoning district, building coverage ratio, floor area ratio, fire prevention district, landslide warning zone, expected flood inundation, etc.), height limits set by the zoning district, and typical values for water, sewer, electricity, gas and so on. Values are entered even near zone boundaries and in fields with no data, but they are marked in purple as “verify at city office”.</p><p>Roads, registry details, private roads and the like are filled from documents.</p></div>
+      </details>
+      <details>
+        <summary>Can the AI misread things?</summary>
+        <div class="a"><p>Yes, it can. That is why it is built so you never leave everything to it. Values such as those from the registry are not confirmed until you compare them with the document and press “Correct”. Unreadable parts are flagged instead of being filled by guesswork.</p><p>Values from city-office research materials go straight into the fields, but they can be told apart by color and fixed on the spot. The Excel file includes a list of every item's value, status and basis, so please cross-check against the documents at the end.</p></div>
+      </details>
+      <details>
+        <summary>What documents can it read?</summary>
+        <div class="a"><p>It can read PDFs. (*Photos can also be read, but blurry or unclear photos lead to many misread or missing characters, so scanning to PDF is more reliable.)</p><p>It supports the certificate of registered matters, city planning and zoning materials, road ledgers, water/sewer and gas materials, hazard maps, building plan summaries, management bylaws, condominium management reports, maisoku, purchase offer letters, disclosure statements and fixtures lists, and more.</p></div>
+      </details>
+      <details>
+        <summary>Can I use my company's own forms?</summary>
+        <div class="a"><p>The jūsetsu can be output in the Zentaku or Zennichi format. We receive the Zentaku/Zennichi form you use when you sign the contract and import it during initial setup. Receipts, settlement statements, invoices and the like come out in Excel using our prepared formats, so you can make final edits by hand.</p><p>Filling in your company's own forms (Excel/Word) is in preparation.</p></div>
+      </details>
+      <details>
+        <summary>Can it also create the sales contract?</summary>
+        <div class="a"><p>Yes. When you export the jūsetsu to Excel, the sales contract is included in the same file (with the Zentaku format, attached documents such as the property handover certificate and key receipt are also included). The contract fields copy the values entered in the jūsetsu. Fields left blank on output, such as the penalty rate, should be checked and filled in by a licensed real estate broker.</p><p>It can also create other documents around the contract and closing (receipts, settlement statements, invoices, guidance notes).</p></div>
+      </details>
+      <details>
+        <summary>Can it be used for rentals?</summary>
+        <div class="a"><p>For now it is for sales brokerage. Creating a jūsetsu for rentals is not supported yet.</p></div>
+      </details>
+      <details>
+        <summary>How is my clients' personal information handled?</summary>
+        <div class="a"><p>Documents, chats and deal contents are not used for AI training or for advertising. Deals and documents are stored in Japan and kept separate per account. What is sent to the AI used for reading (Claude by Anthropic, USA) is, as a rule, deleted within 30 days.</p><p>We do not accept documents showing a My Number (individual number). For details, see our <a href="privacy.html">Privacy Policy</a>.</p></div>
+      </details>
+      <details>
+        <summary>What is the difference between the Full-Support Plan and the Quick-Draft Plan?</summary>
+        <div class="a"><p>The jūsetsu form screen and the workflow of checking by color are the same. The Full-Support Plan adds a schedule counted back from the contract date, creation of documents such as receipts and settlement statements, and chat advice.</p><p>The Quick-Draft Plan covers jūsetsu drafting only. You can create up to 5 or 10 deals per month (chosen when you apply; deleting a deal does not give the count back), and beyond that you can add deals one at a time (paid). Up to 20 deals can be saved, and each deal can have up to 5 document files (up to 50 pages per file). You can add files 2 at a time (paid).</p></div>
+      </details>
+      <details>
+        <summary>How much does it cost?</summary>
+        <div class="a"><p>The Full-Support Plan is a monthly plan based on the number of deals you handle per month (from 1 deal per month). We will tell you the price when you consult us about early access.</p><p>The Quick-Draft Plan has two monthly plans: one for 5 deals per month and one for 10 deals per month. You can see the price on the application screen (we can also tell you when you consult us).</p></div>
+      </details>
+      <details>
+        <summary>Does it work on a smartphone? What do I need?</summary>
+        <div class="a"><p>It works in a browser on both computers and smartphones. No installation needed.</p><p>The schedule, tasks, documents and chat are easy to use on a smartphone too. The jūsetsu form has many fields, so it is easier to view on a computer screen.</p></div>
+      </details>
+    </div>
+  </div>
+</section>
+
+<section class="final" id="contact">
+  <div class="wrap">
+    <span class="kclose">The jūsetsu: from copying to checking.</span>
+    <h2 class="ph"><span>We are looking for</span> <span>real estate companies</span> <span>to try it first.</span></h2>
+    <p class="klead2">It is currently in pre-release. It is fine if you just want to see whether it fits your workflow. Feel free to contact us using the form below.</p>
+    <p class="kf-gift" id="kf-gift" hidden><b>If you were referred</b>: with the referral benefit, your first payment is half price. Please contact us through this form.</p>
+    <form class="kform" id="kform" action="https://app.sonae-are.com/_sonaure/contact" method="post" novalidate>
+      <div class="kf-row">
+        <label for="kf-company">Company name<span class="kf-req">Required</span></label>
+        <input id="kf-company" name="company" type="text" autocomplete="organization" maxlength="100" required>
+      </div>
+      <div class="kf-row">
+        <label for="kf-name">Your name<span class="kf-req">Required</span></label>
+        <input id="kf-name" name="name" type="text" autocomplete="name" maxlength="60" required>
+      </div>
+      <div class="kf-row">
+        <label for="kf-email">Email address<span class="kf-req">Required</span></label>
+        <input id="kf-email" name="email" type="email" autocomplete="email" inputmode="email" maxlength="200" required>
+        <small>We will reply to this address.</small>
+      </div>
+      <div class="kf-row">
+        <label for="kf-tel">Phone number<span class="kf-opt">Optional</span></label>
+        <input id="kf-tel" name="tel" type="tel" autocomplete="tel" inputmode="tel" maxlength="30">
+      </div>
+      <div class="kf-row">
+        <label for="kf-volume">Contracts per month (approx.)<span class="kf-opt">Optional</span></label>
+        <select id="kf-volume" name="volume">
+          <option value="">Please select</option>
+          <option>About 1</option>
+          <option>2–3</option>
+          <option>4–5</option>
+          <option>6–10</option>
+          <option>11–20</option>
+          <option>21 or more</option>
+          <option>Not sure yet</option>
+        </select>
+      </div>
+      <div class="kf-row">
+        <label for="kf-message">Questions / requests<span class="kf-req">Required</span></label>
+        <textarea id="kf-message" name="message" rows="5" maxlength="2000" required></textarea>
+      </div>
+      <div class="kf-trap" aria-hidden="true"><label>Please leave this field empty<input name="website" type="text" tabindex="-1" autocomplete="off"></label></div>
+      <input type="hidden" name="e" id="kf-e" value="">
+      <input type="hidden" name="partner" id="kf-partner" value="">
+      <p class="kf-note">We use what you send only to reply to your inquiry and to provide information (<a href="privacy.html">Privacy Policy</a>).</p>
+      <button class="btn kf-send" id="kf-send" type="submit">Send</button>
+      <p class="kf-msg" id="kf-msg" role="status" aria-live="polite"></p>
+    </form>
+    <div class="kf-done" id="kf-done" tabindex="-1" hidden>
+      <h3>Sent. Thank you.</h3>
+      <p>Our staff will contact you by email.</p>
+    </div>
+    <p class="small">If the form does not work, please email sonaure100@gmail.com (subject: “Keiyaku Sonaure-kun”).</p>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="cols">
+      <div><b>Sonaure</b><br>Be prepared, worry less, and add a little extra delight</div>
+      <nav aria-label="Site pages"><a href="index.html">Home</a> <a href="services.html">Services</a> <a href="operator.html">About the Operator</a> <a href="terms.html">Terms of Service</a> <a href="tokushoho.html">Legal Notice</a> <a href="privacy.html">Privacy Policy</a></nav>
+    </div>
+    <div class="dis">* All properties, people, companies and documents in the screens and videos are fictitious samples. The reading results shown on the sample screens were prepared to match the contents of the sample documents. In the videos, the time taken for reading has been shortened.<br>* Keiyaku Sonaure-kun is a tool that helps create documents such as the Important Matters Explanation document. The final check and the explanation are done by a licensed real estate broker.<br>Onboarding inquiries and support: sonaure100@gmail.com</div>
+    <p class="small dis">This page is a translation of the Japanese original. The Sonaure app and the documents it creates are currently in Japanese.</p>
+  </div>
+</footer>
+
+<div class="kbar" id="kbar"><a class="btn" href="#contact">Ask about early access</a></div>
+
+<script>
+// いちばん上の PR動画と、その下の画面の動画（どちらも音なし・くり返し）：見えていないときは止める。動きを減らす設定の人には、自動で流さない。
+// 「重説が埋まる仕組み」の動画（音なし・くり返し）：見えたら流し、見えなくなったら止める。物件の種類のボタンで動画を入れ替える。
+// スマホの下のボタン：いちばん上のボタンを通り過ぎたら出し、ご相談の節が見えたら引っ込める。
+(function () {
+  var calm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  ['kpr-v', 'khero-v'].forEach(function (id) {
+    var v = document.getElementById(id);
+    if (!v) { return; }
+    if (calm) { v.removeAttribute('autoplay'); v.pause(); v.controls = true; return; }
+    var play = function () { var p = v.play(); if (p && p.catch) { p.catch(function () { v.controls = true; }); } };
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { play(); } else { v.pause(); } }); }, { threshold: 0.2 }).observe(v);
+    } else { play(); }
+  });
+  // 「重説が埋まる仕組み」の動画：開いたとたんには読み込まず、見えたときに流す。見ている人が自分で止めたら、勝手に流し直さない。
+  // 動きを減らす設定の人には、自動で流さない（再生ボタンで見られる）。
+  var fv = document.getElementById('kfv-v'), ftabs = document.getElementById('kfv-tabs');
+  if (fv && ftabs) {
+    var fbtn = ftabs.querySelectorAll('button'), fseen = false, fheld = false;
+    var fplay = function () {
+      if (calm || fheld || !fseen) { return; }
+      var p = fv.play(); if (p && p.catch) { p.catch(function () {}); }
+    };
+    fv.addEventListener('pause', function () { if (fseen && !fv.ended) { fheld = true; } });
+    fv.addEventListener('play', function () { fheld = false; });
+    Array.prototype.forEach.call(fbtn, function (b) {
+      b.addEventListener('click', function () {
+        if (b.getAttribute('aria-pressed') === 'true') { return; }
+        Array.prototype.forEach.call(fbtn, function (o) { o.setAttribute('aria-pressed', o === b ? 'true' : 'false'); });
+        fheld = false;
+        fv.poster = b.getAttribute('data-poster');
+        fv.src = b.getAttribute('data-src');
+        fv.load();
+        fplay();
+      });
+    });
+    ftabs.hidden = false;
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (es) {
+        fseen = es[es.length - 1].isIntersecting;
+        if (fseen) { fplay(); } else { fv.pause(); }
+      }, { threshold: 0.4 }).observe(fv);
+    }
+  }
+  var bar = document.getElementById('kbar'), cta = document.getElementById('khero-cta'), contact = document.getElementById('contact');
+  if (bar && cta && contact && 'IntersectionObserver' in window) {
+    var seen = { cta: true, contact: false };
+    var sync = function () { bar.classList.toggle('is-on', !seen.cta && !seen.contact); };
+    document.body.classList.add('khasbar');
+    // まだ下にある（いちばん上の動画を見ている）間は出さない。通り過ぎて上に消えたら出す
+    new IntersectionObserver(function (es) { seen.cta = es[0].isIntersecting || es[0].boundingClientRect.top > 0; sync(); }).observe(cta);
+    new IntersectionObserver(function (es) { seen.contact = es[0].isIntersecting; sync(); }, { threshold: 0.15 }).observe(contact);
+  }
+  // 2つのプランの「相談する」を押したら、ご質問・ご要望の欄に、どちらのプランかを先に入れておく（空のとき・こちらで入れた文のままのときだけ）
+  var note = document.getElementById('kf-message'), asks = document.querySelectorAll('a[data-kmsg]');
+  if (note && asks.length) {
+    var canned = [];
+    Array.prototype.forEach.call(asks, function (a) { canned.push(a.getAttribute('data-kmsg')); });
+    Array.prototype.forEach.call(asks, function (a) {
+      a.addEventListener('click', function () {
+        var now = note.value.trim();
+        if (!now || canned.indexOf(now) !== -1) { note.value = a.getAttribute('data-kmsg'); }
+      });
+    });
+  }
+  // ご相談のフォーム：画面を移らずに送る（スクリプトが動かないときは、ふつうのフォームとして送り、送ったあとこのページに戻る）
+  var form = document.getElementById('kform'), msg = document.getElementById('kf-msg'), done = document.getElementById('kf-done');
+  var opened = Date.now(), elapsed = document.getElementById('kf-e');
+  var showDone = function () { if (form) { form.hidden = true; } if (done) { done.hidden = false; done.focus(); } };
+  if (/[?&]sent=1/.test(location.search)) { showDone(); }
+  // パートナーの紹介で来た方（?p=コード）：コードをフォームに入れて運営者へ届け、特典の1行を出す（コードの形は受け口でも確かめる）
+  var who = '', code = document.getElementById('kf-partner'), gift = document.getElementById('kf-gift');
+  if (window.URLSearchParams) {
+    var qs = new URLSearchParams(location.search), ps = qs.getAll('p').concat(qs.getAll('amp;p'));
+    var one = ps.length === 1 ? ps[0].trim().toLowerCase() : '';       // 受け口と同じ：1つだけ・前後の空白と大文字は直す
+    if (/^[a-z0-9]{4,12}$/.test(one)) { who = one; }
+  }
+  if (who && code) { code.value = who; if (gift) { gift.hidden = false; } }
+  // ご紹介の特典は丁寧プランだけ（簡単作成プランは対象ではない）。ご紹介で来た方が、特典が付くと思って「申し込む」を押さないように1行出す
+  var easyGift = document.getElementById('kplan-gift');
+  if (who && easyGift) { easyGift.hidden = false; }
+  if (form && window.fetch && window.URLSearchParams) {
+    form.addEventListener('submit', function (ev) {
+      ev.preventDefault();
+      var need = [['kf-company', 'your company name'], ['kf-name', 'your name'], ['kf-email', 'your email address'], ['kf-message', 'your questions or requests']];
+      for (var i = 0; i !== need.length; i++) {
+        var el = document.getElementById(need[i][0]);
+        if (!el.value.trim()) { msg.textContent = 'Please enter ' + need[i][1] + '.'; el.focus(); return; }
+      }
+      var mail = document.getElementById('kf-email');
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(mail.value.trim())) { msg.textContent = 'Please check the format of your email address.'; mail.focus(); return; }
+      if (elapsed) { elapsed.value = String(Date.now() - opened); }   // 読み込んでから送るまでの時間（早すぎる送信は受け口が捨てる）
+      var btn = document.getElementById('kf-send');
+      btn.disabled = true; msg.textContent = 'Sending…';
+      fetch(form.action, { method: 'POST', body: new URLSearchParams(new FormData(form)), headers: { 'Accept': 'application/json' } })
+        .then(function (r) { return r.json().catch(function () { return { ok: false }; }); })
+        .then(function (d) {
+          if (d && d.ok) { showDone(); return; }
+          btn.disabled = false;
+          msg.textContent = (d && d.message) || 'Your message could not be sent. Please wait a moment and try again.';
+        })
+        .catch(function () {
+          btn.disabled = false;
+          msg.textContent = 'Your message could not be sent. Please check your connection and try again.';
+        });
+    });
+  }
+})();
+</script>
+</body>
+</html>

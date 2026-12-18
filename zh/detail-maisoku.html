@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>房源资料单介绍文自动生成与底部公司栏替换｜Sonaure</title>
+<meta name="description" content="只需上传房源资料单（マイソク），即可自动生成包含房源信息和周边推荐（车站、购物、学校、医院、公园等）的介绍文。还可以在同一张图面上把公司栏换成自家公司（替换底部公司栏）。本功能面向房地产公司。">
+<link rel="canonical" href="https://sonae-are.com/zh/detail-maisoku.html">
+<meta property="og:title" content="房源资料单介绍文自动生成与底部公司栏替换｜Sonaure">
+<meta property="og:description" content="只需上传房源资料单，即可自动生成包含房源信息和周边推荐的介绍文。同一张图面还能替换底部公司栏。本功能面向房地产公司。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://sonae-are.com/zh/detail-maisoku.html">
+<meta property="og:locale" content="zh_CN">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700&amp;display=swap">
+<link rel="stylesheet" href="../assets/paper.css?v=20261106">
+<style>
+  /* このページだけの部品。色・文字・ボタンは assets/paper.css（トップと同じ） */
+  .dhero { padding-block: 64px 60px; }
+  .dhero .wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: start; }
+  .dhero h1 { font-size: clamp(28px, 3.4vw, 40px); line-height: 1.45; margin: 0 0 18px; letter-spacing: .02em; }
+  .dhero h1 .pre { display: block; font-size: .4em; font-weight: 400; color: var(--sub); letter-spacing: .08em; margin-bottom: 14px; }
+  .dhero p { margin: 0 0 26px; }
+  .note { margin-top: 16px; font-size: 13px; color: var(--sub); line-height: 1.8; }
+  /* 出来上がる紹介文の見本（紙1枚＋見本の判子） */
+  .letter { position: relative; background: var(--card); border: 1px solid var(--rule); padding: 22px 22px 18px;
+    font-size: 13.5px; line-height: 1.85; white-space: pre-line; }
+  .letter .stamp { right: -8px; top: -22px; }
+  .letter b { color: var(--blue); font-weight: 700; }
+  /* 手間の一覧・安心して使うための一覧（罫線で区切る） */
+  .rules { list-style: none; margin: 0; padding: 0; max-width: 820px; }
+  .rules li { padding: 14px 0 14px 28px; border-bottom: 1px solid var(--rule); position: relative; font-size: 15px; line-height: 1.8; }
+  .rules li:first-child { border-top: 1px solid var(--rule); }
+  .rules li::before { content: ""; position: absolute; left: 4px; top: 25px; width: 10px; height: 2px; background: var(--ink); }
+  .rules.ok li::before { content: "✓"; width: auto; height: auto; background: none; top: 13px; color: var(--blue); font-weight: 700; }
+  .rules small { display: block; color: var(--sub); font-size: 13.5px; }
+  /* 使い方の3ステップ */
+  .steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+  .steps li { background: var(--card); border: 1px solid var(--rule); padding: 18px 18px 16px; }
+  .steps .n { font-size: 13px; color: var(--blue); font-weight: 700; letter-spacing: .1em; }
+  .steps h3 { margin: 4px 0 6px; font-size: 16.5px; line-height: 1.6; }
+  .steps p { margin: 0; font-size: 14px; color: var(--sub); line-height: 1.8; }
+  /* 読み手に合わせて */
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+  .box { background: var(--card); border: 1px solid var(--rule); padding: 22px 22px 18px; }
+  .box h3 { margin: 0 0 6px; font-size: 17.5px; line-height: 1.6; }
+  .box p { margin: 0; font-size: 14.5px; color: var(--sub); line-height: 1.8; }
+  .box .items { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+  .box .items span { font-size: 13px; border: 1px solid var(--rule); padding: 1px 10px; background: var(--paper); }
+  /* 帯替えの前後・レインズ様式の見本 */
+  .fig { margin: 0; }
+  .fig .lab { display: block; font-size: 13px; color: var(--sub); margin: 18px 0 6px; letter-spacing: .04em; }
+  .fig .lab.after { color: var(--blue); font-weight: 700; }
+  .fig img { display: block; width: 100%; height: auto; background: #fff; border: 1px solid var(--rule); }
+  .sample { max-width: 760px; }
+  .sample img { display: block; width: 100%; height: auto; background: #fff; border: 1px solid var(--rule); }
+  @media (max-width: 860px) {
+    .dhero { padding-block: 40px 44px; }
+    .dhero .wrap, .two, .steps { grid-template-columns: 1fr; gap: 28px; }
+    .steps, .two { gap: 14px; }
+    .dhero h1 { font-size: 28px; }
+  }
+</style>
+<!-- lang:head -->
+<link rel="alternate" hreflang="ja" href="https://sonae-are.com/detail-maisoku.html">
+<link rel="alternate" hreflang="en" href="https://sonae-are.com/en/detail-maisoku.html">
+<link rel="alternate" hreflang="zh-Hans" href="https://sonae-are.com/zh/detail-maisoku.html">
+<link rel="alternate" hreflang="zh-Hant" href="https://sonae-are.com/zh-hant/detail-maisoku.html">
+<link rel="alternate" hreflang="x-default" href="https://sonae-are.com/detail-maisoku.html">
+<link rel="stylesheet" href="../assets/lang.css?v=20261218">
+<!-- /lang:head -->
+</head>
+<body>
+<!-- lang:bar -->
+<nav class="langbar" aria-label="切换语言"><span class="lb-ico" aria-hidden="true">🌐</span><a href="../detail-maisoku.html" hreflang="ja" lang="ja">日本語</a><a href="../en/detail-maisoku.html" hreflang="en" lang="en">English</a><a href="../zh/detail-maisoku.html" hreflang="zh-Hans" lang="zh-Hans" aria-current="true">简体中文</a><a href="../zh-hant/detail-maisoku.html" hreflang="zh-Hant" lang="zh-Hant">繁體中文</a></nav>
+<!-- /lang:bar -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="i-maisoku" viewBox="0 0 24 24"><rect x="4" y="2.5" width="16" height="19" rx="1.5" fill="#EDF2F9" stroke="#1A1A1A" stroke-width="1.75" vector-effect="non-scaling-stroke"/><path d="M8 12l4-3.5 4 3.5 M9.25 11v4.5h5.5V11" fill="none" stroke="#24569F" stroke-width="1.75" vector-effect="non-scaling-stroke"/><path d="M7.5 18.5h9" fill="none" stroke="#1A1A1A" stroke-width="1.75" vector-effect="non-scaling-stroke"/></symbol></svg>
+
+<header>
+  <div class="wrap bar">
+    <a class="logo" href="index.html">Sonaure</a>
+    <nav aria-label="本页目录"><a href="#how">使用方法</a><a href="#reader">读者</a><a href="#obi">替换公司栏</a><a href="#safe">安心使用</a></nav>
+    <a class="side" href="index.html#tools">工具一览</a>
+    <a class="go" href="https://app.sonae-are.com/?tool=maisoku&amp;from=business">登录 / 注册</a>
+  </div>
+</header>
+
+<div class="dhero">
+  <div class="wrap">
+    <div>
+      <h1 class="ph"><span class="pre">制作</span><span>房源资料单</span><span>介绍文自动生成与</span><span>替换底部公司栏</span></h1>
+      <p>只需上传房源资料单（マイソク），即可生成包含图面上的房源信息和房源周边设施（车站、购物、学校、医院、公园等）的介绍文。格式可直接粘贴到邮件或 LINE。还可以在同一张图面上把公司栏换成自家公司，即“替换底部公司栏”。</p>
+      <div class="ctas"><a class="btn" href="https://app.sonae-are.com/?tool=maisoku&amp;from=business">在应用中使用</a><a class="tlink" href="#how">查看使用方法</a></div>
+      <div class="note">支持买卖（土地、独栋、公寓、整栋收益房产）和租赁的图面。</div>
+    </div>
+    <div>
+      <div class="letter"><div class="stamp" aria-hidden="true">样本</div>■ 介绍文
+
+承蒙关照。
+为您介绍一套二手公寓。
+
+<b>【房源信息】</b>
+• 价格：4,280万日元
+• 公寓名称：Grand Maison 本町
+• 房龄：2015年3月竣工（房龄11年）
+• 户型：3LDK
+• 专有面积：70.25㎡
+• 最近车站：Osaka Metro 御堂筋线“本町”站 步行5分钟
+
+<b>【周边推荐】</b>
+• 步行5分钟可达 Osaka Metro 御堂筋线“本町”站。即使雨天，通勤、通学也很轻松。另外也可利用堺筋本町站（步行约9分钟）。
+• 步行约4分钟可达超市（〇〇Store），步行约2分钟可达便利店（〇〇Mart）。下班后或周末购物都很方便。
+• 步行约7分钟可达小学（〇〇小学）。步行10分钟以内有2家保育园、幼儿园。
+• 步行约11分钟可达医院（〇〇综合医院）。步行10分钟以内有2家诊所。
+• 步行约3分钟可达公园（〇〇公园）。散步或孩子玩耍都很方便。
+
+我们会将房源资料发送给您，如有兴趣，欢迎商量看房日程。
+
+样本不动产株式会社　山田
+TEL 06-0000-0000
+交易形态：专任</div>
+      <p class="cap">样本中的房源、设施和公司均为虚构。实际使用时，地址、设施名称和步行分钟数为根据房源地址调查的结果。</p>
+    </div>
+  </div>
+</div>
+
+<section>
+  <div class="wrap">
+    <span class="eyebrow">您是否有这样的麻烦</span>
+    <h2 class="ph"><span>每次介绍房源，</span><span>都在重复输入</span><span>同样的内容吗？</span></h2>
+    <p class="lead">编写房源介绍文，大部分工作是抄写图面上的数字和事先调查周边设施。</p>
+    <ul class="rules">
+      <li>每次介绍房源，都要看着图面把价格、面积、车站步行时间重新输入到邮件里</li>
+      <li>被问到“附近有超市吗”“到小学要几分钟”，就在地图上一个一个查</li>
+      <li>只是想把委托方中介的图面换上自家公司栏发出去，却要用图像软件涂白后重新输入公司信息</li>
+    </ul>
+  </div>
+</section>
+
+<section id="how">
+  <div class="wrap">
+    <span class="eyebrow">使用方法</span>
+    <h2 class="ph"><span>上传之后，</span><span>确认地址即可。</span></h2>
+    <p class="lead">文字由不使用 AI 的固定模板组合而成。图面和调查到的设施中没有的内容，一概不写。</p>
+    <ol class="steps">
+      <li><span class="n">1</span><h3>选择房源资料单</h3><p>PDF 或图片（用手机拍的照片也可以）。读取房源类型、价格、面积、最近车站和地址。</p></li>
+      <li><span class="n">2</span><h3>确认地址并生成</h3><p>确认读取到的地址，点击“用此地址生成介绍文”，即会调查周边设施并生成介绍文。</p></li>
+      <li><span class="n">3</span><h3>选择并复制</h3><p>不需要的句子可以取消勾选。文字可当场修改，复制后发送到邮件或 LINE。</p></li>
+    </ol>
+  </div>
+</section>
+
+<section id="reader">
+  <div class="wrap">
+    <span class="eyebrow">根据读者调整</span>
+    <h2 class="ph"><span>无论是自住的人，</span><span>还是投资者。</span></h2>
+    <p class="lead">选择发送对象后，周边推荐的侧重点会随之改变。租赁图面会面向考虑入住的人生成。</p>
+    <div class="two">
+      <div class="box">
+        <h3>面向自住者（实需）</h3>
+        <p>用设施名称和步行分钟数，传达日常生活的便利性。</p>
+        <div class="items"><span>交通</span><span>购物</span><span>育儿、教育</span><span>医疗</span><span>生活</span></div>
+      </div>
+      <div class="box">
+        <h3>面向投资者</h3>
+        <p>传达车站与线路、租户生活的便利程度，以及周边家庭的情况（国势调查等）。</p>
+        <div class="items"><span>车站、线路</span><span>租户生活</span><span>周边家庭</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="obi">
+  <div class="wrap">
+    <span class="eyebrow">替换底部公司栏</span>
+    <h2 class="ph"><span>同一张图面，</span><span>公司栏换成自家公司。</span></h2>
+    <p class="lead">系统会自动找到公司栏并用红框标出。如有偏差，可在图片上描画修正（手机用手指即可）。自家公司信息会按照 REINS（日本不动产流通信息网络）格式公司栏的排版重新绘制。成品可下载为 PDF 或图片。</p>
+    <figure class="fig">
+      <span class="lab">原图面上委托方中介的公司栏</span>
+      <img src="../assets/sample-obi-before.png" alt="替换前：包含委托方中介的公司名称、宅建执照、TEL、FAX、所在地的公司栏" width="1400" height="162" loading="lazy">
+      <span class="lab after">替换后（自家公司的公司栏）</span>
+      <img src="../assets/sample-obi-after.png" alt="替换后：包含自家公司名称、宅建执照、保证协会、所属协会、所在地、TEL、FAX、交易形态、负责人的公司栏" width="1400" height="162" loading="lazy">
+    </figure>
+    <p class="cap" style="text-align:left">样本中的公司均为虚构。</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <span class="eyebrow">其他制作方式</span>
+    <h2 class="ph"><span>也能制作</span><span>REINS 格式的图面。</span></h2>
+    <p class="lead">可以读取其他公司的传单填入输入栏、修改后再生成，也可以从头输入生成。可输出为 A4 横向 1 页的 PDF 和可修改的 Excel。在成品下方，同样可以生成介绍文。</p>
+    <div class="sample"><img src="../assets/sample-maisoku.png" alt="REINS 格式二手公寓图面样本。包含价格、所在地、面积、竣工年月等的概要表，以及自家公司信息栏" width="1070" height="749" loading="lazy"></div>
+    <p class="cap" style="text-align:left">样本中的房源和公司名称均为虚构。</p>
+  </div>
+</section>
+
+<section id="safe">
+  <div class="wrap">
+    <span class="eyebrow">安心使用</span>
+    <h2 class="ph"><span>遵循广告规定，</span><span>发送前可以确认。</span></h2>
+    <ul class="rules ok">
+      <li>到车站的步行时间，使用图面上的标示<small>与我们测算的分钟数相差 2 分钟以上时，会列入“发送前需确认的事项”。</small></li>
+      <li>设施以从房源出发的步行分钟数（路程 80m＝1 分钟）表示<small>由于是地图数据的信息，现在是否仍在营业会作为需确认事项提示。</small></li>
+      <li>地址中没有门牌号时会提示<small>这种情况下会从街区中心开始测量，您可以补全门牌号后重新生成。</small></li>
+      <li>自动检查《不动产表示公正竞争规约》规定无依据不得使用的词语（如“超低价”“完美”等）</li>
+      <li>关于墓地、输电线等，不会写“附近没有”<small>因为有时只是地图数据中没有。如有需要，请用周边环境 Sonaure 的文件出示。</small></li>
+      <li>公司栏中的交易形态、执照编号、经办公司，作为《宅地建物交易业法》规定的广告记载事项必定会印上</li>
+    </ul>
+    <p class="small" style="margin-top:18px">发送给客户之前，请务必由负责人亲自做最终确认。</p>
+  </div>
+</section>
+
+<section class="final">
+  <div class="wrap">
+    <h2 class="ph"><span>从一张图面，</span><span>到介绍文和替换公司栏。</span></h2>
+    <div class="ctas"><a class="btn" href="https://app.sonae-are.com/?tool=maisoku&amp;from=business">在应用中使用</a><a class="tlink" href="index.html#price">查看收费方式</a></div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="cols">
+      <div><b>Sonaure</b><br>有备无患，再添一份感动</div>
+      <nav aria-label="站内页面"><a href="index.html">首页</a><a href="personal.html">个人用户</a><a href="services.html">服务一览</a><a href="operator.html">运营者信息</a><a href="terms.html">服务条款</a><a href="tokushoho.html">基于《特定商业交易法》的标示</a><a href="privacy.html">隐私政策</a></nav>
+    </div>
+    <div class="dis">※ 介绍文是基于图面读取结果及地图数据、公共数据生成的草稿，不保证内容准确。<br>导入咨询与支持：sonaure100@gmail.com</div>
+    <p class="small" style="margin:14px 0 0;font-size:12px;">本页面译自日文原文。Sonaure 应用程序及其生成的文件目前为日文。</p>
+  </div>
+</footer>
+</body>
+</html>

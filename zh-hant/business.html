@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>業務概要｜Sonaure</title>
+<meta name="description" content="Sonaure 的業務概要。我們開發和運營面向房地產銷售人員的調查報告自動生成服務，並運營關於房地產費用、稅金與調查的解說媒體。運營者為宅地建物交易士（宅建士）。">
+<link rel="canonical" href="https://sonae-are.com/zh-hant/business.html">
+<meta property="og:title" content="業務概要｜Sonaure">
+<meta property="og:description" content="開發和運營面向房地產銷售人員的調查報告自動生成服務，並運營解說媒體。運營者為宅地建物交易士。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://sonae-are.com/zh-hant/business.html">
+<meta property="og:locale" content="zh_TW">
+<style>
+  :root{--blue-d:#1a4d8f;--blue:#2b6cb0;--blue-l:#4299e1;--line:#dbe7f5;--ink:#2d3748;--muted:#64748b;}
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{font-family:"Yu Gothic","Hiragino Sans","Meiryo",sans-serif;color:var(--ink);line-height:1.9;background:linear-gradient(180deg,#fff,#f3f8ff);}
+  .wrap{max-width:860px;margin:0 auto;padding:0 20px;}
+  header{position:sticky;top:0;background:rgba(255,255,255,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);z-index:10;}
+  .bar{display:flex;align-items:center;justify-content:space-between;height:56px;}
+  .back{font-size:14px;color:var(--blue);text-decoration:none;font-weight:bold;}
+  .bar .nav{font-size:13px;color:var(--blue);text-decoration:none;font-weight:bold;}
+
+  .hero{background:linear-gradient(135deg,#eaf3ff,#d7e9ff 60%,#c8e0ff);border-radius:18px;border:1px solid var(--line);
+        padding:38px 24px;text-align:center;margin:24px 0 8px;}
+  .hero .en{font-size:12px;letter-spacing:.28em;color:var(--blue);font-weight:bold;}
+  .hero h1{font-size:clamp(22px,4.4vw,28px);color:var(--blue-d);margin:8px 0 6px;letter-spacing:.04em;}
+  .hero p{font-size:14px;color:var(--blue-d);}
+
+  section{padding:16px 0 8px;}
+  .en-label{font-size:11px;letter-spacing:.24em;color:var(--blue-l);font-weight:bold;margin-bottom:4px;}
+  h2{font-size:20px;color:var(--blue-d);margin-bottom:14px;display:flex;align-items:center;gap:8px;line-height:1.5;}
+  h2::before{content:"";width:9px;height:9px;border-radius:50%;background:linear-gradient(135deg,var(--blue),var(--blue-l));flex-shrink:0;}
+  h3{font-size:16px;color:var(--blue-d);margin:22px 0 8px;}
+  p{margin-bottom:14px;font-size:14.5px;}
+
+  table{width:100%;border-collapse:collapse;font-size:14px;margin:8px 0 16px;}
+  th,td{border:1px solid #cbd5e0;padding:9px 12px;text-align:left;vertical-align:top;}
+  th{background:#eef5ff;color:var(--blue-d);white-space:nowrap;}
+  td.k{background:#f7fafc;color:var(--blue-d);font-weight:bold;white-space:nowrap;width:150px;}
+  td.n{text-align:right;white-space:nowrap;}
+
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+  .biz-card{background:#fff;border:1px solid var(--line);border-top:4px solid var(--blue);border-radius:14px;
+        padding:20px 22px;box-shadow:0 4px 16px rgba(26,77,143,.07);}
+  .biz-card .no{font-size:12px;color:var(--blue-l);font-weight:bold;letter-spacing:.1em;}
+  .biz-card h3{font-size:16px;margin:4px 0 8px;}
+  .biz-card p{font-size:13.5px;color:var(--muted);margin-bottom:0;}
+
+  .kpis{display:flex;gap:12px;flex-wrap:wrap;margin:8px 0 16px;}
+  .kpis div{flex:1;min-width:120px;border:1px solid var(--line);border-radius:12px;padding:14px;text-align:center;background:#f8fbff;}
+  .kpis .v{font-size:24px;font-weight:bold;color:var(--blue-d);line-height:1.3;}
+  .kpis .l{font-size:12px;color:var(--muted);margin-top:4px;}
+
+  .callout{background:linear-gradient(135deg,#f4f9ff,#eaf3ff);border:1px solid var(--line);border-radius:14px;
+        padding:16px 20px;margin:16px 0;font-size:14px;}
+  .callout strong{color:var(--blue-d);}
+
+  ul.plain{padding-left:20px;font-size:14.5px;margin-bottom:14px;}
+  ul.plain li{margin-bottom:7px;}
+
+  .tl{list-style:none;padding:0;margin:8px 0 16px;}
+  .tl li{position:relative;padding:8px 0 8px 92px;font-size:14px;border-bottom:1px solid #f1f5fb;}
+  .tl li:last-child{border-bottom:none;}
+  .tl .d{position:absolute;left:0;top:8px;font-size:12.5px;color:var(--blue);font-weight:bold;}
+
+  .cta{display:block;text-align:center;background:linear-gradient(135deg,var(--blue),var(--blue-l));color:#fff;
+        text-decoration:none;font-weight:bold;font-size:16px;padding:14px;border-radius:999px;margin:26px auto 10px;
+        max-width:380px;box-shadow:0 8px 24px rgba(43,108,176,.3);}
+  .note{font-size:12px;color:var(--muted);border-top:1px solid var(--line);padding-top:12px;margin-top:26px;line-height:1.8;}
+  footer{background:var(--blue-d);color:#cfe2f8;font-size:12px;text-align:center;padding:22px 16px;margin-top:30px;}
+  footer a{color:#cfe2f8;}
+  @media(max-width:640px){.two{grid-template-columns:1fr;}}
+</style>
+<link rel="stylesheet" href="../assets/motion.css">
+<!-- lang:head -->
+<link rel="alternate" hreflang="ja" href="https://sonae-are.com/business.html">
+<link rel="alternate" hreflang="en" href="https://sonae-are.com/en/business.html">
+<link rel="alternate" hreflang="zh-Hans" href="https://sonae-are.com/zh/business.html">
+<link rel="alternate" hreflang="zh-Hant" href="https://sonae-are.com/zh-hant/business.html">
+<link rel="alternate" hreflang="x-default" href="https://sonae-are.com/business.html">
+<link rel="stylesheet" href="../assets/lang.css?v=20261218">
+<!-- /lang:head -->
+</head>
+<body>
+<!-- lang:bar -->
+<nav class="langbar" aria-label="切換語言"><span class="lb-ico" aria-hidden="true">🌐</span><a href="../business.html" hreflang="ja" lang="ja">日本語</a><a href="../en/business.html" hreflang="en" lang="en">English</a><a href="../zh/business.html" hreflang="zh-Hans" lang="zh-Hans">简体中文</a><a href="../zh-hant/business.html" hreflang="zh-Hant" lang="zh-Hant" aria-current="true">繁體中文</a></nav>
+<!-- /lang:bar -->
+<header><div class="wrap bar"><a class="back" href="index.html">← 返回 Sonaure 首頁</a><a class="nav" href="../tools/index.html">免費計算工具一覽（日文）</a></div></header>
+
+<div class="wrap">
+  <div class="hero">
+    <div class="en">BUSINESS OVERVIEW</div>
+    <h1>業務概要</h1>
+    <p>縮短房地產銷售的“準備”時間——我們為此進行開發和資訊釋出。</p>
+  </div>
+
+  <section>
+    <div class="en-label">BUSINESS</div>
+    <h2>兩項業務</h2>
+    <div class="two">
+      <div class="biz-card">
+        <div class="no">01</div>
+        <h3>Sonaure 的開發與運營</h3>
+        <p>只需輸入地址或價格，即可將周邊環境、購房雜費、出售收支、租房初期費用、重要事項說明所需專案等整理成概算報告。上傳房源資料單（マイソク），還能自動生成包含房源資訊和周邊推薦的介紹文，並替換底部公司欄（更換公司資訊）。輸出格式為 PDF / Excel，列印後即可直接交給客戶。<br><br>計算功能（4 項）和收購價格測算<strong>無需註冊、免費</strong>使用。根據地址獲取公共資料的調查、房源資料單介紹文自動生成與底部公司欄替換，以及交給客戶的檔案（PDF / Excel）的生成，以公司為單位的付費套餐提供。</p>
+      </div>
+      <div class="biz-card">
+        <div class="no">02</div>
+        <h3>解說媒體的運營</h3>
+        <p>我們釋出由宅地建物交易士監修的解說文章，內容涉及房地產的費用、稅金和調查。文章<strong>以日本國土交通省、國稅廳等一手資料為出處</strong>，稅率或制度修訂時，會在確認施行日期後進行更新。<br><br>同時，我們還提供無需註冊即可使用的免費計算工具。即使不簽約服務，也能確認計算的具體內容。</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="en-label">SERVICE</div>
+    <h2>我們提供的內容</h2>
+    <div class="kpis">
+      <div><div class="v">7</div><div class="l">調查報告功能</div></div>
+      <div><div class="v">5</div><div class="l">無需註冊的計算功能</div></div>
+      <div><div class="v">32</div><div class="l">解說文章（附監修）</div></div>
+      <div><div class="v">2 種格式</div><div class="l">PDF / Excel</div></div>
+    </div>
+    <table>
+      <tr><th style="width:44px;">#</th><th style="width:210px;">功能</th><th>內容</th><th style="width:110px;">節省時間參考</th></tr>
+      <tr><td>1</td><td><strong>周邊環境 Sonaure</strong></td><td>將最近車站、學校、保育園、超市、銀行、醫院、便利店、公園、商業設施、停車場連同步行分鐘數彙總在一頁上。可附上帶出處的簡短文字，介紹居民構成、車站人流、學區、地基、地價走勢等“區域特點”。可選擇調查的設施和要刊載的行，地圖也會放入 PDF / Excel</td><td class="n">約 20〜30 分鐘</td></tr>
+      <tr><td>2</td><td><strong>租房→購房模擬</strong></td><td>以與現在房租相同的月供，倒推“能買多少錢的房子”</td><td class="n">約 10〜20 分鐘</td></tr>
+      <tr><td>3</td><td><strong>租房初期費用計算</strong></td><td>將押金、禮金、擔保費、按日計算的房租等簽約時的初期費用做成概算書</td><td class="n">約 8〜12 分鐘</td></tr>
+      <tr><td>4</td><td><strong>購房雜費概算書</strong></td><td>涵蓋中介費、登記、貸款費用、保險、清算款的概算書</td><td class="n">約 10〜18 分鐘</td></tr>
+      <tr><td>5</td><td><strong>出售收支計算</strong></td><td>扣除中介費、抵押權登出、轉讓所得稅後的“到手金額”概算書</td><td class="n">約 15〜25 分鐘</td></tr>
+      <tr><td>6</td><td><strong>重說調查專案清單</strong></td><td>區域劃分、用途地域、建蔽率／容積率、防火指定、4 類災害風險。跨越邊界時自動標出“需確認”</td><td class="n">約 10〜15 分鐘</td></tr>
+      <tr><td>7</td><td><strong>收購價格測算</strong></td><td>根據預計出售價格，按目標利潤率倒推“最多能以多少錢收購”。已考慮收購再售的特例及預計繳納的消費稅</td><td class="n">約 20〜40 分鐘</td></tr>
+    </table>
+    <p style="font-size:13px;color:#64748b;">※ 節省時間參考為本公司與手工調查相同內容進行比較後的測算。實際節省時間因調查範圍和熟練程度而異。<br>※ 輸出的報告並非依據《宅地建物交易業法》的重要事項說明書。金額為基於一般前提的概算。</p>
+  </section>
+
+  <section>
+    <div class="en-label">PRICING</div>
+    <h2>費用</h2>
+    <table>
+      <tr><th>功能</th><th class="n">費用</th><th>使用條件</th></tr>
+      <tr><td>租房→購房模擬／購房雜費概算書／出售收支計算／租房初期費用計算／收購價格測算</td><td class="n"><strong>免費</strong></td><td>在畫面上計算。無需註冊或登入</td></tr>
+      <tr><td>重說調查專案清單</td><td class="n"><strong>付費套餐</strong></td><td>包含檔案（PDF / Excel）的生成（無免費試用）</td></tr>
+      <tr><td>周邊環境 Sonaure</td><td class="n"><strong>付費套餐</strong></td><td>包含檔案（PDF / Excel）的生成（無免費試用）</td></tr>
+      <tr><td>房源資料單介紹文自動生成與底部公司欄替換</td><td class="n"><strong>付費套餐</strong></td><td>包含介紹文的生成及替換底部公司欄後的圖面（PDF / 圖片）（無免費試用）</td></tr>
+      <tr><td>交給客戶的檔案（PDF / Excel）的生成</td><td class="n"><strong>付費套餐</strong></td><td>所有功能均可使用</td></tr>
+    </table>
+    <p>付費套餐面向企業，按門店（《宅地建物交易業法》規定的營業所）簽約。一個賬號可供門店全體人員共享。套餐為“不限次數套餐”：按月固定收費，周邊環境 Sonaure 等功能均可不限次數使用。兩家及以上門店匯入，請與我們商談。費用請參閱資料（<a href="mailto:sonaure100@gmail.com?subject=%E3%80%90Sonaure%E3%80%91%E7%B4%A2%E5%8F%96%E8%B5%84%E6%96%99&amp;body=%E5%85%AC%E5%8F%B8%E5%90%8D%E7%A7%B0%EF%BC%9A%0D%0A%E8%B4%9F%E8%B4%A3%E4%BA%BA%E5%A7%93%E5%90%8D%EF%BC%9A%0D%0A%E9%A2%84%E8%AE%A1%E4%BD%BF%E7%94%A8%E4%BA%BA%E6%95%B0%EF%BC%88%E9%80%89%E5%A1%AB%EF%BC%89%EF%BC%9A%0D%0A" style="color:#2b6cb0;font-weight:bold;">索取資料</a>）。</p>
+  </section>
+
+  <section>
+    <div class="en-label">HISTORY</div>
+    <h2>功能更新記錄</h2>
+    <ul class="tl">
+      <li><span class="d">2026.12</span>將周邊環境調查書更名為“周邊環境 Sonaure”</li>
+      <li><span class="d">2026.11</span>付費套餐統一為按月固定收費、不限次數使用的“不限次數套餐”</li>
+      <li><span class="d">2026.10</span>推出以公司為單位的付費套餐（輕量版）。計算功能繼續免註冊、免費</li>
+      <li><span class="d">2026.08</span>新增收購價格測算</li>
+      <li><span class="d">2026.08</span>新增現金流模擬</li>
+      <li><span class="d">2026.08</span>取消月費制，全部功能免費。計算類功能無需登入</li>
+      <li><span class="d">2026.08</span>新增可從各工具的測算結果直接諮詢的入口</li>
+      <li><span class="d">2026.07</span>開設解說媒體，開始釋出由宅地建物交易士監修的文章</li>
+      <li><span class="d">2026.07</span>周邊環境調查書新增設施專案的單獨選擇和位置圖</li>
+      <li><span class="d">2026.07</span>新增租房初期費用計算／租房→購房模擬</li>
+      <li><span class="d">2026.07</span>釋出 3 種免費計算工具（無需註冊）</li>
+    </ul>
+    <div class="callout">
+      <strong>今後的方向（研究中）</strong><br>
+      我們正在研究擴充報告樣式、加強企業使用時的管理功能，以及擴充調查所用的公共資料。不承諾具體時間。
+    </div>
+  </section>
+
+  <section>
+    <div class="en-label">COMPANY</div>
+    <h2>運營者資訊與聯絡方式</h2>
+    <table>
+      <tr><td class="k">服務名稱</td><td>Sonaure</td></tr>
+      <tr><td class="k">運營總負責人</td><td><strong>尾内 啓人</strong>（宅地建物交易士）</td></tr>
+      <tr><td class="k">業務內容</td><td>■ 調查報告自動生成服務“Sonaure”的開發與運營（面向房地產公司及個人客戶）<br>■ 運營關於房地產費用、稅金與調查的解說媒體</td></tr>
+      <tr><td class="k">服務網址</td><td>https://sonae-are.com/</td></tr>
+      <tr><td class="k">聯絡我們</td><td><a href="mailto:sonaure100@gmail.com?subject=【Sonaure】諮詢" style="color:#2b6cb0;font-weight:bold;">sonaure100@gmail.com</a></td></tr>
+    </table>
+    <div class="callout">
+      Sonaure 由<strong>長期從事買賣中介實務的宅地建物交易士</strong>根據自身業務經驗開發和監修。由於本服務涉及費用、稅金和法規等要求準確的資訊，因此我們明示運營者的資格。
+    </div>
+  </section>
+
+  <a class="cta" href="https://app.sonae-are.com/?from=business">使用免費工具</a>
+
+  <p class="note">※ 本頁面記載的時間和金額為本公司基於一般前提的測算和參考，並不保證效果。服務的詳細交易條件請參閱<a href="tokushoho.html" style="color:#2b6cb0;">基於《特定商業交易法》的標示</a>，使用條件請參閱<a href="terms.html" style="color:#2b6cb0;">服務條款</a>。</p>
+</div>
+
+<footer>
+  <a href="index.html">Sonaure</a> 〜有備無患，再添一份感動〜<br>
+  <a href="operator.html">運營者資訊</a>｜<a href="terms.html">服務條款</a>｜<a href="tokushoho.html">基於《特定商業交易法》的標示</a>｜<a href="privacy.html">隱私政策</a>｜© 2026 Sonaure
+  <p class="small" style="font-size:11.5px;margin:10px 0 0;">本頁面譯自日文原文。Sonaure 應用程式及其生成的檔案目前為日文。</p>
+</footer>
+<script src="../assets/motion.js" defer></script>
+</body>
+</html>

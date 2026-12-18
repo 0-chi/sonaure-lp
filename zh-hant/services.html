@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>服務一覽｜Sonaure</title>
+<meta name="description" content="Sonaure 的8項功能一覽。租房→購房模擬、購房雜費概算書、出售收支計算、租房初期費用計算、收購價格測算，都能當場計算。周邊環境 Sonaure、重說調查專案清單、房源資料單介紹文自動生成與底部公司欄替換是面向房地產公司的功能。">
+<link rel="canonical" href="https://sonae-are.com/zh-hant/services.html">
+<meta property="og:title" content="服務一覽｜Sonaure">
+<meta property="og:description" content="8項功能一覽。5種計算，以及面向房地產公司的周邊環境 Sonaure、重說調查專案清單、房源資料單介紹文自動生成與底部公司欄替換。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://sonae-are.com/zh-hant/services.html">
+<meta property="og:locale" content="zh_TW">
+<style>
+  :root { --blue-d: #1a4d8f; --blue: #2b6cb0; --blue-l: #4299e1; --ink: #2d3748; --muted: #64748b; --line: #dbe7f5; }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: "Yu Gothic", "Hiragino Sans", "Meiryo", sans-serif; color: var(--ink); line-height: 1.9; background: linear-gradient(180deg, #fff 0%, #eef5ff 100%); min-height: 100vh; }
+  .wrap { max-width: 960px; margin: 0 auto; padding: 0 20px; }
+
+  header { position: sticky; top: 0; background: rgba(255,255,255,.92); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); z-index: 10; }
+  .bar { display: flex; align-items: center; justify-content: space-between; height: 56px; }
+  .back { font-size: 14px; color: var(--blue); text-decoration: none; font-weight: bold; }
+  .bar .nav { font-size: 13px; color: var(--blue); text-decoration: none; border: 1px solid var(--blue); border-radius: 999px; padding: 5px 18px; white-space: nowrap; }
+
+  main { padding: 40px 0 56px; }
+  h1 { text-align: center; font-size: clamp(22px, 3.4vw, 30px); color: var(--blue-d); margin-bottom: 24px; }
+  /* 「計算する」「調べる・作る」の2組に分ける小見出し */
+  .cards-h { font-size: 14px; font-weight: bold; color: var(--blue-d); margin: 26px 0 10px; padding-left: 4px; }
+  .cards-h:first-of-type { margin-top: 0; }
+  .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 10px; }   /* PCで2列。3列だと名前が途中で折れる */
+  /* カードは「番號・名前（＋1行の説明）」だけ。飾りは付けない */
+  .card { position: relative; display: flex; align-items: center; gap: 12px; text-decoration: none; color: inherit; background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 12px 36px 12px 14px; box-shadow: 0 2px 8px rgba(26,77,143,.06); transition: transform .15s, box-shadow .15s; }
+  .card:hover { transform: translateY(-2px); box-shadow: 0 6px 18px rgba(26,77,143,.14); }
+  .card::after { content: "›"; position: absolute; right: 14px; top: 50%; transform: translateY(-50%); font-size: 24px; line-height: 1; color: var(--blue-l); }
+  .card .num { flex: none; display: inline-flex; width: 28px; height: 28px; align-items: center; justify-content: center; border-radius: 50%; background: linear-gradient(135deg, var(--blue), var(--blue-l)); color: #fff; font-weight: bold; font-size: 14px; }
+  .card h2 { font-size: 15.5px; color: var(--blue-d); line-height: 1.5; font-weight: bold; }
+  .card .cap { display: block; font-size: 12px; font-weight: normal; color: var(--muted); line-height: 1.5; margin-top: 2px; }
+  .formats { text-align: center; margin-top: 22px; font-size: 13px; color: var(--muted); }
+
+  .go { text-align: center; margin-top: 36px; }
+  .cta { display: inline-block; background: linear-gradient(135deg, var(--blue), var(--blue-l)); color: #fff; text-decoration: none; font-weight: bold; font-size: 17px; padding: 15px 52px; border-radius: 999px; box-shadow: 0 8px 24px rgba(43,108,176,.35); }
+  .go p { font-size: 13px; color: var(--muted); margin-top: 12px; }
+
+  footer { background: var(--blue-d); color: #cfe2f8; font-size: 12px; text-align: center; padding: 26px 16px; }
+  footer a { color: #cfe2f8; }
+  /* 中文：優先使用簡體中文字型 */
+  body { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", "Noto Sans CJK SC", sans-serif; }
+</style>
+<link rel="stylesheet" href="../assets/motion.css">
+<!-- lang:head -->
+<link rel="alternate" hreflang="ja" href="https://sonae-are.com/services.html">
+<link rel="alternate" hreflang="en" href="https://sonae-are.com/en/services.html">
+<link rel="alternate" hreflang="zh-Hans" href="https://sonae-are.com/zh/services.html">
+<link rel="alternate" hreflang="zh-Hant" href="https://sonae-are.com/zh-hant/services.html">
+<link rel="alternate" hreflang="x-default" href="https://sonae-are.com/services.html">
+<link rel="stylesheet" href="../assets/lang.css?v=20261218">
+<!-- /lang:head -->
+</head>
+<body>
+<!-- lang:bar -->
+<nav class="langbar" aria-label="切換語言"><span class="lb-ico" aria-hidden="true">🌐</span><a href="../services.html" hreflang="ja" lang="ja">日本語</a><a href="../en/services.html" hreflang="en" lang="en">English</a><a href="../zh/services.html" hreflang="zh-Hans" lang="zh-Hans">简体中文</a><a href="../zh-hant/services.html" hreflang="zh-Hant" lang="zh-Hant" aria-current="true">繁體中文</a></nav>
+<!-- /lang:bar -->
+<header><div class="wrap bar"><a class="back" href="personal.html">← 返回 Sonaure 首頁</a><a class="nav" href="https://app.sonae-are.com/?from=personal">使用工具</a></div></header>
+
+<main>
+  <div class="wrap">
+    <h1>服務一覽</h1>
+
+    <h3 class="cards-h">計算</h3>
+    <div class="cards">
+      <a class="card" href="detail-rentbuy.html">
+        <span class="num">1</span>
+        <h2>租房→購房模擬<span class="cap">按與現在租金相同的支付額，能買多少錢的房子</span></h2>
+      </a>
+      <a class="card" href="detail-costs.html">
+        <span class="num">2</span>
+        <h2>購房雜費概算書<span class="cap">除房價之外，還需要多少現金</span></h2>
+      </a>
+      <a class="card" href="detail-sale.html">
+        <span class="num">3</span>
+        <h2>出售收支計算<span class="cap">賣掉之後，手上能剩多少錢</span></h2>
+      </a>
+      <a class="card" href="detail-rental.html">
+        <span class="num">4</span>
+        <h2>租房初期費用計算<span class="cap">簽約時需支付的初期費用合計</span></h2>
+      </a>
+      <a class="card" href="detail-kaitori.html">
+        <span class="num">5</span>
+        <h2>收購價格測算<span class="cap">根據能賣出的價格，倒推“最多能以多少錢收購”</span></h2>
+      </a>
+    </div>
+
+    <h3 class="cards-h">調查·製作（面向房地產公司）</h3>
+    <div class="cards">
+      <a class="card" href="detail-env.html">
+        <span class="num">6</span>
+        <h2>周邊環境 Sonaure<span class="cap">把車站、學校、超市、醫院等連同步行分鐘數彙總在1頁上。還包括居民構成、車站熱鬧程度等“區域特徵”</span></h2>
+      </a>
+      <a class="card" href="detail-juusetsu.html">
+        <span class="num">7</span>
+        <h2>重說調查專案清單<span class="cap">根據地址查詢用途地域、建蔽率／容積率、災害風險</span></h2>
+      </a>
+      <a class="card" href="detail-maisoku.html">
+        <span class="num">8</span>
+        <h2>房源資料單介紹文自動生成與底部公司欄替換<span class="cap">只需上傳房源資料單（マイソク），即可自動生成包含房源資訊和周邊推薦的介紹文。還能在同一張圖紙上替換底部公司欄</span></h2>
+      </a>
+    </div>
+
+    <div class="formats">報告可以 <strong>PDF / Excel</strong> 格式輸出（出處：日本國土交通省“不動產資訊庫”等公共資料）。<br>
+    不需要的專案可以在 Excel 中刪除，並根據條件進行編輯。</div>
+
+    <div class="go">
+      <a class="cta" href="https://app.sonae-are.com/?from=personal">使用工具</a>
+      <p>1～5 可以當場計算。6～8 是面向房地產公司的功能。</p>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <p><a href="personal.html">Sonaure 首頁</a> ｜ <a href="../tools/index.html">計算工具（日文）</a> ｜ <a href="../blog/index.html">房地產實用資訊（日文）</a> ｜ <a href="operator.html">運營者資訊</a> ｜ <a href="terms.html">服務條款</a> ｜ <a href="tokushoho.html">基於《特定商業交易法》的標示</a> ｜ <a href="privacy.html">隱私政策</a></p>
+  <p style="margin-top:10px;">Sonaure ～有備無患，再添一份驚喜與感動～<br>© 2026 Sonaure</p>
+  <p style="margin-top:10px;">本頁面譯自日文原文。Sonaure 應用程式及其生成的檔案目前為日文。</p>
+</footer>
+<script src="../assets/motion.js" defer></script>
+</body>
+</html>

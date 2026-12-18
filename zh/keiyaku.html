@@ -1,0 +1,657 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>契约 Sonaure 君｜协助制作重说、安排从签约到交割流程的 AI 助手｜Sonaure</title>
+<meta name="description" content="输入地址和资料，重要事项说明（重说）的栏目就会自动填好，您只需专注于确认和修改。读不出来的地方不会靠猜测填写，而是用颜色提示。这是一款面向买卖中介的 AI 助手，还能帮您按签约日倒推日程，并制作收据和结算单。">
+<link rel="canonical" href="https://sonae-are.com/zh/keiyaku.html">
+<meta property="og:title" content="契约 Sonaure 君｜协助制作重说、安排从签约到交割流程的 AI 助手｜Sonaure">
+<meta property="og:description" content="输入地址和资料，重要事项说明（重说）的栏目就会自动填好，您只需专注于确认和修改。读不出来的地方不会靠猜测填写，而是用颜色提示。这是一款面向买卖中介的 AI 助手，还能帮您按签约日倒推日程，并制作收据和结算单。">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:url" content="https://sonae-are.com/zh/keiyaku.html">
+<meta property="og:image" content="https://sonae-are.com/assets/keiyaku/hero.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700&amp;display=swap">
+<link rel="stylesheet" href="../assets/paper.css?v=20261106">
+<link rel="stylesheet" href="../assets/detail.css?v=20261108">
+<link rel="stylesheet" href="../assets/keiyaku.css?v=20261215">
+<link rel="preload" as="image" href="../assets/keiyaku/pr.jpg" media="(min-width: 701px)">
+<link rel="preload" as="image" href="../assets/keiyaku/pr-v.jpg" media="(max-width: 700px)">
+<!-- lang:head -->
+<link rel="alternate" hreflang="ja" href="https://sonae-are.com/keiyaku.html">
+<link rel="alternate" hreflang="en" href="https://sonae-are.com/en/keiyaku.html">
+<link rel="alternate" hreflang="zh-Hans" href="https://sonae-are.com/zh/keiyaku.html">
+<link rel="alternate" hreflang="zh-Hant" href="https://sonae-are.com/zh-hant/keiyaku.html">
+<link rel="alternate" hreflang="x-default" href="https://sonae-are.com/keiyaku.html">
+<link rel="stylesheet" href="../assets/lang.css?v=20261218">
+<!-- /lang:head -->
+</head>
+<body>
+<!-- lang:bar -->
+<nav class="langbar" aria-label="切换语言"><span class="lb-ico" aria-hidden="true">🌐</span><a href="../keiyaku.html" hreflang="ja" lang="ja">日本語</a><a href="../en/keiyaku.html" hreflang="en" lang="en">English</a><a href="../zh/keiyaku.html" hreflang="zh-Hans" lang="zh-Hans" aria-current="true">简体中文</a><a href="../zh-hant/keiyaku.html" hreflang="zh-Hant" lang="zh-Hant">繁體中文</a></nav>
+<!-- /lang:bar -->
+<header>
+  <div class="wrap bar">
+    <a class="logo" href="index.html">Sonaure</a>
+    <nav aria-label="本页目录"><a href="#jyusetsu">重说的制作方法</a><a href="#safe">防止出错的机制</a><a href="#shinchoku">从签约到交割</a><a href="#plans">两种方案</a><a href="#faq">常见问题</a></nav>
+    <a class="go" href="#contact">咨询抢先体验</a>
+  </div>
+</header>
+
+<section class="kprtop" aria-label="契约 Sonaure 君的形象视频">
+  <video id="kpr-v" autoplay muted loop playsinline preload="metadata" poster="../assets/keiyaku/pr.jpg" width="1280" height="720" aria-label="专注于房地产签约的 AI 助手形象视频。在现场用手机输入后，重说草稿自动填好，按签约日倒推提醒待办事项，拿不准时还可以咨询（约46秒·无声·循环播放）"><source src="../assets/keiyaku/pr.mp4" type="video/mp4" media="(min-width: 701px)"><source src="../assets/keiyaku/pr-v.mp4" type="video/mp4"></video>
+  <script>
+  // スマホ（幅 700px まで）は縦長の表紙と動画。<source> の media に対応していないブラウザで横長が選ばれたら、縦長に入れ替える
+  (function () {
+    var v = document.getElementById('kpr-v');
+    if (!v || !window.matchMedia || window.matchMedia('(min-width: 701px)').matches) { return; }
+    v.poster = '../assets/keiyaku/pr-v.jpg';
+    v.addEventListener('loadedmetadata', function () {
+      if (v.videoWidth <= v.videoHeight) { return; }
+      var run = !v.paused;
+      v.src = '../assets/keiyaku/pr-v.mp4'; v.load();
+      if (run) { var p = v.play(); if (p && p.catch) { p.catch(function () {}); } }
+    }, { once: true });
+  })();
+  </script>
+  <p class="kprcap">这是形象视频（约46秒·无声）。人物和场景为示意，画面为真实界面（房源、人物、公司均为虚构样本）。</p>
+</section>
+
+<div class="khero">
+  <div class="wrap">
+    <div class="khead">
+      <p class="kpre">致买卖中介的销售人员与宅地建物交易士（宅建士）<span class="kpr">预发布中</span></p>
+      <h1><span class="kname">契约助手“契约 Sonaure 君”</span><span class="kcatch"><span>有地址和资料，</span><span>重说就能填好。</span><span>您只需专注于</span><span>确认和修改。</span></span></h1>
+    </div>
+    <figure class="kmov kheromov">
+      <video id="khero-v" autoplay muted loop playsinline preload="metadata" poster="../assets/keiyaku/hero.jpg" width="1280" height="720" aria-label="输入地址后重说栏目以紫色填入数值，放入资料后栏目被填满，确认后导出为 Excel 的界面（约25秒·无声·循环播放）"><source src="../assets/keiyaku/hero.mp4" type="video/mp4"></video>
+      <figcaption class="cap">这是真实界面（约25秒·无声）。房源、人物、公司均为虚构样本。查询和读取的等待时间，以及重复的确认步骤已省略。</figcaption>
+    </figure>
+    <div class="kbody">
+      <p class="klead">输入房源地址后，系统会根据国家公开数据，在城市规划、建筑限制、灾害风险、上下水道等栏目中填入草稿。放入您调查收集的资料后，能读取的栏目就会填入数值。您根据颜色进行确认，修改不对的地方即可。这是一款 AI 助手，还能帮您按签约日倒推日程，并制作收据和结算单。</p>
+      <div class="ctas"><a class="btn" id="khero-cta" href="#contact">咨询抢先体验</a><a class="tlink" href="#movie">观看详细视频</a></div>
+      <a class="kalso" href="#plans"><span class="kalso-t"><span class="kpr">简易制作方案</span>只想制作重说的用户，也有专注于重说制作的方案</span></a>
+      <ul class="kchecks">
+        <li>最终确认和说明由宅地建物交易士进行</li>
+        <li>重说采用全宅式·全日式格式。所有文件都以可修改的 Excel 输出</li>
+        <li>资料不会用于 AI 训练。不接收个人编号（My Number）</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<section id="fill">
+  <div class="wrap">
+    <span class="eyebrow">重说自动填写的机制</span>
+    <h2 class="ph"><span>地址能填，</span><span>资料能填，</span><span>您来确认和修改。</span></h2>
+    <div class="kfv">
+      <p class="kfv-q">选择房产类型，即可通过视频查看哪些栏目从哪里填入。</p>
+      <div class="kfv-tabs" id="kfv-tabs" role="group" aria-label="视频中的房产类型" hidden>
+        <button type="button" aria-pressed="true" data-src="../assets/keiyaku/fill-mansion.mp4" data-poster="../assets/keiyaku/fill-mansion.jpg">公寓</button>
+        <button type="button" aria-pressed="false" data-src="../assets/keiyaku/fill-house.mp4" data-poster="../assets/keiyaku/fill-house.jpg">独栋·整栋</button>
+        <button type="button" aria-pressed="false" data-src="../assets/keiyaku/fill-land.mp4" data-poster="../assets/keiyaku/fill-land.jpg">土地</button>
+      </div>
+      <noscript><p class="small kfv-alt">其他类型的视频：<a href="../assets/keiyaku/fill-house.mp4">独栋·整栋</a>／<a href="../assets/keiyaku/fill-land.mp4">土地</a></p></noscript>
+      <figure class="kmov">
+        <video id="kfv-v" controls muted loop playsinline preload="none" src="../assets/keiyaku/fill-mansion.mp4" poster="../assets/keiyaku/fill-mansion.jpg" width="1280" height="720" aria-label="示意图视频：重说格式的各页依次排列，来自已保存的本公司信息的栏目显示为黄色，来自地址的为紫色，来自所放入资料的为蓝色（约40秒·无声·循环播放）"></video>
+        <figcaption>
+          <ul class="kfv-leg" aria-label="视频中的颜色"><li><i class="kfv-y" aria-hidden="true"></i>已保存的本公司信息</li><li><i class="kfv-p" aria-hidden="true"></i>来自地址</li><li><i class="kfv-b" aria-hidden="true"></i>来自放入的资料</li></ul>
+          <p class="cap">这是将哪些栏目从哪里填入做成示意图的视频（约40秒·无声）。真实界面请见<a href="#movie">“视频演示”</a>。公司、房源、资料均为虚构样本，能填入的栏目因房源和资料而异。这只是草稿，最终由宅地建物交易士确认。</p>
+        </figcaption>
+      </figure>
+    </div>
+    <ol class="kstart">
+      <li><h3>输入地址后</h3><p>系统通过国家公开数据进行查询，填入区域划分、用途地域、建蔽率、容积率、防火地域、灾害风险地图（Hazard Map）等栏目。由用途地域决定的高度限制，以及上下水道、燃气、电力的常见数值，也会作为草稿填入。</p></li>
+      <li><h3>放入资料后</h3><p>读取登记事项证明书、政府部门调查资料、重要事项调查报告书（由管理公司出具）等，填入相应栏目。根据地址填入的草稿会被资料中的数值替换。</p></li>
+      <li><h3>然后确认和修改</h3><p>通过栏目颜色就知道该确认哪里。用“下一步”按顺序逐项查看，不对的地方可以当场修改。</p></li>
+    </ol>
+  </div>
+</section>
+
+<section id="change">
+  <div class="wrap">
+    <span class="eyebrow">有什么变化</span>
+    <h2 class="ph"><span>资料里有的栏目，</span><span>放进去就能填好。</span><span>资料里没有的栏目，</span><span>才需要自己填。</span></h2>
+    <p class="lead">资料齐全时，重说约七到八成的栏目可从资料中填入，您只需对照确认。从签约到交割的“誊写、倒推、重新录入”，都变成了“确认”。</p>
+    <div class="kpairs">
+      <div class="kpairs-h"><span>现在</span><b>使用契约 Sonaure 君后</b></div>
+      <div class="kpair">
+        <p class="kb"><span class="kl">现在</span>在政府部门网站查询用途地域和灾害风险，把登记簿放在旁边，一栏一栏地录入重说。</p>
+        <p class="ka"><span class="kl">今后</span>输入地址和资料，相应栏目就会填入数值。您对照确认，只需填写不对的地方和资料里没有的栏目。</p>
+      </div>
+      <div class="kpair">
+        <p class="kb"><span class="kl">现在</span>每次确定签约日，都要自己倒推提前几天做什么。</p>
+        <p class="ka"><span class="kl">今后</span>告诉它签约日，日程就会附带期限排列出来。每天早上打开案件，就会显示当天的日程。</p>
+      </div>
+      <div class="kpair">
+        <p class="kb"><span class="kl">现在</span>每次做收据、结算单、请款单，都要把抬头和金额重新录入 Excel。</p>
+        <p class="ka"><span class="kl">今后</span>直接生成已填入案件信息、可修改的 Excel。还能制作给客户的说明通知。</p>
+      </div>
+      <div class="kpair">
+        <p class="kb"><span class="kl">现在</span>拿不准时，身边没有可以马上请教的前辈。</p>
+        <p class="ka"><span class="kl">今后</span>通过对话提问，就会以“结论·依据·该做的事·确认对象”的形式给出回答。</p>
+      </div>
+    </div>
+    <p class="small kfoot">※ 七到八成是政府部门调查资料、登记事项证明书、重要事项调查报告书等齐全时的参考值。因房产类型和资料而异。</p>
+  </div>
+</section>
+
+<section id="jyusetsu">
+  <div class="wrap">
+    <span class="eyebrow">重说的制作方法</span>
+    <h2 class="ph"><span>重说，</span><span>4个步骤完成。</span></h2>
+    <p class="lead">输入地址。放入资料。看颜色确认。导出 Excel。画面全部为真实界面。</p>
+
+    <div class="kstep">
+      <div class="kstep-t">
+        <span class="kno">步骤 1</span>
+        <h3>输入地址</h3>
+        <p>创建案件时输入房源地址，系统会通过国家公开数据查询所在区域，并以紫色填入重说栏目。靠近区域分界线的栏目会用红色虚线重点提示。查询时只发送到门牌号为止的地址，且不使用 AI。</p>
+        <ul class="kchips" aria-label="根据地址填入的栏目示例">
+          <li>区域划分</li><li>用途地域</li><li>建蔽率·容积率</li><li>防火地域</li><li>高度限制</li><li>土砂灾害警戒区域</li><li>水灾风险地图</li><li>上下水道·燃气·电力</li>
+        </ul>
+      </div>
+      <figure class="kshot">
+        <img src="../assets/keiyaku/js-address.webp" alt="根据地址填入的栏目显示为紫色的重说格式" width="1035" height="930" loading="lazy" decoding="async">
+      </figure>
+    </div>
+
+    <div class="kstep">
+      <div class="kstep-t">
+        <span class="kno">步骤 2</span>
+        <h3>一次放入全部资料</h3>
+        <p>把从政府部门或管理公司收集的资料直接放入即可。支持读取 PDF（※照片也可以读取，但如果模糊不清，错字漏字会较多，扫描成 PDF 更可靠）。先排列好再按“读取”，放错的资料可以在读取前移除。</p>
+        <ul class="kchips" aria-label="可读取的资料示例">
+          <li>登记事项证明书</li><li>城市规划·用途地域资料</li><li>道路台账</li><li>上下水道·燃气资料</li><li>灾害风险地图</li><li>建筑计划概要书</li><li>管理规约</li><li>重要事项调查报告书</li>
+        </ul>
+      </div>
+      <figure class="kshot">
+        <img src="../assets/keiyaku/js-files.webp" alt="资料放置区中排列着登记事项证明书、城市规划信息、道路台账、上下水道与燃气、灾害风险地图、重要事项调查报告书共6份资料，并有“读取（6件）”按钮的界面" width="1020" height="704" loading="lazy" decoding="async">
+      </figure>
+    </div>
+
+    <div class="kstep">
+      <div class="kstep-t">
+        <span class="kno">步骤 3</span>
+        <h3>看颜色确认</h3>
+        <p>读取的数值会填入重说格式中相应的栏目。该看哪个栏目，通过颜色一目了然。</p>
+        <ul class="klegend" aria-label="栏目颜色的含义">
+          <li><i class="ksw s-a" aria-hidden="true"></i>自动填入</li>
+          <li><i class="ksw s-p" aria-hidden="true"></i>待确认</li>
+          <li><i class="ksw s-q" aria-hidden="true"></i>请核实</li>
+          <li><i class="ksw s-v" aria-hidden="true"></i>来自地址（需向政府部门确认）</li>
+          <li><i class="ksw s-m" aria-hidden="true"></i>手动填入</li>
+        </ul>
+        <p>需确认的栏目可以用“下一步”按顺序查看，不会忘记看到了哪里。根据地址填入的紫色栏目，在向政府部门确认后按“已向政府部门确认”即可消除。只要还有紫色，就无法导出 Excel。</p>
+      </div>
+      <figure class="kshot">
+        <img src="../assets/keiyaku/js-cells.webp" alt="重说格式的界面。名称和住居表示栏为蓝色（自动填入），所在地、结构、房屋编号等栏为橙色虚线（待确认）" width="940" height="790" loading="lazy" decoding="async">
+        <figcaption class="cap">蓝色为自动填入的数值，橙色虚线为待确认的数值。</figcaption>
+      </figure>
+    </div>
+
+    <div class="kstep ksub">
+      <div class="kstep-t">
+        <h3>读不出来的地方，不靠猜测填写</h3>
+        <p>字迹模糊读不出来的栏目会保持空白，并用黄色提示，同时显示原因：“印字模糊读不出来哦。请查看原件后填写。”可以当场选择并填入。</p>
+      </div>
+      <figure class="kshot">
+        <img src="../assets/keiyaku/js-warn.webp" alt="提示内容为“城市规划·用途地域资料：日照阴影限制栏的印字模糊读不出来哦。候选：有　请查看原件后填写。”，下方有“有”“无”按钮，以及“稍后对照原件确认”“下一栏”按钮" width="1026" height="392" loading="lazy" decoding="async">
+      </figure>
+    </div>
+
+    <div class="kstep ksub">
+      <div class="kstep-t">
+        <h3>与资料对照后再确定</h3>
+        <p>登记簿等的数值，需要在旁边打开所放入的资料进行对照，按下“无误”后才会确定。只需按项目修改不一致的地方。</p>
+      </div>
+      <figure class="kshot kshot-s">
+        <img src="../assets/keiyaku/js-confirm.webp" alt="“请确认：登记事项证明书（全部事项）”栏。有“无误”“更正”按钮，并显示 现在的所有人／当前：山田 太郎" width="508" height="444" loading="lazy" decoding="async">
+      </figure>
+    </div>
+
+    <div class="kstep">
+      <div class="kstep-t">
+        <span class="kno">步骤 4</span>
+        <h3>导出 Excel</h3>
+        <p>格式上显示的内容会原样生成 Excel（.xlsx），最后还可以手动修改。所用格式是初始设置时导入的、您平时使用的格式（全宅式·全日式）。</p>
+        <p>Excel 中附有全部项目的数值、状态和依据一览（“各项目依据”工作表）。纸面上会标注“草稿（AI 制作·宅建士确认前）”。</p>
+      </div>
+      <figure class="kshot kpaper">
+        <div class="stamp" aria-hidden="true">样本</div>
+        <img src="../assets/keiyaku/xl-jyusetsu.webp" alt="导出的 Excel 重要事项说明书（区分所有建筑物买卖·交换用）第1页上半部分，买方·卖方姓名及宅地建物交易业者栏已填入数值" width="942" height="666" loading="lazy" decoding="async">
+        <figcaption class="cap">导出的 Excel 第1页的一部分（区分所有建筑物）。数值为虚构样本。</figcaption>
+      </figure>
+    </div>
+
+    <p class="kafter">资料中没有的栏目，在格式上点击即可填写。□ 勾选框只需点一下，文字、数字、日期当场输入。中介业者和宅建士栏来自公司设置，价款和定金来自案件信息。特约条款可以从本公司的特约条款集中选择并填入（AI 不会推荐特约条款，由销售人员决定）。</p>
+  </div>
+</section>
+
+<section id="safe">
+  <div class="wrap">
+    <span class="eyebrow">致担心出错的您</span>
+    <h2 class="ph"><span>不会把一切</span><span>全交给 AI。</span></h2>
+    <p class="lead">重说是不容出错的文件。因此，不是由 AI 做决定，而是采用由人来确认和决定的流程。</p>
+    <div class="ksafe">
+      <ul class="rules ok">
+        <li><b>资料中读不出来的地方，不靠猜测填写。</b>读不出来的地方保持空白，用颜色提示。</li>
+        <li><b>根据地址填入的数值，用紫色区分。</b>来自国家公开数据·用途地域的数值，以及在无数据栏目中填入的常见数值均为紫色。在向政府部门确认之前，无法导出 Excel。</li>
+        <li><b>未经确认，不会确定。</b>登记簿等需确认后才能使用的资料数值，在按下“无误”之前不会成为案件的数值。<small>政府部门调查资料（城市规划、道路等）的数值会直接填入栏目，可以当场修改。</small></li>
+        <li><b>人工填入的数值，不会被覆盖。</b>之后放入的资料或 AI 的数值，都不会改写它。</li>
+        <li><b>保留依据。</b>Excel 中附有全部项目的数值、状态和依据一览，最后可以与资料逐一核对。</li>
+        <li><b>做不到的事，会拒绝。</b>对于双重合同、篡改文件、隐瞒应告知事项等请求，不予配合，并说明理由和合法的做法。</li>
+        <li><b>最终确认和说明由宅地建物交易士进行。</b>契约 Sonaure 君是减少此前“誊写·查找·核对”工作的工具。</li>
+      </ul>
+      <div class="box kdata">
+        <h3>资料和客户信息的处理</h3>
+        <ul>
+          <li>资料、对话、案件内容不会用于 AI 训练，也不会用于广告。</li>
+          <li>读取和撰写文字使用美国 Anthropic 公司的 AI“Claude”。发送的内容保存在该公司的服务器（美国），原则上在30天内删除。</li>
+          <li>案件和资料的保存位置与服务器均在日本。</li>
+          <li>通信经过加密，案件按账户分开保存，其他用户无法看到。</li>
+          <li>删除案件后，资料和对话也会一并删除。办理退会手续（应用程序中的“方案·合同”）后，立即删除（法律规定需保存的记录除外）。</li>
+          <li>不接收印有个人编号（My Number）的资料。</li>
+        </ul>
+        <a class="tlink" href="privacy.html">阅读隐私政策</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="shinchoku">
+  <div class="wrap">
+    <span class="eyebrow">从签约到交割</span>
+    <h2 class="ph"><span>下一步该做什么，</span><span>随时都清楚。</span></h2>
+    <p class="lead">另一个空间“案件进度与文件助手”，帮您安排从签约到交割的各项流程。创建案件并放入房源资料单（マイソク）后，会读取房源名称、地址等信息。在这里确定的金额和当事人，也会直接填入重说格式。（此为全程协助方案的功能，简易制作方案不包含）</p>
+    <div class="ksp">
+      <div class="kspc">
+        <h3>按签约日倒推的日程</h3>
+        <p>只需告诉它“签约日是12月5日”。提前几天之前要做什么，会附带期限排列出来。每天早上打开案件，就会显示当天的日程。</p>
+        <img src="../assets/keiyaku/sp-schedule.webp" alt="手机界面。在“签约 12/5（周六）还有16天”下方，签约前的日程按“立即”“14天前为止”的顺序排列，并带有勾选框" width="780" height="1082" loading="lazy" decoding="async">
+      </div>
+      <div class="kspc">
+        <h3>现在要做的，只有3件</h3>
+        <p>完成后打 ✓ 消除，下一件事就会排上来。根据买方·卖方·双方代理，以及自住·收益型房产的不同，显示的项目也会变化。</p>
+        <img src="../assets/keiyaku/sp-todo.webp" alt="手机界面。作为待处理事项（签约前），列出了确认购买意向条件、告知书与附带设备表、政府部门调查3项，下方有“之后要做的事（7）”" width="780" height="1134" loading="lazy" decoding="async">
+      </div>
+      <div class="kspc">
+        <h3>文件已填入信息</h3>
+        <p>根据案件信息制作收据、结算单、请款单以及给客户的说明通知，还会显示截止时间。</p>
+        <img src="../assets/keiyaku/sp-docs.webp" alt="手机界面。待制作文件一览。买卖合同说明通知、定金收据、中介手续费请款单显示“签约3天前为止”，结算单和交割说明通知显示“交割·交房7天前为止”" width="780" height="1152" loading="lazy" decoding="async">
+      </div>
+      <div class="kspc">
+        <h3>拿不准时，通过对话咨询</h3>
+        <p>以“结论·依据·该做的事·确认对象”的形式回答。还能打开所放入资料的内容，回答“第几页写了什么”。</p>
+        <img src="../assets/keiyaku/sp-chat.webp" alt="手机界面。对于“买方希望把贷款特约的期限定得长一些。作为卖方，需要注意哪些地方？”的提问，以【结论】【依据】的形式给出了回答" width="780" height="1136" loading="lazy" decoding="async">
+      </div>
+    </div>
+    <p class="cap">画面为在手机上打开时的样子（样本案件）。在电脑上，可以把对话和一览并排使用。</p>
+
+    <div class="doc kout">
+      <figure class="pg">
+        <div class="stamp" aria-hidden="true">样本</div>
+        <img src="../assets/keiyaku/xl-receipt.webp" alt="导出的 Excel 定金收据。抬头 佐藤 花子 女士，金额 3,000,000 日元，附有款项说明以及卖方姓名和地址" width="1000" height="569" loading="lazy" decoding="async">
+        <figcaption>导出的 Excel 收据（上半部分）。数值为虚构样本。</figcaption>
+      </figure>
+      <div class="inbox">
+        <h3>制作的文件以可修改的 Excel 输出</h3>
+        <p>输出时已填入抬头、金额和日期，最后可以手动修改。</p>
+        <ul class="rules ok">
+          <li>定金收据、尾款·结算款收据</li>
+          <li>结算单（固定资产税、管理费等、租金、押金）</li>
+          <li>中介手续费请款单·收据</li>
+          <li>买卖签约·贷款合同签约·交割的说明通知<small>列出需携带物品和当天费用明细。还会生成可粘贴到 LINE·邮件的文字。</small></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="scope">
+  <div class="wrap">
+    <span class="eyebrow">我们公司能用吗？</span>
+    <h2 class="ph"><span>适用的交易，</span><span>以及格式和资料。</span></h2>
+    <dl class="cats">
+      <div><dt>交易</dt><dd>买卖中介（买方·卖方·双方代理）。自住和收益型房产均可。</dd></div>
+      <div><dt>格式</dt><dd>重说采用全宅式·全日式格式（日本两大不动产业协会的标准格式）。将重说导出为 Excel 时，同一文件中也包含买卖合同。您平时使用的格式会在初始设置时导入。收据、结算单、请款单、说明通知以我们准备的格式输出为 Excel。</dd></div>
+      <div><dt>可读取的资料</dt><dd>PDF（※照片也可以读取，但如果模糊不清，错字漏字会较多，扫描成 PDF 更可靠）。登记事项证明书、政府部门调查资料、管理规约、重要事项调查报告书、房源资料单、购买意向书、告知书·附带设备表等。</dd></div>
+      <div><dt>使用环境</dt><dd>电脑和手机的浏览器。无需安装。</dd></div>
+    </dl>
+    <div class="knot">
+      <h3>目前还做不到的事</h3>
+      <ul>
+        <li>租赁的重说制作</li>
+        <li>写入本公司自有格式（Excel·Word）（准备中）</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="movie">
+  <div class="wrap">
+    <span class="eyebrow">视频演示</span>
+    <h2 class="ph"><span>界面操作，</span><span>用视频看。</span></h2>
+    <p class="lead">全部为真实界面的录屏。没有声音。</p>
+    <figure class="kmov kmovmain">
+      <video controls playsinline preload="none" poster="../assets/keiyaku/honpen-uri.jpg" width="1280" height="720" aria-label="跟踪一笔交易从收到购买意向之日到签约日、交割安排的介绍视频（卖方·约90秒·无声）"><source src="../assets/keiyaku/honpen-uri.mp4" type="video/mp4"></video>
+      <figcaption class="cap">先看这一部：一笔交易，从购买意向到交割（卖方·约90秒）</figcaption>
+    </figure>
+    <div class="kmovs">
+      <figure class="kmov">
+        <video controls playsinline preload="none" poster="../assets/keiyaku/jyusetsu.jpg" width="1280" height="720" aria-label="重说与合同制作助手的视频（约60秒·无声）"><source src="../assets/keiyaku/jyusetsu.mp4" type="video/mp4"></video>
+        <figcaption><h3>重说与合同制作助手</h3><p>从放入资料到导出 Excel。</p></figcaption>
+      </figure>
+      <figure class="kmov">
+        <video controls playsinline preload="none" poster="../assets/keiyaku/shinchoku.jpg" width="1280" height="720" aria-label="案件进度与文件助手的视频（约65秒·无声）"><source src="../assets/keiyaku/shinchoku.mp4" type="video/mp4"></video>
+        <figcaption><h3>案件进度与文件助手</h3><p>从放入房源资料单，到日程、待办事项、文件和对话。</p></figcaption>
+      </figure>
+      <figure class="kmov">
+        <video controls playsinline preload="none" poster="../assets/keiyaku/more-jyusetsu.jpg" width="1280" height="720" aria-label="重说与合同制作助手的其他功能（约60秒·无声）"><source src="../assets/keiyaku/more-jyusetsu.mp4" type="video/mp4"></video>
+        <figcaption><h3>重说：更多贴心之处</h3><p>根据地址预先调查、用“下一步”按顺序确认、特约条款集、手机显示等7项。</p></figcaption>
+      </figure>
+      <figure class="kmov">
+        <video controls playsinline preload="none" poster="../assets/keiyaku/more-shinchoku.jpg" width="1280" height="720" aria-label="案件进度与文件助手的其他功能（约60秒·无声）"><source src="../assets/keiyaku/more-shinchoku.mp4" type="video/mp4"></video>
+        <figcaption><h3>进度：更多周到之处</h3><p>打开资料内容回答、给客户的说明通知、早上的日程、拒绝不当请求等7项。</p></figcaption>
+      </figure>
+    </div>
+    <p class="cap">视频中的房源、人物、公司均为虚构样本。读取和回复的等待时间已缩短。</p>
+  </div>
+</section>
+
+<section id="plans">
+  <div class="wrap">
+    <span class="eyebrow">两种方案</span>
+    <h2 class="ph"><span>全程协助方案，</span><span>与简易制作方案。</span></h2>
+    <p class="lead">契约 Sonaure 君有两种方案：从签约到交割全程协助的“全程协助方案”（丁寧プラン），以及只专注于重说制作的“简易制作方案”（簡単作成プラン）。重说格式的界面以及看颜色确认的流程，两者完全相同。</p>
+    <div class="kplans">
+      <article class="kplan">
+        <p class="kplan-k">从签约到交割，全流程协助</p>
+        <h3>全程协助方案</h3>
+        <p class="kplan-app">应用程序中的名称：契約Sonaureくん</p>
+        <p class="kplan-fee"><b>按每月处理件数设定的月费</b><small>每月1件起。价格将在咨询时为您介绍。</small></p>
+        <ul class="kplan-list">
+          <li class="y">重说制作<small>根据地址和资料填入栏目，确认后导出 Excel</small></li>
+          <li class="y">按签约日倒推的日程和待办事项<small>每天早上打开案件，就会显示当天的日程</small></li>
+          <li class="y">收据·结算单·请款单·给客户的说明通知<small>已填入案件信息、可修改的 Excel</small></li>
+          <li class="y">拿不准时的对话咨询<small>以“结论·依据·该做的事·确认对象”的形式回答</small></li>
+        </ul>
+        <p class="kplan-who">适合希望从签约到交割全流程都有人协助的您。</p>
+        <div class="kplan-go"><a class="btn" href="#contact" data-kmsg="我想咨询全程协助方案。">咨询抢先体验</a><a class="tlink" href="#start">查看开始方法</a></div>
+      </article>
+      <article class="kplan">
+        <p class="kplan-k">只做重说</p>
+        <h3>简易制作方案</h3>
+        <p class="kplan-app">应用程序中的名称：契約Sonaureくん(簡単作成プラン)</p>
+        <p class="kplan-fee"><b>每月5件和每月10件两种月费</b><small>价格可在申请界面中确认。</small></p>
+        <ul class="kplan-list">
+          <li class="y">重说制作<small>根据地址和资料填入栏目，确认后导出 Excel</small></li>
+          <li class="n">不包含日程、文件制作和对话咨询</li>
+        </ul>
+        <dl class="kplan-rule">
+          <div><dt>案件</dt><dd>每月最多可创建5件或10件<small>申请时二选一。从申请之日起每1个月计算一次。删除后件数也不会恢复。最多可保存20件案件。</small></dd></div>
+          <div><dt>追加案件</dt><dd>超过可创建件数后，可逐件追加创建（收费）</dd></div>
+          <div><dt>资料</dt><dd>每个案件最多5个文件<small>每个文件最多50页。</small></dd></div>
+          <div><dt>追加资料</dt><dd>可每次追加2个文件（收费）</dd></div>
+        </dl>
+        <p class="kplan-who">适合自己推进流程、只希望协助制作重说的您。</p>
+        <div class="kplan-go"><a class="btn" href="https://app.sonae-are.com/_sonaure/keiyaku/apply?n=easy5&amp;src=lp" rel="nofollow">申请5件方案</a><a class="btn" href="https://app.sonae-are.com/_sonaure/keiyaku/apply?n=easy10&amp;src=lp" rel="nofollow">申请10件方案</a><a class="tlink" href="#contact" data-kmsg="我想咨询简易制作方案。">先咨询一下</a></div>
+      </article>
+    </div>
+    <p class="small kplan-note">※ 付款从申请之日起每1个月一次（不按日计算）。两种方案均为面向宅地建物交易业者（企业）的服务。</p>
+    <p class="small kplan-note kplan-note2">※ 点击“申请5件方案”“申请10件方案”后，将进入申请界面（支付公司 Stripe 的页面），可在该界面确认价格。申请前，请确认<a href="terms.html">服务条款</a>和<a href="tokushoho.html">基于《特定商业交易法》的标示</a>。</p>
+    <p class="small kplan-note kplan-note2" id="kplan-gift" hidden>※ 推荐优惠（首次付款半价）仅适用于全程协助方案，简易制作方案不适用。</p>
+  </div>
+</section>
+
+<section id="start">
+  <div class="wrap">
+    <span class="eyebrow">开始方法</span>
+    <h2 class="ph"><span>开始使用，</span><span>只需3个步骤。</span></h2>
+    <ol class="kstart">
+      <li><h3>通过表单咨询</h3><p>我们会为您介绍使用方法和价格。价格为按每月处理件数设定的月费方案（每月1件起）。</p></li>
+      <li><h3>进行初始设置</h3><p>填写公司信息（商号、许可证号、宅建士）。重说格式（全宅式·全日式）将在签约时向您收取您平时使用的格式，并在初始设置时导入。公司信息会自动填入重说的业者栏和各类文件。</p></li>
+      <li><h3>创建案件，放入房源资料单</h3><p>创建案件并放入房源资料单后，会读取房源名称、地址、价格、委托方中介（元付业者）等信息。之后只需一边放入资料一边推进即可。</p></li>
+    </ol>
+    <p class="small kfoot">※ 以上是全程协助方案的开始方法。简易制作方案请在<a href="#plans">“两种方案”</a>中点击“申请5件方案”“申请10件方案”完成申请，之后用与申请时相同的邮箱地址登录应用程序，即可立即使用。</p>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="wrap">
+    <span class="eyebrow">常见问题</span>
+    <h2 class="ph"><span>常见问题</span></h2>
+    <div class="kfaq">
+      <details>
+        <summary>重说会全部自动生成吗？</summary>
+        <div class="a"><p>不会。输入地址后，城市规划、建筑限制、灾害风险、上下水道等栏目会填入草稿；资料齐全时，约七到八成的栏目可从资料中填入（参考值）。读不出来的地方和需确认的地方会用颜色提示。资料中没有的栏目，在格式上点击后当场填写。</p><p>最终确认和重要事项说明由宅地建物交易士进行。</p></div>
+      </details>
+      <details>
+        <summary>只输入地址，能填到什么程度？</summary>
+        <div class="a"><p>国家公开数据中可查到的区域信息（区域划分、用途地域、建蔽率、容积率、防火地域、土砂灾害警戒区域、洪水淹没预测等），由用途地域决定的高度限制，以及上下水道、电力、燃气等的常见数值。分界线附近以及无数据的栏目也会填入，但会以紫色标注“需向政府部门确认”。</p><p>道路、登记、私道等则从资料中填入。</p></div>
+      </details>
+      <details>
+        <summary>AI 会读错吗？</summary>
+        <div class="a"><p>会的。所以我们设计成不会全部交给 AI。登记簿等的数值，在与资料对照并按下“无误”之前不会确定。读不出来的地方，不靠猜测填写，而是进行提示。</p><p>政府部门调查资料的数值会直接填入栏目，但可通过颜色区分，并能当场修改。Excel 中附有全部项目的数值、状态和依据一览，最后请与资料逐一核对。</p></div>
+      </details>
+      <details>
+        <summary>能读取哪些资料？</summary>
+        <div class="a"><p>可以读取 PDF（※照片也可以读取，但如果模糊不清，错字漏字会较多，扫描成 PDF 更可靠）。</p><p>支持登记事项证明书、城市规划·用途地域资料、道路台账、上下水道·燃气资料、灾害风险地图、建筑计划概要书、管理规约、重要事项调查报告书、房源资料单、购买意向书、告知书·附带设备表等。</p></div>
+      </details>
+      <details>
+        <summary>能用本公司的格式制作吗？</summary>
+        <div class="a"><p>重说可以按全宅式·全日式格式输出。您平时使用的全宅式·全日式格式，会在签约时向您收取，并在初始设置时导入。收据、结算单、请款单等以我们准备的格式输出为 Excel，最后可以手动修改。</p><p>写入本公司自有格式（Excel·Word）的功能正在准备中。</p></div>
+      </details>
+      <details>
+        <summary>也能制作买卖合同吗？</summary>
+        <div class="a"><p>可以。将重说导出为 Excel 时，同一文件中也包含买卖合同（全宅式还包含买卖物件交付书、钥匙领收书等附属文件）。合同栏目会誊写重说中填入的数值。违约金比例等输出时留空的栏目，请由宅地建物交易士确认后填写。</p><p>此外，还能制作签约·交割相关的文件（收据、结算单、请款单、说明通知）。</p></div>
+      </details>
+      <details>
+        <summary>租赁也能用吗？</summary>
+        <div class="a"><p>目前面向买卖中介。尚不支持租赁的重说制作。</p></div>
+      </details>
+      <details>
+        <summary>客户的个人信息如何处理？</summary>
+        <div class="a"><p>资料、对话、案件内容既不会用于 AI 训练，也不会用于广告。案件和资料保存在日本，并按账户分开。发送给读取所用 AI（美国 Anthropic 公司的 Claude）的内容，原则上在30天内删除。</p><p>不接收印有个人编号（My Number）的资料。详情请参阅<a href="privacy.html">隐私政策</a>。</p></div>
+      </details>
+      <details>
+        <summary>全程协助方案和简易制作方案有什么区别？</summary>
+        <div class="a"><p>重说格式的界面以及看颜色确认的流程是相同的。全程协助方案还包含按签约日倒推的日程、收据和结算单等文件制作，以及对话咨询。</p><p>简易制作方案只包含重说制作。每月最多可创建5件或10件案件（申请时选择；删除后件数也不会恢复），超过可创建件数后可逐件追加创建（收费）。最多可保存20件案件，每个案件的资料最多5个文件（每个文件最多50页）。资料可每次追加2个文件（收费）。</p></div>
+      </details>
+      <details>
+        <summary>价格是多少？</summary>
+        <div class="a"><p>全程协助方案是按每月处理件数设定的月费方案（每月1件起）。价格将在咨询抢先体验时为您介绍。</p><p>简易制作方案有每月可创建5件案件和10件案件两种月费方案。价格可在申请界面中确认（咨询时也会为您介绍）。</p></div>
+      </details>
+      <details>
+        <summary>手机也能用吗？需要准备什么？</summary>
+        <div class="a"><p>电脑和手机都只需浏览器即可使用，无需安装。</p><p>日程、待办事项、文件和对话在手机上也方便使用。重说格式栏目较多，用电脑屏幕查看更方便。</p></div>
+      </details>
+    </div>
+  </div>
+</section>
+
+<section class="final" id="contact">
+  <div class="wrap">
+    <span class="kclose">重说，从誊写的工作，变成确认的工作。</span>
+    <h2 class="ph"><span>现正招募</span><span>想抢先体验的</span><span>房地产公司。</span></h2>
+    <p class="klead2">目前处于预发布阶段。即使只是“想看看是否适合我们的业务流程”也没关系。欢迎通过下方表单随时咨询。</p>
+    <p class="kf-gift" id="kf-gift" hidden><b>致经推荐而来的您</b>：凭推荐优惠，首次付款享半价。请通过此表单咨询。</p>
+    <form class="kform" id="kform" action="https://app.sonae-are.com/_sonaure/contact" method="post" novalidate>
+      <div class="kf-row">
+        <label for="kf-company">公司名称<span class="kf-req">必填</span></label>
+        <input id="kf-company" name="company" type="text" autocomplete="organization" maxlength="100" required>
+      </div>
+      <div class="kf-row">
+        <label for="kf-name">您的姓名<span class="kf-req">必填</span></label>
+        <input id="kf-name" name="name" type="text" autocomplete="name" maxlength="60" required>
+      </div>
+      <div class="kf-row">
+        <label for="kf-email">邮箱地址<span class="kf-req">必填</span></label>
+        <input id="kf-email" name="email" type="email" autocomplete="email" inputmode="email" maxlength="200" required>
+        <small>我们将回复至此地址。</small>
+      </div>
+      <div class="kf-row">
+        <label for="kf-tel">电话号码<span class="kf-opt">选填</span></label>
+        <input id="kf-tel" name="tel" type="tel" autocomplete="tel" inputmode="tel" maxlength="30">
+      </div>
+      <div class="kf-row">
+        <label for="kf-volume">每月签约件数（大约）<span class="kf-opt">选填</span></label>
+        <select id="kf-volume" name="volume">
+          <option value="">请选择</option>
+          <option>约1件</option>
+          <option>2～3件</option>
+          <option>4～5件</option>
+          <option>6～10件</option>
+          <option>11～20件</option>
+          <option>21件以上</option>
+          <option>还不确定</option>
+        </select>
+      </div>
+      <div class="kf-row">
+        <label for="kf-message">问题·需求<span class="kf-req">必填</span></label>
+        <textarea id="kf-message" name="message" rows="5" maxlength="2000" required></textarea>
+      </div>
+      <div class="kf-trap" aria-hidden="true"><label>请将此栏保持空白<input name="website" type="text" tabindex="-1" autocomplete="off"></label></div>
+      <input type="hidden" name="e" id="kf-e" value="">
+      <input type="hidden" name="partner" id="kf-partner" value="">
+      <p class="kf-note">您发送的内容仅用于回复咨询和提供相关介绍（<a href="privacy.html">隐私政策</a>）。</p>
+      <button class="btn kf-send" id="kf-send" type="submit">以此内容发送</button>
+      <p class="kf-msg" id="kf-msg" role="status" aria-live="polite"></p>
+    </form>
+    <div class="kf-done" id="kf-done" tabindex="-1" hidden>
+      <h3>已发送。谢谢您。</h3>
+      <p>负责人会通过邮件与您联系。</p>
+    </div>
+    <p class="small">如果表单无法使用，请发送邮件至 sonaure100@gmail.com（邮件主题请写“契约 Sonaure 君”）。</p>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="cols">
+      <div><b>Sonaure</b><br>有备无患，再添一份感动</div>
+      <nav aria-label="站内页面"><a href="index.html">首页</a><a href="services.html">服务一览</a><a href="operator.html">运营者信息</a><a href="terms.html">服务条款</a><a href="tokushoho.html">基于《特定商业交易法》的标示</a><a href="privacy.html">隐私政策</a></nav>
+    </div>
+    <div class="dis">※ 画面和视频中的房源、人物、公司、资料均为虚构样本。样本画面中显示的资料读取结果，是根据样本资料的内容准备的。视频中缩短了读取所需的时间。<br>※ 契约 Sonaure 君是协助制作重要事项说明书等文件的工具。最终确认和说明由宅地建物交易士进行。<br>导入咨询·支持：sonaure100@gmail.com</div>
+    <p class="small dis">本页面译自日文原文。Sonaure 应用程序及其生成的文件目前为日文。</p>
+  </div>
+</footer>
+
+<div class="kbar" id="kbar"><a class="btn" href="#contact">咨询抢先体验</a></div>
+
+<script>
+// いちばん上の PR動画と、その下の画面の動画（どちらも音なし・くり返し）：見えていないときは止める。動きを減らす設定の人には、自動で流さない。
+// 「重説が埋まる仕組み」の動画（音なし・くり返し）：見えたら流し、見えなくなったら止める。物件の種類のボタンで動画を入れ替える。
+// スマホの下のボタン：いちばん上のボタンを通り過ぎたら出し、ご相談の節が見えたら引っ込める。
+(function () {
+  var calm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  ['kpr-v', 'khero-v'].forEach(function (id) {
+    var v = document.getElementById(id);
+    if (!v) { return; }
+    if (calm) { v.removeAttribute('autoplay'); v.pause(); v.controls = true; return; }
+    var play = function () { var p = v.play(); if (p && p.catch) { p.catch(function () { v.controls = true; }); } };
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { play(); } else { v.pause(); } }); }, { threshold: 0.2 }).observe(v);
+    } else { play(); }
+  });
+  // 「重説が埋まる仕組み」の動画：開いたとたんには読み込まず、見えたときに流す。見ている人が自分で止めたら、勝手に流し直さない。
+  // 動きを減らす設定の人には、自動で流さない（再生ボタンで見られる）。
+  var fv = document.getElementById('kfv-v'), ftabs = document.getElementById('kfv-tabs');
+  if (fv && ftabs) {
+    var fbtn = ftabs.querySelectorAll('button'), fseen = false, fheld = false;
+    var fplay = function () {
+      if (calm || fheld || !fseen) { return; }
+      var p = fv.play(); if (p && p.catch) { p.catch(function () {}); }
+    };
+    fv.addEventListener('pause', function () { if (fseen && !fv.ended) { fheld = true; } });
+    fv.addEventListener('play', function () { fheld = false; });
+    Array.prototype.forEach.call(fbtn, function (b) {
+      b.addEventListener('click', function () {
+        if (b.getAttribute('aria-pressed') === 'true') { return; }
+        Array.prototype.forEach.call(fbtn, function (o) { o.setAttribute('aria-pressed', o === b ? 'true' : 'false'); });
+        fheld = false;
+        fv.poster = b.getAttribute('data-poster');
+        fv.src = b.getAttribute('data-src');
+        fv.load();
+        fplay();
+      });
+    });
+    ftabs.hidden = false;
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (es) {
+        fseen = es[es.length - 1].isIntersecting;
+        if (fseen) { fplay(); } else { fv.pause(); }
+      }, { threshold: 0.4 }).observe(fv);
+    }
+  }
+  var bar = document.getElementById('kbar'), cta = document.getElementById('khero-cta'), contact = document.getElementById('contact');
+  if (bar && cta && contact && 'IntersectionObserver' in window) {
+    var seen = { cta: true, contact: false };
+    var sync = function () { bar.classList.toggle('is-on', !seen.cta && !seen.contact); };
+    document.body.classList.add('khasbar');
+    // まだ下にある（いちばん上の動画を見ている）間は出さない。通り過ぎて上に消えたら出す
+    new IntersectionObserver(function (es) { seen.cta = es[0].isIntersecting || es[0].boundingClientRect.top > 0; sync(); }).observe(cta);
+    new IntersectionObserver(function (es) { seen.contact = es[0].isIntersecting; sync(); }, { threshold: 0.15 }).observe(contact);
+  }
+  // 2つのプランの「相談する」を押したら、ご質問・ご要望の欄に、どちらのプランかを先に入れておく（空のとき・こちらで入れた文のままのときだけ）
+  var note = document.getElementById('kf-message'), asks = document.querySelectorAll('a[data-kmsg]');
+  if (note && asks.length) {
+    var canned = [];
+    Array.prototype.forEach.call(asks, function (a) { canned.push(a.getAttribute('data-kmsg')); });
+    Array.prototype.forEach.call(asks, function (a) {
+      a.addEventListener('click', function () {
+        var now = note.value.trim();
+        if (!now || canned.indexOf(now) !== -1) { note.value = a.getAttribute('data-kmsg'); }
+      });
+    });
+  }
+  // ご相談のフォーム：画面を移らずに送る（スクリプトが動かないときは、ふつうのフォームとして送り、送ったあとこのページに戻る）
+  var form = document.getElementById('kform'), msg = document.getElementById('kf-msg'), done = document.getElementById('kf-done');
+  var opened = Date.now(), elapsed = document.getElementById('kf-e');
+  var showDone = function () { if (form) { form.hidden = true; } if (done) { done.hidden = false; done.focus(); } };
+  if (/[?&]sent=1/.test(location.search)) { showDone(); }
+  // パートナーの紹介で来た方（?p=コード）：コードをフォームに入れて運営者へ届け、特典の1行を出す（コードの形は受け口でも確かめる）
+  var who = '', code = document.getElementById('kf-partner'), gift = document.getElementById('kf-gift');
+  if (window.URLSearchParams) {
+    var qs = new URLSearchParams(location.search), ps = qs.getAll('p').concat(qs.getAll('amp;p'));
+    var one = ps.length === 1 ? ps[0].trim().toLowerCase() : '';       // 受け口と同じ：1つだけ・前後の空白と大文字は直す
+    if (/^[a-z0-9]{4,12}$/.test(one)) { who = one; }
+  }
+  if (who && code) { code.value = who; if (gift) { gift.hidden = false; } }
+  // ご紹介の特典は丁寧プランだけ（簡単作成プランは対象ではない）。ご紹介で来た方が、特典が付くと思って「申し込む」を押さないように1行出す
+  var easyGift = document.getElementById('kplan-gift');
+  if (who && easyGift) { easyGift.hidden = false; }
+  if (form && window.fetch && window.URLSearchParams) {
+    form.addEventListener('submit', function (ev) {
+      ev.preventDefault();
+      var need = [['kf-company', '公司名称'], ['kf-name', '您的姓名'], ['kf-email', '邮箱地址'], ['kf-message', '问题·需求']];
+      for (var i = 0; i !== need.length; i++) {
+        var el = document.getElementById(need[i][0]);
+        if (!el.value.trim()) { msg.textContent = '请填写' + need[i][1] + '。'; el.focus(); return; }
+      }
+      var mail = document.getElementById('kf-email');
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(mail.value.trim())) { msg.textContent = '请确认邮箱地址的格式是否正确。'; mail.focus(); return; }
+      if (elapsed) { elapsed.value = String(Date.now() - opened); }   // 読み込んでから送るまでの時間（早すぎる送信は受け口が捨てる）
+      var btn = document.getElementById('kf-send');
+      btn.disabled = true; msg.textContent = '正在发送…';
+      fetch(form.action, { method: 'POST', body: new URLSearchParams(new FormData(form)), headers: { 'Accept': 'application/json' } })
+        .then(function (r) { return r.json().catch(function () { return { ok: false }; }); })
+        .then(function (d) {
+          if (d && d.ok) { showDone(); return; }
+          btn.disabled = false;
+          msg.textContent = (d && d.message) || '发送失败。请稍等片刻后再试一次。';
+        })
+        .catch(function () {
+          btn.disabled = false;
+          msg.textContent = '发送失败。请检查网络连接后再试一次。';
+        });
+    });
+  }
+})();
+</script>
+</body>
+</html>
